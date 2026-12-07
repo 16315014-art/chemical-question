@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>大学受験 化学4択マスター</title>
+  <style>
+    :root {
+      --bg-page: #0f172a;
+      --bg-card: #f8fafc;
+      --border-card: #cbd5e1;
+      --text-primary: #0f172a;
+      --radius-sm: 12px;
+      --radius-md: 24px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button * {
+      pointer-events: none;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    sub, sup {
+      font-size: 0.74em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+    }
+    .animate-pop { animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-shake { animation: shake 0.3s ease-in-out; }
+
+    /* ==========================================================================
+       スリムトップヘッダー（44px）
+       ========================================================================== */
+    .app-header {
+      flex: 0 0 44px;
+      height: 44px;
+      width: 100%;
+      background: #0f172a;
+      border-bottom: 1.5px solid #1e293b;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      z-index: 40;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-title-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-header-pill {
+      height: 32px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #0f172a;
+      box-shadow: 0 2px 0 #64748b;
+      transition: transform 0.12s ease, background 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn-header-pill:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    /* トースト通知 */
+    .toast-box {
+      position: fixed;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #ffffff;
+      border: 2.5px solid #f59e0b;
+      color: #0f172a;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      display: none;
+    }
+    .toast-box.visible {
+      display: block;
+    }
+
+    /* メインビューポート（100dvh - 44px ゼロスクロール） */
+    .viewport-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(8px, 1.4vh, 14px) clamp(12px, 2.2vw, 24px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none !important;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+    .screen.active {
+      display: flex !important;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       SCREEN 1 & SCREEN 2: 白い外枠なし・濃紺背景直置き・特大丸ボタン
+       ========================================================================== */
+    .minimal-screen {
+      justify-content: space-between;
+      gap: clamp(8px, 1.4vh, 14px);
+    }
+
+    /* 白い枠を完全廃止した透過セクション */
+    .frameless-group {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.4vh, 14px);
+    }
+
+    .minimal-heading {
+      font-size: clamp(18px, 2.5vw, 23px);
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: 0.14em;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .circle-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(12px, 2.6vw, 32px);
+    }
+
+    /* 正円サークルボタン共通 */
+    .circle-btn {
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+    .circle-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    /* STEP 1: 分野ボタン（白枠廃止分を活かした特大サイズ） */
+    .cat-circle {
+      width: clamp(96px, 21vw, 154px);
+      height: clamp(96px, 21vw, 154px);
+    }
+    .cat-circle .c-icon {
+      font-size: clamp(1.8rem, 4vh, 2.4rem);
+      line-height: 1;
+    }
+    .cat-circle .c-word {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    /* STEP 1: 難易度ボタン（白枠廃止分を活かした特大サイズ） */
+    .diff-circle {
+      width: clamp(84px, 17.5vw, 140px);
+      height: clamp(84px, 17.5vw, 140px);
+    }
+    .diff-circle .c-icon {
+      font-size: clamp(1.65rem, 3.6vh, 2.2rem);
+      line-height: 1;
+    }
+    .diff-circle .c-word {
+      font-size: clamp(0.98rem, 2vw, 1.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    /* 分野カラー（濃紺背景でくっきり映える配色＋白縁取り） */
+    .cat-circle[data-cat="all"] {
+      background: #eef2ff;
+      border: 4px solid #ffffff;
+      color: #1e1b4b;
+    }
+    .cat-circle[data-cat="all"].active {
+      background: #4338ca;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #818cf8, 0 10px 26px rgba(67, 56, 202, 0.65);
+    }
+
+    .cat-circle[data-cat="theory"] {
+      background: #eff6ff;
+      border: 4px solid #ffffff;
+      color: #172554;
+    }
+    .cat-circle[data-cat="theory"].active {
+      background: #1d4ed8;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #60a5fa, 0 10px 26px rgba(29, 78, 216, 0.65);
+    }
+
+    .cat-circle[data-cat="inorganic"] {
+      background: #ecfdf5;
+      border: 4px solid #ffffff;
+      color: #022c22;
+    }
+    .cat-circle[data-cat="inorganic"].active {
+      background: #047857;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #34d399, 0 10px 26px rgba(4, 120, 87, 0.65);
+    }
+
+    .cat-circle[data-cat="organic"] {
+      background: #faf5ff;
+      border: 4px solid #ffffff;
+      color: #3b0764;
+    }
+    .cat-circle[data-cat="organic"].active {
+      background: #7e22ce;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #c084fc, 0 10px 26px rgba(126, 34, 206, 0.65);
+    }
+
+    /* 難易度カラー（濃紺背景でくっきり映える配色＋白縁取り） */
+    .diff-circle[data-diff="easy"] {
+      background: #f0fdf4;
+      border: 4px solid #ffffff;
+      color: #052e16;
+    }
+    .diff-circle[data-diff="easy"].active-easy {
+      background: #16a34a;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #4ade80, 0 10px 26px rgba(22, 163, 74, 0.65);
+    }
+
+    .diff-circle[data-diff="medium"] {
+      background: #eff6ff;
+      border: 4px solid #ffffff;
+      color: #172554;
+    }
+    .diff-circle[data-diff="medium"].active-medium {
+      background: #2563eb;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #60a5fa, 0 10px 26px rgba(37, 99, 235, 0.65);
+    }
+
+    .diff-circle[data-diff="hard"] {
+      background: #fff7ed;
+      border: 4px solid #ffffff;
+      color: #431407;
+    }
+    .diff-circle[data-diff="hard"].active-hard {
+      background: #ea580c;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #fb923c, 0 10px 26px rgba(234, 88, 12, 0.65);
+    }
+
+    .diff-circle[data-diff="oni"] {
+      background: #fef2f2;
+      border: 4px solid #ffffff;
+      color: #450a0a;
+    }
+    .diff-circle[data-diff="oni"].active-oni {
+      background: #dc2626;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #f87171, 0 10px 26px rgba(220, 38, 38, 0.65);
+    }
+
+    .diff-circle[data-diff="mix"] {
+      background: #fffbeb;
+      border: 4px solid #ffffff;
+      color: #451a03;
+    }
+    .diff-circle[data-diff="mix"].active-mix {
+      background: #d97706;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #fbbf24, 0 10px 26px rgba(217, 119, 6, 0.65);
+    }
+
+    /* 下部アクションエリア（特大カプセルボタン） */
+    .minimal-footer {
+      flex: 0 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 4px 0 6px;
+    }
+
+    .btn-pill-main {
+      height: 72px;
+      width: min(460px, 92%);
+      border-radius: var(--radius-pill);
+      background: #38bdf8;
+      border: 4px solid #ffffff;
+      color: #0f172a;
+      font-size: 1.45rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 0 #0284c7, 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .btn-pill-main:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+    .btn-pill-main:active {
+      transform: translateY(2px);
+    }
+
+    /* ==========================================================================
+       SCREEN 2: 設定画面（二つ目の画面）白枠なし・特大ボタン
+       ========================================================================== */
+    .setup-top-pill-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .setup-summary-pill {
+      padding: 7px 30px;
+      border-radius: var(--radius-pill);
+      background: #1e293b;
+      border: 2.5px solid #64748b;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    /* 問題数の丸ボタン（シアン・特大） */
+    .count-circle {
+      width: clamp(104px, 22vw, 160px);
+      height: clamp(104px, 22vw, 160px);
+      background: #ecfeff;
+      border: 4px solid #ffffff;
+      color: #083344;
+    }
+    .count-circle.active {
+      background: #0891b2;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #22d3ee, 0 10px 26px rgba(8, 145, 178, 0.65);
+    }
+    .count-num {
+      font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+      font-weight: 900;
+    }
+
+    /* 制限時間の丸ボタン（特大） */
+    .timer-circle {
+      width: clamp(104px, 22vw, 160px);
+      height: clamp(104px, 22vw, 160px);
+    }
+    .timer-circle .c-icon {
+      font-size: clamp(1.75rem, 3.8vh, 2.3rem);
+      line-height: 1;
+    }
+    .timer-circle .c-word {
+      font-size: clamp(1.02rem, 2.2vw, 1.25rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .timer-circle.timed-style {
+      background: #fff7ed;
+      border: 4px solid #ffffff;
+      color: #431407;
+    }
+    .timer-circle.timed-style.active {
+      background: #ea580c;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #fb923c, 0 10px 26px rgba(234, 88, 12, 0.65);
+    }
+
+    .timer-circle.untimed-style {
+      background: #ecfdf5;
+      border: 4px solid #ffffff;
+      color: #022c22;
+    }
+    .timer-circle.untimed-style.active {
+      background: #059669;
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: scale(1.07);
+      box-shadow: 0 0 0 6px #34d399, 0 10px 26px rgba(5, 150, 105, 0.65);
+    }
+
+    .btn-pill-back {
+      height: 70px;
+      padding: 0 36px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 4px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 #64748b, 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .btn-pill-back:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-start {
+      height: 70px;
+      min-width: min(320px, 56vw);
+      padding: 0 46px;
+      border-radius: var(--radius-pill);
+      background: #10b981;
+      border: 4px solid #ffffff;
+      color: #022c22;
+      font-size: 1.4rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 #047857, 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .btn-pill-start:hover {
+      background: #34d399;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       SCREEN 3: クイズ画面
+       ========================================================================== */
+    .quiz-screen {
+      justify-content: space-between;
+      gap: clamp(6px, 1vh, 10px);
+    }
+
+    .status-strip {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-mini-home-pill {
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: #38bdf8;
+      border: 2px solid #0284c7;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .diff-pill {
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cat-pill {
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: #eff6ff;
+      border: 1.5px solid #2563eb;
+      color: #1e40af;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .q-counter {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .q-counter span {
+      color: #2563eb;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .combo-tag {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .combo-tag.hot {
+      background: #fef08a;
+      border-color: #ca8a04;
+      color: #713f12;
+    }
+
+    .score-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .score-tag strong {
+      font-size: 16px;
+      font-weight: 900;
+      color: #059669;
+      margin-left: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-track {
+      flex: 1;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #2563eb, #059669);
+      transition: width 0.05s linear;
+    }
+    .timer-fill.warn { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .timer-fill.danger { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .timer-sec {
+      font-size: 12px;
+      font-weight: 900;
+      color: #2563eb;
+      width: 40px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .untimed-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #ecfdf5;
+      border: 1.5px solid #059669;
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #064e3b;
+    }
+
+    .question-card {
+      flex: 0 1 auto;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: clamp(10px, 1.5vh, 18px) clamp(14px, 2vw, 22px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .q-topic {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+
+    .q-body {
+      font-size: clamp(14.5px, 2.1vw, 18px);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    .choices-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(8px, 1.2vh, 14px);
+    }
+
+    @media (max-width: 599px) {
+      .choices-area {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 1fr);
+      }
+    }
+
+    .choice-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      border-radius: var(--radius-md);
+      padding: clamp(8px, 1.1vh, 12px) clamp(14px, 1.6vw, 18px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 4px 0 #64748b;
+      transition: all 0.14s ease;
+    }
+    .choice-btn:not(:disabled):hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #1d4ed8;
+    }
+
+    .choice-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text {
+      flex: 1;
+      font-size: clamp(13px, 1.8vw, 16px);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .choice-judge-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .choice-btn.is-correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      box-shadow: 0 4px 0 #15803d;
+    }
+    .choice-btn.is-correct .choice-num { background: #16a34a; color: #ffffff; }
+    .choice-btn.is-correct .choice-text { color: #14532d; }
+    .choice-btn.is-correct .choice-judge-pill { background: #16a34a; color: #ffffff; }
+
+    .choice-btn.is-wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      box-shadow: 0 4px 0 #b91c1c;
+    }
+    .choice-btn.is-wrong .choice-num { background: #dc2626; color: #ffffff; }
+    .choice-btn.is-wrong .choice-text { color: #7f1d1d; }
+    .choice-btn.is-wrong .choice-judge-pill { background: #dc2626; color: #ffffff; }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.5;
+      background: #e2e8f0;
+    }
+
+    .answer-drawer {
+      flex: 0 1 auto;
+      max-height: 36dvh;
+      border-radius: var(--radius-md);
+      padding: clamp(8px, 1.2vh, 12px) clamp(12px, 1.6vw, 16px);
+      border: 2.5px solid #94a3b8;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .answer-drawer.visible { display: flex; }
+    .answer-drawer.ok { background: #ecfdf5; border-color: #16a34a; }
+    .answer-drawer.ng { background: #fef2f2; border-color: #dc2626; }
+
+    .drawer-top {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-judge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .judge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .ok .judge-icon { background: #16a34a; color: #ffffff; }
+    .ng .judge-icon { background: #dc2626; color: #ffffff; }
+
+    .judge-headline {
+      font-size: clamp(14.5px, 2vw, 17px);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .ok .judge-headline { color: #14532d; }
+    .ng .judge-headline { color: #7f1d1d; }
+
+    .judge-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-next-q-pill {
+      flex-shrink: 0;
+      padding: 9px 24px;
+      border-radius: var(--radius-pill);
+      background: #2563eb;
+      border: 2.5px solid #1e3a8a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #1e3a8a;
+    }
+
+    .drawer-explanation {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: clamp(12.5px, 1.5vw, 14px);
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.5;
+      overflow-y: auto;
+    }
+
+    /* ==========================================================================
+       SCREEN 4: 結果画面 ＆ 間違えた問題の解説閲覧機能
+       ========================================================================== */
+    .result-screen {
+      justify-content: space-between;
+      gap: clamp(8px, 1.2vh, 12px);
+    }
+
+    .result-summary-card {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: clamp(10px, 1.4vh, 14px) 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 0.9vh, 9px);
+      text-align: center;
+    }
+
+    .result-stats-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2vw, 22px);
+    }
+
+    .rank-badge {
+      width: clamp(54px, 7.5vh, 68px);
+      height: clamp(54px, 7.5vh, 68px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(28px, 4.2vh, 36px);
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .rank-S { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .rank-A { background: linear-gradient(135deg, #2563eb, #059669); }
+    .rank-B { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+    .rank-C { background: linear-gradient(135deg, #64748b, #475569); }
+
+    .stat-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      min-width: 82px;
+    }
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #475569;
+    }
+    .stat-value {
+      font-size: clamp(14.5px, 2.1vw, 18px);
+      font-weight: 900;
+    }
+
+    /* 間違えた問題の解説を見るための目立つアクションボタン */
+    .wrong-review-cta-wrap {
+      flex: 0 0 auto;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-wrong-review-cta {
+      width: 100%;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: #f43f5e;
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 #9f1239, 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, background 0.14s ease;
+    }
+    .btn-wrong-review-cta:hover {
+      background: #fb7185;
+      transform: translateY(-1px);
+    }
+
+    .perfect-badge-bar {
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      font-size: 13.5px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .result-action-row {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .btn-res-pill {
+      padding: 11px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .btn-res-retry {
+      background: #10b981;
+      border: 2.5px solid #064e3b;
+      color: #022c22;
+      box-shadow: 0 3px 0 #064e3b;
+    }
+    .btn-res-review {
+      background: #fbbf24;
+      border: 2.5px solid #b45309;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #92400e;
+    }
+    .btn-res-home {
+      background: #38bdf8;
+      border: 2.5px solid #0284c7;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #0369a1;
+    }
+
+    .result-log-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .log-scroll-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .log-row {
+      background: #f8fafc;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease;
+    }
+    .log-row:hover {
+      border-color: #2563eb;
+    }
+    .log-row.ok { background: #f0fdf4; border-color: #86efac; }
+    .log-row.ng { background: #fef2f2; border-color: #fca5a5; }
+
+    /* ==========================================================================
+       SCREEN 5: 間違えた問題の解説ビュー（1画面完結）
+       ========================================================================== */
+    .wrong-review-screen {
+      justify-content: space-between;
+      gap: clamp(8px, 1.3vh, 14px);
+    }
+
+    .wrong-review-topbar {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wrong-review-counter {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #be123c;
+    }
+
+    .btn-back-to-result {
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: #e2e8f0;
+      border: 2px solid #64748b;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .wrong-detail-card {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #ffffff;
+      border: 2.5px solid #fda4af;
+      border-radius: var(--radius-md);
+      padding: clamp(12px, 1.8vh, 20px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vh, 14px);
+      overflow-y: auto;
+    }
+
+    .wrong-q-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .wrong-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 599px) {
+      .wrong-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-box {
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .compare-box.user-ng {
+      background: #fef2f2;
+      border: 2px solid #f87171;
+      color: #7f1d1d;
+    }
+    .compare-box.right-ok {
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      color: #064e3b;
+    }
+    .compare-label {
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 3px;
+      opacity: 0.9;
+    }
+
+    .wrong-exp-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: clamp(13.5px, 1.7vw, 15.5px);
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.65;
+      overflow-y: auto;
+    }
+
+    .wrong-nav-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-wrong-nav {
+      height: 54px;
+      padding: 0 26px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #64748b;
+    }
+    .btn-wrong-nav:disabled {
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- スリムトップヘッダー -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button id="header-brand-btn" type="button" class="brand-title-btn">
+        <span>⚗️</span>
+        <span>大学受験 化学4択</span>
+      </button>
+
+      <div class="header-controls">
+        <button id="sound-toggle-btn" type="button" class="btn-header-pill" title="効果音切替">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="global-home-btn" type="button" class="btn-header-pill">
+          <span>🏠 ホーム</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- トースト通知 -->
+  <div id="toast-box" class="toast-box" role="status">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- メインビューポート（1画面完結） -->
+  <main class="viewport-main">
+
+    <!-- ========================================================================
+         SCREEN 1: 最初の画面（白い枠を廃止し、特大丸ボタンを直置き）
+         ======================================================================== -->
+    <section id="screen-home" class="screen minimal-screen active animate-pop">
+      <div class="frameless-group">
+        <h2 class="minimal-heading">分野</h2>
+        <div id="home-cat-grid" class="circle-row">
+          <button type="button" class="circle-btn cat-circle active" data-cat="all">
+            <span class="c-icon">🌐</span>
+            <span class="c-word">全分野</span>
+          </button>
+
+          <button type="button" class="circle-btn cat-circle" data-cat="theory">
+            <span class="c-icon">⚗️</span>
+            <span class="c-word">理論</span>
+          </button>
+
+          <button type="button" class="circle-btn cat-circle" data-cat="inorganic">
+            <span class="c-icon">🧪</span>
+            <span class="c-word">無機</span>
+          </button>
+
+          <button type="button" class="circle-btn cat-circle" data-cat="organic">
+            <span class="c-icon">🧬</span>
+            <span class="c-word">有機</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="frameless-group">
+        <h2 class="minimal-heading">難易度</h2>
+        <div id="home-diff-grid" class="circle-row">
+          <button type="button" class="circle-btn diff-circle active-easy" data-diff="easy">
+            <span class="c-icon">🌱</span>
+            <span class="c-word">初級</span>
+          </button>
+
+          <button type="button" class="circle-btn diff-circle" data-diff="medium">
+            <span class="c-icon">📘</span>
+            <span class="c-word">中級</span>
+          </button>
+
+          <button type="button" class="circle-btn diff-circle" data-diff="hard">
+            <span class="c-icon">🔥</span>
+            <span class="c-word">上級</span>
+          </button>
+
+          <button type="button" class="circle-btn diff-circle" data-diff="oni">
+            <span class="c-icon">👹</span>
+            <span class="c-word">鬼</span>
+          </button>
+
+          <button type="button" class="circle-btn diff-circle" data-diff="mix">
+            <span class="c-icon">🎯</span>
+            <span class="c-word">ミックス</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="minimal-footer">
+        <button id="go-to-setup-btn" type="button" class="btn-pill-main">次へ ➔</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 2: 二つ目の画面（白い枠を廃止し、特大丸ボタンを直置き）
+         ======================================================================== -->
+    <section id="screen-setup" class="screen minimal-screen animate-pop">
+      <div class="setup-top-pill-wrap">
+        <span id="setup-summary-pill" class="setup-summary-pill">全分野 ・ 初級</span>
+      </div>
+
+      <div class="frameless-group">
+        <h2 class="minimal-heading">問題数</h2>
+        <div id="count-options-grid" class="circle-row"></div>
+      </div>
+
+      <div class="frameless-group">
+        <h2 class="minimal-heading">制限時間</h2>
+        <div class="circle-row">
+          <button id="setup-timed-btn" type="button" class="circle-btn timer-circle timed-style active">
+            <span class="c-icon">⏱</span>
+            <span class="c-word">あり（15秒）</span>
+          </button>
+
+          <button id="setup-untimed-btn" type="button" class="circle-btn timer-circle untimed-style">
+            <span class="c-icon">📖</span>
+            <span class="c-word">なし</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="minimal-footer">
+        <button id="back-to-home-btn" type="button" class="btn-pill-back">← 戻る</button>
+        <button id="start-quiz-final-btn" type="button" class="btn-pill-start">スタート</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 3: クイズ画面
+         ======================================================================== -->
+    <section id="screen-quiz" class="screen quiz-screen">
+      <div class="status-strip">
+        <div class="status-row">
+          <div class="status-left">
+            <button id="quiz-inline-home-btn" type="button" class="btn-mini-home-pill">🏠 ホーム</button>
+            <span id="quiz-diff-badge" class="diff-pill" style="background: #16a34a;">初級</span>
+            <span id="quiz-category-badge" class="cat-pill">理論</span>
+            <span class="q-counter">第 <span id="quiz-current-num">1</span> / <span id="quiz-total-num">10</span> 問</span>
+          </div>
+
+          <div class="status-right">
+            <span id="combo-tag" class="combo-tag"><span id="quiz-combo">0</span> 連続正解</span>
+            <span class="score-tag">SCORE<strong id="quiz-score">0</strong></span>
+          </div>
+        </div>
+
+        <div id="timer-row" class="timer-row">
+          <div class="timer-track">
+            <div id="timer-bar-fill" class="timer-fill"></div>
+          </div>
+          <span id="timer-seconds-text" class="timer-sec">15.0s</span>
+        </div>
+
+        <div id="untimed-banner" class="untimed-banner">
+          📖 制限時間なし
+        </div>
+      </div>
+
+      <div id="question-box" class="question-card">
+        <div id="question-topic-tag" class="q-topic">#初級 / 理論</div>
+        <h2 id="question-text" class="q-body">問題を読み込み中...</h2>
+      </div>
+
+      <div id="choices-container" class="choices-area"></div>
+
+      <div id="explanation-panel" class="answer-drawer">
+        <div class="drawer-top">
+          <div class="drawer-judge">
+            <div id="result-icon-box" class="judge-icon">〇</div>
+            <div style="min-width: 0;">
+              <div id="result-status-text" class="judge-headline">正解！</div>
+              <div id="result-bonus-text" class="judge-meta">+100 pt</div>
+            </div>
+          </div>
+          <button id="next-question-btn" type="button" class="btn-next-q-pill">
+            <span id="next-btn-label">次の問題へ ➔</span>
+          </button>
+        </div>
+        <div id="explanation-text" class="drawer-explanation"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 4: 結果画面
+         ======================================================================== -->
+    <section id="screen-result" class="screen result-screen animate-pop">
+      <div class="result-summary-card">
+        <div id="result-title-label" style="font-size: 12px; font-weight: 900; color: #2563eb; letter-spacing: 0.05em;">SESSION RESULT</div>
+
+        <div class="result-stats-flex">
+          <div id="result-rank-badge" class="rank-badge rank-S">S</div>
+          <div class="stat-boxes">
+            <div class="stat-box">
+              <div class="stat-label">総合スコア</div>
+              <div id="result-final-score" class="stat-value" style="color: #059669;">1800</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">正答数 / 正答率</div>
+              <div id="result-accuracy" class="stat-value" style="color: #2563eb;">10/10 (100%)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">最大連続正解</div>
+              <div id="result-max-combo" class="stat-value" style="color: #d97706;">10</div>
+            </div>
+          </div>
+        </div>
+
+        <p id="result-comment" style="font-size: 12.5px; font-weight: 700; color: #334155;"></p>
+      </div>
+
+      <!-- 間違えた問題の解説を見るCTAエリア -->
+      <div id="wrong-review-cta-wrap" class="wrong-review-cta-wrap"></div>
+
+      <div class="result-action-row">
+        <button id="retry-same-btn" type="button" class="btn-res-pill btn-res-retry">🔄 もう一度</button>
+        <button id="result-to-setup-btn" type="button" class="btn-res-pill btn-res-review">⚙️ 設定変更</button>
+        <button id="result-home-btn" type="button" class="btn-res-pill btn-res-home">🏠 ホーム</button>
+      </div>
+
+      <div class="result-log-panel">
+        <div style="font-size: 12.5px; font-weight: 900; color: #1e293b;">今回の解答一覧（タップで解説を表示）</div>
+        <div id="result-history-list" class="log-scroll-area"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 5: 間違えた問題の解説ビュー
+         ======================================================================== -->
+    <section id="screen-wrong-review" class="screen wrong-review-screen animate-pop">
+      <div class="wrong-review-topbar">
+        <span id="wrong-review-counter" class="wrong-review-counter">間違えた問題 1 / 3</span>
+        <button id="back-to-result-btn" type="button" class="btn-back-to-result">結果に戻る</button>
+      </div>
+
+      <div class="wrong-detail-card">
+        <div class="wrong-q-box">
+          <div id="wrong-q-meta" style="font-size: 11.5px; font-weight: 900; color: #2563eb; margin-bottom: 4px;">#初級 / 理論</div>
+          <div id="wrong-q-text" style="font-size: clamp(14.5px, 2vw, 17.5px); font-weight: 900; color: #0f172a; line-height: 1.5;"></div>
+        </div>
+
+        <div class="wrong-compare-grid">
+          <div class="compare-box user-ng">
+            <div class="compare-label">❌ あなたの解答</div>
+            <div id="wrong-user-ans"></div>
+          </div>
+          <div class="compare-box right-ok">
+            <div class="compare-label">⭕ 正解</div>
+            <div id="wrong-right-ans"></div>
+          </div>
+        </div>
+
+        <div class="wrong-exp-box">
+          <div style="font-size: 12px; font-weight: 900; color: #b45309; margin-bottom: 4px;">💡 詳しい解説</div>
+          <div id="wrong-exp-text"></div>
+        </div>
+      </div>
+
+      <div class="wrong-nav-footer">
+        <button id="prev-wrong-btn" type="button" class="btn-wrong-nav">◀ 前の問題</button>
+        <button id="next-wrong-btn" type="button" class="btn-wrong-nav">次の問題 ▶</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. 全300問データベース（難易度4段階 × 分野3種 × 各25問・計算不要の知識問題）
+         ======================================================================== */
+      const RAW_DATA = [
+        /* ==================== 1. 初級（easy）× 理論（theory）：25問 ==================== */
+        ["e_t01", "easy", "theory", "固体が液体を経ずに直接気体になる状態変化の名称はどれか。", ["昇華", "凝縮", "融解", "凝固"], 0, "ヨウ素 I<sub>2</sub> やドライアイス CO<sub>2</sub> などが固体から直接気体になる変化を<strong>昇華</strong>といいます。"],
+        ["e_t02", "easy", "theory", "次のうち、2種類以上の純物質が混ざり合った「混合物」に分類されるものはどれか。", ["空気", "エタノール", "塩化ナトリウム", "ダイヤモンド"], 0, "<strong>空気</strong>は窒素・酸素・アルゴン・二酸化炭素などが混ざった混合物です。他は1種類の化学式で表せる純物質です。"],
+        ["e_t03", "easy", "theory", "沸点の異なる2種類以上の液体が混ざった混合物を加熱し、蒸気を冷却して分離する操作はどれか。", ["蒸留（分留）", "ろ過", "再結晶", "昇華法"], 0, "沸点の差を利用して液体を分離する操作が<strong>蒸留</strong>（液体どうしの混合物を分ける場合は<strong>分留</strong>）です。"],
+        ["e_t04", "easy", "theory", "次の元素のうち、単体に「同素体」が存在<strong>しない</strong>ものはどれか。", ["窒素（N）", "硫黄（S）", "炭素（C）", "酸素（O）"], 0, "同素体をもつ代表的な非金属元素は <strong>S・C・O・P（SCOP）</strong>の4元素です。窒素 N に同素体はありません。"],
+        ["e_t05", "easy", "theory", "原子番号（陽子の数）が同じで、中性子の数が異なる原子どうしを何というか。", ["同位体（アイソトープ）", "同素体", "異性体", "両性元素"], 0, "<sup>12</sup>C と <sup>13</sup>C のように陽子数が同じで中性子数が異なる原子どうしを<strong>同位体</strong>といいます。"],
+        ["e_t06", "easy", "theory", "原子の電子殻のうち、内側から3番目の「M殻」に収容できる最大の電子数はいくつか。", ["18個", "2個", "8個", "32個"], 0, "内側から <i>n</i> 番目の電子殻の最大収容電子数は 2<i>n</i><sup>2</sup> 個なので、M殻（<i>n</i>=3）は 2×3<sup>2</sup> = <strong>18個</strong>です。"],
+        ["e_t07", "easy", "theory", "陽イオンと陰イオンが静電気力（クーロン力）によって結びついてできる結合はどれか。", ["イオン結合", "共有結合", "金属結合", "水素結合"], 0, "金属元素の陽イオンと非金属元素の陰イオンが静電気力で引き合ってできる結合が<strong>イオン結合</strong>（例：NaCl）です。"],
+        ["e_t08", "easy", "theory", "非金属元素どうしが価電子を出し合って電子対を共有することでできる結合はどれか。", ["共有結合", "イオン結合", "金属結合", "配位結合"], 0, "非金属元素の原子どうしが不対電子を出し合って共有電子対をつくる結合を<strong>共有結合</strong>といいます。"],
+        ["e_t09", "easy", "theory", "金属結晶において、陽イオンの間を自由に動き回り、電気伝導性や展性・延性の原因となる電子を何というか。", ["自由電子", "不対電子", "共有電子対", "非共有電子対"], 0, "価電子が特定の原子に属さず結晶全体を自由に動き回る<strong>自由電子</strong>が金属結合をつくります。"],
+        ["e_t10", "easy", "theory", "ドライアイス（CO<sub>2</sub>）やナフタレンのように、多数の分子が分子間力で規則正しく配列してできる結晶はどれか。", ["分子結晶", "イオン結晶", "共有結合結晶", "金属結晶"], 0, "分子が弱い分子間力で集まった結晶を<strong>分子結晶</strong>といい、一般に融点が低く昇華しやすいものもあります。"],
+        ["e_t11", "easy", "theory", "1 mol あたりの粒子の個数を表す定数（約 6.02×10<sup>23</sup> /mol）を何というか。", ["アボガドロ定数", "ファラデー定数", "気体定数", "平衡定数"], 0, "1 mol の物質に含まれる構成粒子の個数を表す定数を<strong>アボガドロ定数 <i>N</i><sub>A</sub></strong> といいます。"],
+        ["e_t12", "easy", "theory", "水に溶けて陽イオンと陰イオンに電離し、その水溶液に電流が流れる物質を何というか。", ["電解質", "非電解質", "両性物質", "不揮発性物質"], 0, "NaCl や HCl のように水溶液が電気伝導性を示す物質を<strong>電解質</strong>、スクロースやエタノールを非電解質といいます。"],
+        ["e_t13", "easy", "theory", "25℃の水溶液において、pH の値が最も小さい（酸性が最も強い）ものはどれか。", ["0.1 mol/L 塩酸", "0.1 mol/L 酢酸水溶液", "純水", "0.1 mol/L 水酸化ナトリウム水溶液"], 0, "酸性が強いほど [H<sup>+</sup>] が大きく <strong>pH は小さく</strong>なります。強酸である塩酸が最小です。"],
+        ["e_t14", "easy", "theory", "ブレンステッド・ローリーの定義における「酸」とはどのような物質か。", ["相手に水素イオン（H<sup>+</sup>）を与える物質", "相手から水素イオン（H<sup>+</sup>）を受け取る物質", "水中で電離して OH<sup>−</sup> を生じる物質", "相手から電子を受け取る物質"], 0, "ブレンステッド・ローリーの定義では、<strong>H<sup>+</sup> を与える物質が酸</strong>、<strong>H<sup>+</sup> を受け取る物質が塩基</strong>です。"],
+        ["e_t15", "easy", "theory", "酸化還元反応において、ある原子やイオンが「電子（e<sup>−</sup>）を失う」変化を何というか。", ["酸化", "還元", "中和", "けん化"], 0, "「電子 e<sup>−</sup> を失う（酸化数が増える）」変化が<strong>酸化</strong>、「電子を受け取る（酸化数が減る）」変化が<strong>還元</strong>です。"],
+        ["e_t16", "easy", "theory", "気体が冷えて液体になる状態変化の名称はどれか。", ["凝縮", "昇華", "融解", "蒸発"], 0, "気体が液体になる変化は<strong>凝縮</strong>、固体が液体になる変化は融解、液体が気体になる変化は蒸発です。"],
+        ["e_t17", "easy", "theory", "結晶が融解するときに吸収する熱量を何というか。", ["融解エンタルピー（融解熱）", "蒸発エンタルピー", "昇華エンタルピー", "燃焼エンタルピー"], 0, "固体 1 mol が液体になるときに吸収する熱量を<strong>融解エンタルピー（融解熱）</strong>といいます。"],
+        ["e_t18", "easy", "theory", "温度による溶解度の差を利用して、高温で溶かした溶液を冷却し純粋な結晶を析出させる分離法はどれか。", ["再結晶", "ろ過", "抽出", "クロマトグラフィー"], 0, "硝酸カリウムなどの固体不純物を除くときに用いる、溶解度差を利用した精製操作は<strong>再結晶</strong>です。"],
+        ["e_t19", "easy", "theory", "周期表の縦の列を「族」というのに対し、横の行を何というか。", ["周期", "殻", "典型", "遷移"], 0, "周期表の横の行は第1〜第7<strong>周期</strong>であり、同じ周期の元素は最も外側の電子殻が同じです。"],
+        ["e_t20", "easy", "theory", "原子の最も外側の電子殻（最外殻）にある電子のうち、化学結合に関与する電子を何というか（希ガスは0個とする）。", ["価電子", "自由電子", "内殻電子", "不対電子"], 0, "化学的性質を決める<strong>価電子</strong>の数は、第1・2族および第13〜17族では族番号の1の位に等しく、希ガス（第18族）は0個です。"],
+        ["e_t21", "easy", "theory", "イオン化エネルギーが最も小さく、1価の陽イオンになりやすい典型元素のグループ（第1族のうち水素を除く）を何というか。", ["アルカリ金属", "アルカリ土類金属", "ハロゲン", "希ガス"], 0, "Li, Na, K, Rb, Cs, Fr の6元素を<strong>アルカリ金属</strong>といい、1価の陽イオンに極めてなりやすい性質をもちます。"],
+        ["e_t22", "easy", "theory", "電子親和力が大きく、1価の陰イオンになりやすい第17族元素の総称はどれか。", ["ハロゲン", "希ガス", "アルカリ金属", "両性元素"], 0, "F, Cl, Br, I などの第17族元素を<strong>ハロゲン</strong>といい、単体は有色の二原子分子をつくります。"],
+        ["e_t23", "easy", "theory", "一方の原子だけが共有電子対を出し、もう一方の原子がその電子対を共有することでできる結合を何というか。", ["配位結合", "イオン結合", "金属結合", "水素結合"], 0, "アンモニウムイオン NH<sub>4</sub><sup>+</sup> やオキソニウムイオン H<sub>3</sub>O<sup>+</sup> に含まれる結合を<strong>配位結合</strong>といいます。"],
+        ["e_t24", "easy", "theory", "酸化還元反応において、相手を酸化し、自身は還元される物質を何というか。", ["酸化剤", "還元剤", "触媒", "電解質"], 0, "相手から電子を奪って<strong>相手を酸化し、自分は還元される物質が酸化剤</strong>（KMnO<sub>4</sub> や O<sub>3</sub> など）です。"],
+        ["e_t25", "easy", "theory", "イオン化傾向が最も大きい金属元素はどれか。", ["リチウム（Li）", "金（Au）", "銅（Cu）", "鉄（Fe）"], 0, "金属のイオン化列は <strong>Li ＞ K ＞ Ca ＞ Na ＞ Mg ＞ Al ＞ Zn ＞ Fe ＞ Ni ＞ Sn ＞ Pb ＞ (H<sub>2</sub>) ＞ Cu ＞ Hg ＞ Ag ＞ Pt ＞ Au</strong> であり、Li が最大です。"],
+
+        /* ==================== 2. 初級（easy）× 無機（inorganic）：25問 ==================== */
+        ["e_i01", "easy", "inorganic", "ナトリウム（Na）およびナトリウム化合物が示す炎色反応の色はどれか。", ["黄色", "赤色", "青緑色", "赤紫色"], 0, "Na は<strong>黄色</strong>です（Li：赤、Na：黄、K：赤紫、Cu：青緑、Ca：橙赤、Ba：黄緑）。"],
+        ["e_i02", "easy", "inorganic", "カリウム（K）およびカリウム化合物が示す炎色反応の色はどれか。", ["赤紫色", "黄色", "黄緑色", "橙赤色"], 0, "K は<strong>赤紫色</strong>を示します。ナトリウムの黄色と区別するためコバルトガラスを通して観察することもあります。"],
+        ["e_i03", "easy", "inorganic", "銅（Cu）および銅化合物が示す炎色反応の色はどれか。", ["青緑色", "赤色", "黄色", "赤紫色"], 0, "Cu は<strong>青緑色</strong>、カルシウム Ca は<strong>橙赤色</strong>、バリウム Ba は<strong>黄緑色</strong>を示します。"],
+        ["e_i04", "easy", "inorganic", "常温・常圧で<strong>赤褐色の液体</strong>であるハロゲンの単体はどれか。", ["臭素（Br<sub>2</sub>）", "塩素（Cl<sub>2</sub>）", "ヨウ素（I<sub>2</sub>）", "フッ素（F<sub>2</sub>）"], 0, "F<sub>2</sub>（淡黄色気体）、Cl<sub>2</sub>（黄緑色気体）、<strong>Br<sub>2</sub>（赤褐色液体）</strong>、I<sub>2</sub>（黒紫色固体）です。"],
+        ["e_i05", "easy", "inorganic", "常温・常圧で<strong>黒紫色の固体</strong>であり、加熱すると昇華して紫色の蒸気になるハロゲン単体はどれか。", ["ヨウ素（I<sub>2</sub>）", "臭素（Br<sub>2</sub>）", "塩素（Cl<sub>2</sub>）", "フッ素（F<sub>2</sub>）"], 0, "<strong>ヨウ素（I<sub>2</sub>）</strong>は金属光沢をもつ黒紫色固体で、昇華性をもちます。"],
+        ["e_i06", "easy", "inorganic", "第18族元素である希ガス（He, Ne, Ar など）の単体の特徴として正しいものはどれか。", ["単原子分子として存在し、化学反応性が極めて乏しい", "二原子分子として存在し、強い酸化力をもつ", "水に極めてよく溶け、強い塩基性を示す", "すべて有色の気体である"], 0, "希ガスは最外殻電子が閉殻で極めて安定なため、<strong>単原子分子</strong>として存在し他元素とほとんど反応しません。"],
+        ["e_i07", "easy", "inorganic", "ナトリウム（Na）の単体は空気中の酸素や水と激しく反応するため、何の中に保存するか。", ["石油中", "水中", "エタノール中", "濃塩酸中"], 0, "Na や K などのアルカリ金属は水やエタノールとも激しく反応して H<sub>2</sub> を発生するため、<strong>石油（灯油）中</strong>に保存します。"],
+        ["e_i08", "easy", "inorganic", "ナトリウムの単体を水に入れると激しく反応して溶け、水溶液は塩基性を示す。このとき発生する気体はどれか。", ["水素（H<sub>2</sub>）", "酸素（O<sub>2</sub>）", "窒素（N<sub>2</sub>）", "二酸化炭素（CO<sub>2</sub>）"], 0, "2Na + 2H<sub>2</sub>O → 2NaOH + <strong>H<sub>2</sub>↑</strong> により水素が発生します。"],
+        ["e_i09", "easy", "inorganic", "空気の約78％（体積比）を占め、常温では極めて安定で反応しにくい気体はどれか。", ["窒素（N<sub>2</sub>）", "酸素（O<sub>2</sub>）", "アルゴン（Ar）", "二酸化炭素（CO<sub>2</sub>）"], 0, "<strong>窒素（N<sub>2</sub>）</strong>は強い三重結合 N≡N をもつため常温では非常に安定です。"],
+        ["e_i10", "easy", "inorganic", "石灰水（水酸化カルシウム水溶液）に二酸化炭素（CO<sub>2</sub>）を通じると生じる白色沈殿はどれか。", ["炭酸カルシウム（CaCO<sub>3</sub>）", "炭酸水素カルシウム（Ca(HCO<sub>3</sub>)<sub>2</sub>）", "酸化カルシウム（CaO）", "塩化カルシウム（CaCl<sub>2</sub>）"], 0, "Ca(OH)<sub>2</sub> + CO<sub>2</sub> → <strong>CaCO<sub>3</sub>↓</strong> + H<sub>2</sub>O により白濁します。"],
+        ["e_i11", "easy", "inorganic", "アンモニア（NH<sub>3</sub>）を実験室で捕集する方法として最も適切なものはどれか。", ["上方置換法", "下方置換法", "水上置換法", "濃硫酸に通してから水上置換法"], 0, "NH<sub>3</sub> は<strong>水に極めて溶けやすく、空気より軽い（分子量17＜28.8）</strong>ため、<strong>上方置換法</strong>で捕集します。"],
+        ["e_i12", "easy", "inorganic", "アンモニア（NH<sub>3</sub>）に濃塩酸を近づけると白煙を生じる。この白煙の正体はどれか。", ["塩化アンモニウム（NH<sub>4</sub>Cl）の微粒子", "塩化水素（HCl）の気体", "塩素（Cl<sub>2</sub>）の気体", "水酸化ナトリウムの微粒子"], 0, "NH<sub>3</sub> + HCl → <strong>NH<sub>4</sub>Cl</strong> の中和反応により塩化アンモニウムの白色微粒子（白煙）が生じます。"],
+        ["e_i13", "easy", "inorganic", "塩化ナトリウム（NaCl）に濃硫酸を加えて加熱したときに発生する、水に極めてよく溶けて強酸性を示す気体はどれか。", ["塩化水素（HCl）", "塩素（Cl<sub>2</sub>）", "水素（H<sub>2</sub>）", "二酸化硫黄（SO<sub>2</sub>）"], 0, "不揮発性の濃硫酸が揮発性の酸を追い出す反応により<strong>塩化水素（HCl）</strong>が発生します。"],
+        ["e_i14", "easy", "inorganic", "次の金属のうち、電気伝導性・熱伝導性が全金属中で銀（Ag）に次いで2番目に大きく、電線などに広く使われる赤褐色の金属はどれか。", ["銅（Cu）", "鉄（Fe）", "アルミニウム（Al）", "鉛（Pb）"], 0, "<strong>銅（Cu）</strong>は赤褐色の光沢をもち、銀に次ぐ高い電気・熱伝導性を示します。"],
+        ["e_i15", "easy", "inorganic", "濃硫酸（H<sub>2</sub>SO<sub>4</sub>）の性質として<strong>誤っている</strong>ものはどれか。", ["塩基性気体であるアンモニア（NH<sub>3</sub>）の乾燥剤に最適である", "吸湿性が強く、中性・酸性気体の乾燥剤に使われる", "沸点が高く不揮発性の酸である", "スクロースなどの有機物から水を奪う脱水作用をもつ"], 0, "濃硫酸は酸性物質なので、塩基性気体の <strong>NH<sub>3</sub> と中和反応</strong>してしまうため乾燥剤には使えません。"],
+        ["e_i16", "easy", "inorganic", "リチウム（Li）およびリチウム化合物が示す炎色反応の色はどれか。", ["赤色", "黄色", "青緑色", "黄緑色"], 0, "<strong>リチウム（Li）は赤色</strong>（ストロンチウム Sr は紅赤色）を示します。"],
+        ["e_i17", "easy", "inorganic", "バリウム（Ba）およびバリウム化合物が示す炎色反応の色はどれか。", ["黄緑色", "赤紫色", "黄色", "橙赤色"], 0, "<strong>バリウム（Ba）は黄緑色</strong>、カルシウム（Ca）は橙赤色を示します。"],
+        ["e_i18", "easy", "inorganic", "常温・常圧で<strong>黄緑色の有毒な気体</strong>であるハロゲン単体はどれか。", ["塩素（Cl<sub>2</sub>）", "フッ素（F<sub>2</sub>）", "臭素（Br<sub>2</sub>）", "ヨウ素（I<sub>2</sub>）"], 0, "<strong>塩素（Cl<sub>2</sub>）</strong>は黄緑色・刺激臭の有毒気体で、空気より重く下方置換法で捕集します。"],
+        ["e_i19", "easy", "inorganic", "腐卵臭（卵が腐ったような悪臭）をもつ有毒な気体で、重金属イオンと反応して黒色などの硫化物沈殿をつくる物質はどれか。", ["硫化水素（H<sub>2</sub>S）", "二酸化硫黄（SO<sub>2</sub>）", "アンモニア（NH<sub>3</sub>）", "一酸化炭素（CO）"], 0, "<strong>硫化水素（H<sub>2</sub>S）</strong>は腐卵臭の弱酸性気体で、強い還元力をもちます。"],
+        ["e_i20", "easy", "inorganic", "希硫酸をうすめる操作として正しい方法はどれか。", ["多量の水の中に、濃硫酸をかき混ぜながら少しずつ加える", "濃硫酸の中に、水を勢いよく注ぎ込む", "濃硫酸と水を同時に混ぜてから沸騰させる", "濃硫酸をガラス棒なしで一気に水へ入れる"], 0, "濃硫酸は水と混ざると大きな<strong>溶解熱</strong>を発し水が沸騰して飛び散る危険があるため、<strong>必ず水に濃硫酸を少しずつ加えます</strong>。"],
+        ["e_i21", "easy", "inorganic", "水に溶かすと強い塩基性を示す「苛性ソーダ」とも呼ばれる白色固体の化学式はどれか。", ["NaOH", "Na<sub>2</sub>CO<sub>3</sub>", "NaHCO<sub>3</sub>", "NaCl"], 0, "水酸化ナトリウム <strong>NaOH</strong> は潮解性をもち、空気中の水蒸気や CO<sub>2</sub> を吸収します。"],
+        ["e_i22", "easy", "inorganic", "鉄（Fe）の単体に関する記述として<strong>誤っている</strong>ものはどれか。", ["炎色反応で鮮やかな青緑色を示す", "磁石に引きつけられる強磁性体である", "希塩酸や希硫酸に溶けて水素を発生する", "湿った空気中で酸化されて赤さび（Fe<sub>2</sub>O<sub>3</sub>・<i>n</i>H<sub>2</sub>O）を生じる"], 0, "鉄（Fe）は<strong>炎色反応を示しません</strong>（青緑色は銅 Cu です）。"],
+        ["e_i23", "easy", "inorganic", "金（Au）や白金（Pt）に次いで展性・延性が極めて大きく、熱・電気伝導性が全金属中で最大の金属はどれか。", ["銀（Ag）", "銅（Cu）", "アルミニウム（Al）", "亜鉛（Zn）"], 0, "<strong>銀（Ag）</strong>は全金属中で最も電気伝導性・熱伝導性が大きく、塩酸や希硫酸には溶けませんが硝酸や熱濃硫酸には溶けます。"],
+        ["e_i24", "easy", "inorganic", "密度が約 2.7 g/cm<sup>3</sup> と非常に軽く、一円硬貨やジュラルミンなどの軽合金の主成分となる金属はどれか。", ["アルミニウム（Al）", "鉛（Pb）", "鉄（Fe）", "銅（Cu）"], 0, "<strong>アルミニウム（Al）</strong>は軽金属の代表であり、両性元素として酸にも強塩基にも溶けます。"],
+        ["e_i25", "easy", "inorganic", "塩化銀（AgCl）の沈殿の色として正しいものはどれか。", ["白色", "淡黄色", "黄色", "黒色"], 0, "AgCl は<strong>白色</strong>、AgBr は淡黄色、AgI は黄色、Ag<sub>2</sub>S は黒色の沈殿です。"],
+
+        /* ==================== 3. 初級（easy）× 有機（organic）：25問 ==================== */
+        ["e_o01", "easy", "organic", "炭素原子間の結合がすべて単結合からなる鎖式飽和炭化水素（アルカン）の一般式はどれか。", ["C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>", "C<sub><i>n</i></sub>H<sub>2<i>n</i></sub>", "C<sub><i>n</i></sub>H<sub>2<i>n</i>−2</sub>", "C<sub><i>n</i></sub>H<sub><i>n</i></sub>"], 0, "アルカンは <strong>C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub></strong>、アルケンは C<sub><i>n</i></sub>H<sub>2<i>n</i></sub>、アルキンは C<sub><i>n</i></sub>H<sub>2<i>n</i>−2</sub> です。"],
+        ["e_o02", "easy", "organic", "アルコール類に共通して含まれる官能基「−OH」の名称はどれか。", ["ヒドロキシ基", "カルボキシ基", "ホルミル基", "アミノ基"], 0, "−OH は<strong>ヒドロキシ基</strong>、−COOH はカルボキシ基、−CHO はホルミル基、−NH<sub>2</sub> はアミノ基です。"],
+        ["e_o03", "easy", "organic", "カルボン酸類に共通して含まれる官能基「−COOH」の名称はどれか。", ["カルボキシ基", "ヒドロキシ基", "カルボニル基", "ニトロ基"], 0, "−COOH は<strong>カルボキシ基</strong>であり、水中で一部電離して弱酸性を示します。"],
+        ["e_o04", "easy", "organic", "アルデヒド類に共通して含まれる官能基「−CHO」の名称はどれか。", ["ホルミル基", "ヒドロキシ基", "スルホ基", "エーテル結合"], 0, "−CHO は<strong>ホルミル基</strong>であり、銀鏡反応やフェーリング反応などの還元性を示します。"],
+        ["e_o05", "easy", "organic", "最も簡単なアルカンであるメタン（CH<sub>4</sub>）の分子の立体構造はどれか。", ["正四面体形", "直線形", "折れ線形", "同一平面上の正方形"], 0, "メタン（CH<sub>4</sub>）の4本の C−H 結合は等価であり、<strong>正四面体構造</strong>をとります。"],
+        ["e_o06", "easy", "organic", "エチレン（C<sub>2</sub>H<sub>4</sub>）を赤褐色の臭素水に通じると、臭素が付加して溶液の色はどう変化するか。", ["赤褐色が消えて無色になる", "濃青色に変化する", "赤褐色のまま変化しない", "黒色沈殿が生じる"], 0, "C=C 二重結合に Br<sub>2</sub> が<strong>付加反応</strong>して 1,2-ジブロモエタン（無色）になるため、<strong>臭素水の赤褐色が脱色</strong>されます。"],
+        ["e_o07", "easy", "organic", "炭化カルシウム（カーバイド：CaC<sub>2</sub>）に水を加えたときに発生する三重結合をもつ気体はどれか。", ["アセチレン（C<sub>2</sub>H<sub>2</sub>）", "エチレン（C<sub>2</sub>H<sub>4</sub>）", "メタン（CH<sub>4</sub>）", "ベンゼン（C<sub>6</sub>H<sub>6</sub>）"], 0, "CaC<sub>2</sub> + 2H<sub>2</sub>O → Ca(OH)<sub>2</sub> + <strong>C<sub>2</sub>H<sub>2</sub>↑（アセチレン）</strong>は超頻出の製法です。"],
+        ["e_o08", "easy", "organic", "エタノール（C<sub>2</sub>H<sub>5</sub>OH）に金属ナトリウム（Na）の小片を加えたときに発生する気体はどれか。", ["水素（H<sub>2</sub>）", "酸素（O<sub>2</sub>）", "二酸化炭素（CO<sub>2</sub>）", "メタン（CH<sub>4</sub>）"], 0, "2C<sub>2</sub>H<sub>5</sub>OH + 2Na → 2C<sub>2</sub>H<sub>5</sub>ONa + <strong>H<sub>2</sub>↑</strong> により水素が発生します（ジメチルエーテルは反応しません）。"],
+        ["e_o09", "easy", "organic", "酢酸（CH<sub>3</sub>COOH）水溶液に炭酸水素ナトリウム（NaHCO<sub>3</sub>）を加えたときに発生する気体はどれか。", ["二酸化炭素（CO<sub>2</sub>）", "水素（H<sub>2</sub>）", "酸素（O<sub>2</sub>）", "アンモニア（NH<sub>3</sub>）"], 0, "カルボン酸は炭酸よりも強い酸であるため、NaHCO<sub>3</sub> と反応して <strong>CO<sub>2</sub> を発生</strong>します。"],
+        ["e_o10", "easy", "organic", "カルボン酸とアルコールに少量の濃硫酸を加えて加熱すると、脱水縮合して何が生じるか。", ["エステル", "エーテル", "ケトン", "アミド"], 0, "R−COOH + R′−OH ⇄ R−COO−R′ + H<sub>2</sub>O により果実臭をもつ<strong>エステル</strong>が生成します。"],
+        ["e_o11", "easy", "organic", "ベンゼン（C<sub>6</sub>H<sub>6</sub>）の6個の炭素原子と6個の水素原子はどのような立体構造をとっているか。", ["同一平面上にある正六角形構造", "いす形とふね形をとる立体構造", "正四面体構造", "直線形構造"], 0, "ベンゼン環の12個の原子すべてが<strong>同一平面上の正六角形</strong>を形成します。"],
+        ["e_o12", "easy", "organic", "ベンゼンに濃硝酸と濃硫酸の混合物（混酸）を加えて温めると、置換反応によって生成する淡黄色油状の液体はどれか。", ["ニトロベンゼン", "アニリン", "フェノール", "トルエン"], 0, "ベンゼンの H 原子1個が −NO<sub>2</sub> 基に置き換わる<strong>ニトロ化</strong>により<strong>ニトロベンゼン</strong>が生成します。"],
+        ["e_o13", "easy", "organic", "フェノール（C<sub>6</sub>H<sub>5</sub>OH）の水溶液の液性と、炭酸（H<sub>2</sub>CO<sub>3</sub>）との酸の強弱関係として正しいものはどれか。", ["ごく弱い酸性を示し、炭酸よりも弱い酸である", "強い酸性を示し、塩酸よりも強い酸である", "弱塩基性を示し、アンモニアよりも強い塩基である", "完全に中性であり、水酸化ナトリウムとも反応しない"], 0, "フェノールは<strong>ごく弱い酸</strong>（カルボン酸 ＞ 炭酸 ＞ フェノール）であり、NaOH とは中和しますが NaHCO<sub>3</sub> とは反応しません。"],
+        ["e_o14", "easy", "organic", "デンプン水溶液にヨウ素ヨウ化カリウム水溶液を加えると何色に呈色するか。", ["青紫色〜濃青色", "黄色", "赤褐色", "無色透明になる"], 0, "らせん構造のデンプン分子の内部にヨウ素分子が入り込み、<strong>青紫色〜濃青色</strong>に呈色します（加熱すると消え、冷やすと戻ります）。"],
+        ["e_o15", "easy", "organic", "2分子のα-アミノ酸から水1分子がとれて生じる「−CONH−」の結合を何というか。", ["ペプチド結合", "エステル結合", "グリコシド結合", "ジスルフィド結合"], 0, "アミノ酸どうしをつなぐアミド結合（−CONH−）を特に<strong>ペプチド結合</strong>と呼びます。"],
+        ["e_o16", "easy", "organic", "分子式は同じであるが、原子の結合順序や立体配置が異なる化合物どうしの関係を何というか。", ["異性体", "同位体", "同素体", "単量体"], 0, "エタノール（C<sub>2</sub>H<sub>5</sub>OH）とジメチルエーテル（CH<sub>3</sub>OCH<sub>3</sub>）のように分子式が同じで構造や性質が異なる化合物どうしを<strong>異性体</strong>といいます。"],
+        ["e_o17", "easy", "organic", "最も簡単なアルキンであるアセチレン（C<sub>2</sub>H<sub>2</sub>）分子の立体構造はどれか。", ["直線形", "正四面体形", "折れ線形", "正六角形"], 0, "H−C≡C−H の4個の原子はすべて<strong>一直線上（直線形）</strong>に並びます。"],
+        ["e_o18", "easy", "organic", "エタノールに濃硫酸を加えて約 160〜170℃ に加熱すると、分子内脱水が起こって生じる気体はどれか。", ["エチレン（C<sub>2</sub>H<sub>4</sub>）", "ジエチルエーテル（C<sub>2</sub>H<sub>5</sub>OC<sub>2</sub>H<sub>5</sub>）", "アセトアルデヒド（CH<sub>3</sub>CHO）", "酢酸（CH<sub>3</sub>COOH）"], 0, "160〜170℃ では<strong>分子内脱水</strong>により<strong>エチレン</strong>が生じ、130〜140℃ では分子間脱水によりジエチルエーテルが生じます。"],
+        ["e_o19", "easy", "organic", "エタノールを穏やかに酸化すると生じる刺激臭のある液体はどれか。", ["アセトアルデヒド（CH<sub>3</sub>CHO）", "アセトン（CH<sub>3</sub>COCH<sub>3</sub>）", "ジメチルエーテル（CH<sub>3</sub>OCH<sub>3</sub>）", "ギ酸（HCOOH）"], 0, "第一級アルコールであるエタノールは酸化されるとまず<strong>アセトアルデヒド</strong>になり、さらに酸化されると酢酸になります。"],
+        ["e_o20", "easy", "organic", "エステルに水酸化ナトリウム水溶液を加えて加熱し、カルボン酸のナトリウム塩とアルコールに分解する反応を何というか。", ["けん化", "エステル化", "ニトロ化", "ジアゾ化"], 0, "エステルや油脂を強塩基で加水分解する反応を<strong>けん化</strong>といい、高級脂肪酸のナトリウム塩がセッケンになります。"],
+        ["e_o21", "easy", "organic", "ニトロベンゼンにスズ（Sn）と濃塩酸を加えて還元したのち、水酸化ナトリウム水溶液を加えると得られる油状の液体はどれか。", ["アニリン（C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>）", "フェノール（C<sub>6</sub>H<sub>5</sub>OH）", "安息香酸（C<sub>6</sub>H<sub>5</sub>COOH）", "トルエン（C<sub>6</sub>H<sub>5</sub>CH<sub>3</sub>）"], 0, "ニトロベンゼンを還元して生じたアニリン塩酸塩に強塩基を加えると、弱塩基である<strong>アニリン</strong>が遊離します。"],
+        ["e_o22", "easy", "organic", "ベンゼン環の2つの置換基が隣り合う位置（1,2-位）にある異性体を何というか。", ["オルト（<i>o</i>-）体", "メタ（<i>m</i>-）体", "パラ（<i>p</i>-）体", "シス（<i>cis</i>-）体"], 0, "二置換ベンゼンでは、1,2-位が<strong>オルト（<i>o</i>-）</strong>、1,3-位が<strong>メタ（<i>m</i>-）</strong>、1,4-位が<strong>パラ（<i>p</i>-）</strong>です。"],
+        ["e_o23", "easy", "organic", "天然の油脂を構成している3価のアルコールはどれか。", ["グリセリン", "エチレングリコール", "メタノール", "フェノール"], 0, "油脂は1分子の<strong>グリセリン</strong>（C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>）と3分子の高級脂肪酸がエステル結合したトリグリセリドです。"],
+        ["e_o24", "easy", "organic", "光合成によって植物体内でつくられる代表的な単糖類（分子式 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>）はどれか。", ["グルコース（ブドウ糖）", "スクロース（ショ糖）", "マルトース（麦芽糖）", "セルロース"], 0, "<strong>グルコース</strong>は単糖類（C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>）、スクロースとマルトースは二糖類、セルロースは多糖類です。"],
+        ["e_o25", "easy", "organic", "ポリエチレンやポリ塩化ビニルのように、二重結合をもつ単量体が次々と結合して高分子になる重合様式を何というか。", ["付加重合", "縮合重合", "開環重合", "付加縮合"], 0, "小さな分子が脱離せずに二重結合が開いてつながる重合を<strong>付加重合</strong>といいます。"],
+
+        /* ==================== 4. 中級（medium）× 理論（theory）：25問 ==================== */
+        ["m_t01", "medium", "theory", "第16族元素の水素化物（H<sub>2</sub>O, H<sub>2</sub>S, H<sub>2</sub>Se, H<sub>2</sub>Te）の中で、分子量が最小である H<sub>2</sub>O の沸点が異常に高い理由はどれか。", ["分子間に強い水素結合が働くため", "分子量が小さいほど分子間力が大きくなるため", "水分子が直線形構造をとるため", "イオン結合で結晶をつくっているため"], 0, "電気陰性度の大きい O 原子と H 原子の間に強い<strong>水素結合</strong>が働くため、H<sub>2</sub>O の沸点は 100℃ と異常に高くなります。"],
+        ["m_t02", "medium", "theory", "すべての分子の間に働き、一般に分子量が大きい（電子数が多い）分子ほど強くなる分子間力はどれか。", ["ファンデルワールス力", "水素結合", "イオン結合", "配位結合"], 0, "無極性分子も含めすべての分子間に働く弱い引力を<strong>ファンデルワールス力</strong>といいます。"],
+        ["m_t03", "medium", "theory", "可逆反応 N<sub>2</sub>(気) + 3H<sub>2</sub>(気) ⇄ 2NH<sub>3</sub>(気) （正反応は発熱反応）で、NH<sub>3</sub> の収率を高める条件の組み合わせはどれか。", ["温度を下げ、圧力を高くする", "温度を上げ、圧力を高くする", "温度を下げ、圧力を低くする", "温度を上げ、圧力を低くする"], 0, "ルシャトリエの原理より、発熱反応は<strong>低温</strong>で右へ移動し、気体分子数が 4→2 に減る反応は<strong>高圧</strong>で右へ移動します。"],
+        ["m_t04", "medium", "theory", "可逆反応 H<sub>2</sub>(気) + I<sub>2</sub>(気) ⇄ 2HI(気) の平衡状態において、温度一定のまま容器の体積を半分にして<strong>圧力を2倍</strong>にすると平衡はどうなるか。", ["反応の前後で気体分子の総数が変わらないため、平衡は移動しない", "右方向（HI が増える向き）へ移動する", "左方向（H<sub>2</sub> と I<sub>2</sub> が増える向き）へ移動する", "平衡定数 <i>K</i> が2倍になる"], 0, "左辺 2 mol ⇄ 右辺 2 mol で<strong>気体分子数が変化しない</strong>反応では、圧力を変えても平衡は移動しません。"],
+        ["m_t05", "medium", "theory", "鉛蓄電池を放電させたとき、正極板（PbO<sub>2</sub>）と負極板（Pb）の質量変化として正しい組み合わせはどれか。", ["正極：増加する、負極：増加する", "正極：減少する、負極：増加する", "正極：増加する、負極：減少する", "正極：減少する、負極：減少する"], 0, "放電により正極（PbO<sub>2</sub>→PbSO<sub>4</sub>）も負極（Pb→PbSO<sub>4</sub>）も硫酸イオンと結びつくため、<strong>両極とも質量が増加</strong>します。"],
+        ["m_t06", "medium", "theory", "鉛蓄電池を放電させ続けると、電解液である希硫酸の濃度はどう変化するか。", ["水（H<sub>2</sub>O）が生成し硫酸（H<sub>2</sub>SO<sub>4</sub>）が消費されるため、濃度は低下する", "硫酸が生成するため、濃度は上昇する", "濃度は全く変化しない", "強塩基性に変化する"], 0, "全体の反応は Pb + PbO<sub>2</sub> + 2H<sub>2</sub>SO<sub>4</sub> → 2PbSO<sub>4</sub> + 2H<sub>2</sub>O なので、放電すると<strong>希硫酸の密度・濃度は低下</strong>します。"],
+        ["m_t07", "medium", "theory", "ダニエル電池（Zn | ZnSO<sub>4</sub>aq || CuSO<sub>4</sub>aq | Cu）の放電時における変化として<strong>誤っている</strong>ものはどれか。", ["正極の銅板が溶け出して質量が減少する", "負極の亜鉛板が溶け出して Zn<sup>2+</sup> になる", "電子は導線を通って負極（Zn）から正極（Cu）へ流れる", "正極では Cu<sup>2+</sup> が電子を受け取って単体の Cu が析出する"], 0, "イオン化傾向が大きい <strong>Zn（負極）が溶け出し</strong>、正極では Cu<sup>2+</sup> が析出するため<strong>銅板の質量は増加</strong>します。"],
+        ["m_t08", "medium", "theory", "白金（Pt）電極を用いて<strong>塩化ナトリウム（NaCl）水溶液</strong>を電気分解したとき、陰極と陽極で発生する気体の組み合わせはどれか。", ["陰極：水素（H<sub>2</sub>）、陽極：塩素（Cl<sub>2</sub>）", "陰極：ナトリウム蒸気、陽極：酸素（O<sub>2</sub>）", "陰極：水素（H<sub>2</sub>）、陽極：酸素（O<sub>2</sub>）", "陰極：塩素（Cl<sub>2</sub>）、陽極：水素（H<sub>2</sub>）"], 0, "Na<sup>+</sup> は水中で還元されず水が還元されて<strong>陰極で H<sub>2</sub></strong>、Cl<sup>−</sup> が酸化されて<strong>陽極で Cl<sub>2</sub></strong> が発生します。"],
+        ["m_t09", "medium", "theory", "炭素（C）や白金（Pt）などの不活性電極を用いて<strong>硫酸銅(II)（CuSO<sub>4</sub>）水溶液</strong>を電気分解したとき、陰極と陽極の変化はどれか。", ["陰極：銅（Cu）が析出、陽極：酸素（O<sub>2</sub>）が発生", "陰極：水素（H<sub>2</sub>）が発生、陽極：酸素（O<sub>2</sub>）が発生", "陰極：銅（Cu）が析出、陽極：二酸化硫黄（SO<sub>2</sub>）が発生", "陰極：水素（H<sub>2</sub>）が発生、陽極：銅（Cu）が溶解"], 0, "陰極では H<sup>+</sup> よりイオン化傾向の小さい <strong>Cu<sup>2+</sup> が析出</strong>し、陽極では SO<sub>4</sub><sup>2−</sup> ではなく水が酸化されて <strong>O<sub>2</sub></strong> が発生します。"],
+        ["m_t10", "medium", "theory", "コロイド溶液に強い光線を当てると、光の通路が明るく輝いて見える現象を何というか。", ["チンダル現象", "ブラウン運動", "電気泳動", "凝析"], 0, "コロイド粒子が光を散乱するために光の筋が見える現象を<strong>チンダル現象</strong>といいます。"],
+        ["m_t11", "medium", "theory", "コロイド粒子が分散媒（水など）の熱運動する分子と不規則に衝突することで絶えず行う不規則な運動を何というか。", ["ブラウン運動", "チンダル現象", "塩析", "透析"], 0, "分散媒分子の熱運動による不規則な衝突でコロイド粒子が絶えず動き回る現象が<strong>ブラウン運動</strong>です。"],
+        ["m_t12", "medium", "theory", "セロハンなどの半透膜の袋にコロイド溶液を入れ、純水中に浸して不純物の小さなイオンや分子を取り除く操作を何というか。", ["透析", "凝析", "塩析", "電気浸透"], 0, "半透膜を通過できないコロイド粒子と通過できる小さなイオン・分子を分離する精製法を<strong>透析</strong>といいます。"],
+        ["m_t13", "medium", "theory", "同じ質量モル濃度（0.10 mol/kg）の水溶液をつくったとき、凝固点が最も低くなる（凝固点降下度が最大になる）溶質はどれか。", ["塩化カルシウム（CaCl<sub>2</sub>）", "塩化ナトリウム（NaCl）", "グルコース（C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>）", "エタノール（C<sub>2</sub>H<sub>5</sub>OH）"], 0, "希薄溶液の凝固点降下度は<strong>溶液中の全粒子の総数</strong>に比例します。CaCl<sub>2</sub> は3個のイオンに電離するため最大となります。"],
+        ["m_t14", "medium", "theory", "化学反応に「正触媒」を加えたとき、反応速度が大きくなる理由はどれか。", ["活性化エネルギーの小さい別の反応経路ができるため", "反応物の平均運動エネルギーが2倍になるため", "反応エンタルピー Δ<i>H</i> が大きく変化するため", "平衡定数 <i>K</i> が大きくなるため"], 0, "触媒は<strong>活性化エネルギーを低下</strong>させることで、反応を起こせる活性化分子の割合を増やし反応速度を大きくします。"],
+        ["m_t15", "medium", "theory", "発熱反応と吸熱反応における、反応エンタルピー Δ<i>H</i> の符号の正しい組み合わせはどれか。", ["発熱反応：Δ<i>H</i> ＜ 0、吸熱反応：Δ<i>H</i> ＞ 0", "発熱反応：Δ<i>H</i> ＞ 0、吸熱反応：Δ<i>H</i> ＜ 0", "どちらも Δ<i>H</i> ＞ 0 である", "どちらも Δ<i>H</i> ＝ 0 である"], 0, "系が外部へ熱を放出してエンタルピーが減少する<strong>発熱反応は Δ<i>H</i> ＜ 0</strong>、熱を吸収する<strong>吸熱反応は Δ<i>H</i> ＞ 0</strong> です。"],
+        ["m_t16", "medium", "theory", "ダイヤモンドや二酸化ケイ素（SiO<sub>2</sub>）のように、すべての原子が共有結合で立体網目状につながってできた結晶の性質として正しいものはどれか。", ["融点が極めて高く、非常に硬い", "融点が低く、昇華しやすい", "展性・延性に富み、固体状態で電気をよく通す", "水に溶けやすく、水溶液は強い塩基性を示す"], 0, "<strong>共有結合結晶</strong>は結晶全体が強い共有結合で結ばれているため、極めて硬く融点が非常に高い特徴をもちます。"],
+        ["m_t17", "medium", "theory", "次の分子のうち、極性結合をもちながら分子全体の双極子モーメントが打ち消し合って<strong>無極性分子</strong>となるものはどれか。", ["二酸化炭素（CO<sub>2</sub>）", "水（H<sub>2</sub>O）", "アンモニア（NH<sub>3</sub>）", "塩化水素（HCl）"], 0, "<strong>CO<sub>2</sub></strong> は直線形（O=C=O）で対称な構造のため、C=O の極性が打ち消し合って無極性分子になります。"],
+        ["m_t18", "medium", "theory", "不揮発性の溶質を純溶媒に溶かした溶液の沸点が、純溶媒の沸点よりも高くなる現象（沸点上昇）が起こる理由はどれか。", ["溶媒の蒸気圧が純溶媒よりも低下し、大気圧と等しくなるのに高い温度が必要になるから", "溶質が発熱反応を起こして常に溶液を温めているから", "溶媒の分子量が2倍に増えるから", "空気中の酸素が溶け込んで圧力を下げるから"], 0, "不揮発性溶質により<strong>蒸気圧降下</strong>が起こるため、蒸気圧が大気圧に達するにはより高い温度が必要になります。"],
+        ["m_t19", "medium", "theory", "半透膜を隔てて純水とスクロース水溶液を接したとき、水分子はどちらからどちらへ多く移動するか。", ["純水側からスクロース水溶液側へ移動する", "スクロース水溶液側から純水側へ移動する", "水分子は一切移動しない", "スクロース分子が純水側へ通り抜ける"], 0, "濃度を均一にしようとする働きにより、低濃度側（<strong>純水側</strong>）から高濃度側（<strong>水溶液側</strong>）へ溶媒が浸透します。"],
+        ["m_t20", "medium", "theory", "正反応が<strong>吸熱反応</strong>である可逆反応において、反応系の温度を高くすると平衡はどちらへ移動するか。", ["正反応の向き（右方向）へ移動する", "逆反応の向き（左方向）へ移動する", "平衡は全く移動しない", "正反応も逆反応も完全に停止する"], 0, "温度を上げると、その熱を吸収する向き（<strong>吸熱反応の向き</strong>）へ平衡が移動します。"],
+        ["m_t21", "medium", "theory", "過マンガン酸カリウム（KMnO<sub>4</sub>）の硫酸酸性水溶液による酸化還元滴定において、指示薬を加える必要がない理由はどれか。", ["KMnO<sub>4</sub> 自身の赤紫色が、終点でのわずかな過剰によって消えずに残ることで判別できるから", "反応が終了すると激しく白煙が発生するから", "溶液の温度が急激に 100℃ に達するから", "中和反応と同じくフェノールフタレインが含まれているから"], 0, "赤紫色の MnO<sub>4</sub><sup>−</sup> が還元されて無色の Mn<sup>2+</sup> になるため、終点でわずかに残る淡赤紫色で判別できる（<strong>自己指示薬</strong>）ためです。"],
+        ["m_t22", "medium", "theory", "銅（Cu）電極を用いて硫酸銅(II)（CuSO<sub>4</sub>）水溶液を電気分解したとき、陽極で起こる反応はどれか。", ["Cu → Cu<sup>2+</sup> + 2e<sup>−</sup>（陽極の銅板が溶け出す）", "2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup>", "Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu", "2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>"], 0, "陽極に <strong>Cu や Ag などの溶けやすい金属</strong>を用いると、陰イオンや水よりも先に陽極自身が酸化されて溶け出します。"],
+        ["m_t23", "medium", "theory", "イオン結晶が硬いがもろい（強い力を加えると特定の面に沿って割れやすい：へき開性がある）理由はどれか。", ["力を加えると同符号のイオンどうしが隣り合い、強い静電気的反発力が生じて割れるから", "結晶内部に自由電子が詰まっていて滑りやすいため", "水素結合が低温で切れてしまうため", "分子間力が弱いから"], 0, "外部からの衝撃でイオンの層がずれると <strong>+ と +、− と − が隣接し反発する</strong>ため、特定の面で割れやすくなります。"],
+        ["m_t24", "medium", "theory", "希薄溶液において「溶液の浸透圧 Π は、溶質の種類によらずモル濃度 <i>c</i> と絶対温度 <i>T</i> に比例する（Π = <i>cRT</i>）」という法則を何というか。", ["ファントホッフの法則", "ヘンリーの法則", "ボイル・シャルルの法則", "ヘスの法則"], 0, "気体の状態方程式と同じ形をとる浸透圧の法則は<strong>ファントホッフの法則</strong>です。"],
+        ["m_t25", "medium", "theory", "化学反応の前後における反応エンタルピー（反応熱）の総和は、反応の経路によらず最初と最後の状態だけで決まるという法則はどれか。", ["ヘスの法則（総熱量保存の法則）", "ルシャトリエの原理", "ファラデーの法則", "質量作用の法則"], 0, "状態量であるエンタルピーの性質に基づく、熱化学計算の基礎となる法則が<strong>ヘスの法則</strong>です。"],
+
+        /* ==================== 5. 中級（medium）× 無機（inorganic）：25問 ==================== */
+        ["m_i01", "medium", "inorganic", "単体が塩酸にも水酸化ナトリウム水溶液にも溶けて水素を発生する「両性元素」の組み合わせはどれか。", ["Al, Zn, Sn, Pb", "Fe, Cu, Ag, Au", "Mg, Ca, Ba, Sr", "Na, K, Al, Fe"], 0, "両性元素は <strong>Al（アルミニウム）・Zn（亜鉛）・Sn（スズ）・Pb（鉛）</strong>の4元素です。"],
+        ["m_i02", "medium", "inorganic", "濃硝酸（HNO<sub>3</sub>）に入れると表面に緻密な酸化皮膜をつくって反応が止まる「不動態」となる金属の組み合わせはどれか。", ["Fe, Ni, Al", "Cu, Ag, Hg", "Zn, Mg, Ca", "Au, Pt, Cu"], 0, "濃硝酸で不動態をつくる代表的な金属は <strong>Fe（鉄）・Ni（ニッケル）・Al（アルミニウム）</strong>です。"],
+        ["m_i03", "medium", "inorganic", "酸素の同素体であるオゾン（O<sub>3</sub>）の性質として<strong>誤っている</strong>ものはどれか。", ["無色・無臭で水に非常によく溶ける気体である", "特異臭をもつ淡青色の気体で、強い酸化作用を示す", "フッ素に次ぐ強い酸化力をもち、殺菌・漂白に利用される", "湿らせたヨウ化カリウムデンプン紙を青紫色に変える"], 0, "オゾン（O<sub>3</sub>）は<strong>特異臭をもつ淡青色の有毒気体</strong>であり、強い酸化力を示します。"],
+        ["m_i04", "medium", "inorganic", "過酸化水素（H<sub>2</sub>O<sub>2</sub>）の分解反応 2H<sub>2</sub>O<sub>2</sub> → 2H<sub>2</sub>O + O<sub>2</sub> を著しく促進する黒色の固体触媒はどれか。", ["酸化マンガン(IV)（MnO<sub>2</sub>）", "酸化バナジウム(V)（V<sub>2</sub>O<sub>5</sub>）", "四酸化三鉄（Fe<sub>3</sub>O<sub>4</sub>）", "酸化カルシウム（CaO）"], 0, "H<sub>2</sub>O<sub>2</sub> 水溶液に <strong>MnO<sub>2</sub></strong> を加えると触媒作用により速やかに分解して酸素が発生します。"],
+        ["m_i05", "medium", "inorganic", "二酸化硫黄（SO<sub>2</sub>）に関する記述として<strong>正しい</strong>ものはどれか。", ["刺激臭のある有毒気体で、還元作用や漂白作用を示す", "無臭・無色の気体で、水に全く溶けない", "強い酸化作用をもち、燃えているろうそくの火を激しく燃やす", "空気より軽く、上方置換法で捕集する"], 0, "SO<sub>2</sub> は酸性雨の原因となる刺激臭の有毒気体で、主に<strong>還元剤</strong>として働きパルプや羊毛の漂白にも使われます。"],
+        ["m_i06", "medium", "inorganic", "銅（Cu）に<strong>希硝酸</strong>を加えたときに発生する無色の気体（空気中の酸素と反応して赤褐色に変わる）はどれか。", ["一酸化窒素（NO）", "二酸化窒素（NO<sub>2</sub>）", "一酸化二窒素（N<sub>2</sub>O）", "水素（H<sub>2</sub>）"], 0, "3Cu + 8HNO<sub>3</sub>(希) → 3Cu(NO<sub>3</sub>)<sub>2</sub> + 4H<sub>2</sub>O + <strong>2NO↑</strong>。銅に濃硝酸を加えたときは赤褐色の NO<sub>2</sub> が発生します。"],
+        ["m_i07", "medium", "inorganic", "二酸化窒素（NO<sub>2</sub>）に関する記述として<strong>正しい</strong>ものはどれか。", ["赤褐色・刺激臭の有毒気体で、水に溶けて硝酸と一酸化窒素を生じる", "無色・無臭の気体で、水にほとんど溶けない", "空気より軽く、上方置換法で捕集する", "塩基性酸化物であり、塩酸と中和反応する"], 0, "NO<sub>2</sub> は赤褐色の気体で、温水に溶けると 3NO<sub>2</sub> + H<sub>2</sub>O → 2HNO<sub>3</sub> + NO となります。"],
+        ["m_i08", "medium", "inorganic", "アンモニアソーダ法（ソルベー法）において、飽和食塩水に NH<sub>3</sub> と CO<sub>2</sub> を吹き込んだときに沈殿として析出する物質はどれか。", ["炭酸水素ナトリウム（NaHCO<sub>3</sub>）", "炭酸ナトリウム（Na<sub>2</sub>CO<sub>3</sub>）", "塩化アンモニウム（NH<sub>4</sub>Cl）", "炭酸カルシウム（CaCO<sub>3</sub>）"], 0, "NaCl + NH<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O → <strong>NaHCO<sub>3</sub>↓</strong> + NH<sub>4</sub>Cl。水への溶解度が比較的小さい NaHCO<sub>3</sub> が析出します。"],
+        ["m_i09", "medium", "inorganic", "窒素と水素からアンモニアを直接合成する工業的製法「ハーバー・ボッシュ法」で用いられる主触媒はどれか。", ["四酸化三鉄（Fe<sub>3</sub>O<sub>4</sub>）を主成分とする鉄系触媒", "白金（Pt）", "酸化バナジウム(V)（V<sub>2</sub>O<sub>5</sub>）", "酸化マンガン(IV)（MnO<sub>2</sub>）"], 0, "ハーバー・ボッシュ法では高温・高圧下で <strong>Fe<sub>3</sub>O<sub>4</sub>（鉄系触媒）</strong>を用いて N<sub>2</sub> + 3H<sub>2</sub> ⇄ 2NH<sub>3</sub> を進行させます。"],
+        ["m_i10", "medium", "inorganic", "硫酸の工業的製法（接触法）で SO<sub>2</sub> を酸化して SO<sub>3</sub> にするときに用いる触媒はどれか。", ["酸化バナジウム(V)（V<sub>2</sub>O<sub>5</sub>）", "四酸化三鉄（Fe<sub>3</sub>O<sub>4</sub>）", "白金（Pt）", "ニッケル（Ni）"], 0, "接触法の触媒は <strong>V<sub>2</sub>O<sub>5</sub></strong> です。生じた SO<sub>3</sub> は濃硫酸に吸収させて発煙硫酸としたのち希硫酸でうすめます。"],
+        ["m_i11", "medium", "inorganic", "硝酸の工業的製法（オストワルト法）において、アンモニア（NH<sub>3</sub>）を空気中の酸素で酸化するときに用いる触媒はどれか。", ["白金（Pt）", "酸化バナジウム(V)（V<sub>2</sub>O<sub>5</sub>）", "四酸化三鉄（Fe<sub>3</sub>O<sub>4</sub>）", "酸化マンガン(IV)（MnO<sub>2</sub>）"], 0, "オストワルト法の触媒は <strong>Pt（白金）</strong>です（4NH<sub>3</sub> + 5O<sub>2</sub> → 4NO + 6H<sub>2</sub>O）。"],
+        ["m_i12", "medium", "inorganic", "湿った<strong>アンモニア（NH<sub>3</sub>）</strong>を乾燥させるのに適した塩基性乾燥剤はどれか。", ["ソーダ石灰（CaO と NaOH の混合物）", "濃硫酸（H<sub>2</sub>SO<sub>4</sub>）", "十酸化四リン（P<sub>4</sub>O<sub>10</sub>）", "塩化カルシウム（CaCl<sub>2</sub>）"], 0, "NH<sub>3</sub> は濃硫酸・P<sub>4</sub>O<sub>10</sub>（酸性）とは中和し、CaCl<sub>2</sub> とは付加化合物をつくるため、塩基性の<strong>ソーダ石灰</strong>で乾燥させます。"],
+        ["m_i13", "medium", "inorganic", "湿った<strong>硫化水素（H<sub>2</sub>S）</strong>を乾燥させるのに適切な乾燥剤はどれか。", ["十酸化四リン（P<sub>4</sub>O<sub>10</sub>）や塩化カルシウム（CaCl<sub>2</sub>）", "濃硫酸（H<sub>2</sub>SO<sub>4</sub>）", "ソーダ石灰", "酸化カルシウム（CaO）"], 0, "H<sub>2</sub>S は還元性が強いため酸化剤である<strong>濃硫酸と酸化還元反応</strong>を起こしてしまい使用できません。P<sub>4</sub>O<sub>10</sub> や CaCl<sub>2</sub> を使います。"],
+        ["m_i14", "medium", "inorganic", "石灰石（CaCO<sub>3</sub>）を強熱して得られる「生石灰（CaO）」に水を加えたときに発熱して生じる「消石灰」の化学式はどれか。", ["Ca(OH)<sub>2</sub>", "CaCO<sub>3</sub>", "CaCl<sub>2</sub>", "CaSO<sub>4</sub>・2H<sub>2</sub>O"], 0, "CaO + H<sub>2</sub>O → <strong>Ca(OH)<sub>2</sub>（水酸化カルシウム：消石灰）</strong>。乾燥剤や石灰水の原料になります。"],
+        ["m_i15", "medium", "inorganic", "銅（Cu）を主成分とし、これに<strong>亜鉛（Zn）</strong>を加えた合金（五円玉の材料など）の名称はどれか。", ["黄銅（しんちゅう）", "青銅（ブロンズ）", "ジュラルミン", "ステンレス鋼"], 0, "銅＋亜鉛が<strong>黄銅（しんちゅう）</strong>、銅＋スズが青銅（ブロンズ）、Al＋Cu＋Mg＋Mn がジュラルミンです。"],
+        ["m_i16", "medium", "inorganic", "塩素（Cl<sub>2</sub>）の実験室的製法として、酸化マンガン(IV)（MnO<sub>2</sub>）に濃塩酸を加えて加熱したとき、副生する HCl ガスと水蒸気を順に取り除く洗気びんの中身の組み合わせはどれか。", ["1番目：水（HCl 吸収）、2番目：濃硫酸（乾燥）", "1番目：濃硫酸（乾燥）、2番目：水（HCl 吸収）", "1番目：水酸化ナトリウム水溶液、2番目：ソーダ石灰", "どちらも水のみを通す"], 0, "先に<strong>水</strong>を通して水溶性の HCl を除き、次に<strong>濃硫酸</strong>を通して乾燥させる順序が必須です（逆だと再び湿ってしまいます）。"],
+        ["m_i17", "medium", "inorganic", "炭酸ナトリウム十水和物（Na<sub>2</sub>CO<sub>3</sub>・10H<sub>2</sub>O）を空気中に放置すると、結晶水を失って白色粉末になる現象を何というか。", ["風解", "潮解", "昇華", "乾留"], 0, "水和物が空気中に結晶水を放出する現象が<strong>風解</strong>、逆に空気中の水分を吸収して溶ける現象（NaOH, CaCl<sub>2</sub> など）が<strong>潮解</strong>です。"],
+        ["m_i18", "medium", "inorganic", "鉄にクロム（Cr）やニッケル（Ni）などを加えてさびにくくした合金（台所用品などに利用）の名称はどれか。", ["ステンレス鋼", "トタン", "ブリキ", "黄銅"], 0, "Fe に Cr（11％以上）や Ni を加えた耐食性の高い合金が<strong>ステンレス鋼</strong>です。"],
+        ["m_i19", "medium", "inorganic", "鉄板に<strong>亜鉛（Zn）</strong>をめっきした「トタン」が、傷がついて鉄が露出してもさびにくい理由はどれか。", ["亜鉛の方が鉄よりイオン化傾向が大きく、鉄より先に酸化されて鉄を守るため", "亜鉛の方が鉄よりイオン化傾向が小さく貴金属だから", "亜鉛が濃硝酸で不動態になるから", "亜鉛が空気中の窒素と反応して窒化膜をつくるから"], 0, "Fe よりイオン化傾向の大きい <strong>Zn が犠牲的に陽イオンとなって溶け出す</strong>ことで鉄の腐食を防ぎます（スズめっきはブリキ）。"],
+        ["m_i20", "medium", "inorganic", "炭酸カルシウム（CaCO<sub>3</sub>）が水に溶けにくいにもかかわらず、二酸化炭素を含む雨水（地下の石灰岩地帯）に溶けて鍾乳洞をつくる際に生じる水溶性物質はどれか。", ["炭酸水素カルシウム（Ca(HCO<sub>3</sub>)<sub>2</sub>）", "酸化カルシウム（CaO）", "水酸化カルシウム（Ca(OH)<sub>2</sub>）", "硫酸カルシウム（CaSO<sub>4</sub>）"], 0, "CaCO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O ⇄ <strong>Ca(HCO<sub>3</sub>)<sub>2</sub></strong> の可逆反応により鍾乳洞や鍾乳石が形成されます。"],
+        ["m_i21", "medium", "inorganic", "非金属元素の酸化物（CO<sub>2</sub>, SO<sub>2</sub>, NO<sub>2</sub>, P<sub>4</sub>O<sub>10</sub> など）は一般に何性酸化物に分類されるか。", ["酸性酸化物", "塩基性酸化物", "両性酸化物", "中性酸化物"], 0, "非金属酸化物は水と反応して酸を生じ塩基と中和する<strong>酸性酸化物</strong>、金属酸化物は<strong>塩基性酸化物</strong>（Al<sub>2</sub>O<sub>3</sub>, ZnO などは両性酸化物）です。"],
+        ["m_i22", "medium", "inorganic", "一酸化炭素（CO）の性質として<strong>正しい</strong>ものはどれか。", ["無色・無臭の猛毒気体で、水にほとんど溶けず、高温で強い還元作用を示す", "刺激臭のある赤褐色気体で、水に極めてよく溶ける", "空気より非常に重く、下方置換法で捕集する", "酸性酸化物であり、水酸化ナトリウム水溶液と激しく中和反応する"], 0, "<strong>CO</strong> は水にほとんど溶けない無色・無臭の猛毒気体（血液中のヘモグロビンと結合）で、製鉄の還元剤として重要です。"],
+        ["m_i23", "medium", "inorganic", "ハロゲン化水素（HF, HCl, HBr, HI）のうち、ガラス（主成分 SiO<sub>2</sub>）を溶かすためポリエチレン容器に保存し、また分子間水素結合のため沸点が異常に高く弱酸を示すものはどれか。", ["フッ化水素（HF）", "塩化水素（HCl）", "臭化水素（HBr）", "ヨウ化水素（HI）"], 0, "<strong>HF</strong> は唯一ガラスを腐食し、水素結合により沸点が高く（19.5℃）、H−F 結合が強いため水溶液は<strong>弱酸</strong>を示します。"],
+        ["m_i24", "medium", "inorganic", "水酸化銅(II) Cu(OH)<sub>2</sub> の青白色沈殿に<strong>過剰のアンモニア水</strong>を加えると溶けて深青色の溶液になる。このとき生成する錯イオンはどれか。", ["[Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>", "[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>", "[Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>", "[Cu(OH)<sub>4</sub>]<sup>2−</sup>"], 0, "<strong>テトラアンミン銅(II)イオン [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup></strong> は特徴的な<strong>深青色</strong>を示します。"],
+        ["m_i25", "medium", "inorganic", "硫酸バリウム（BaSO<sub>4</sub>）や塩化銀（AgCl）の白色沈殿に希硝酸を加えても<strong>溶けない</strong>理由はどれか。", ["どちらも強酸（硫酸・塩酸）由来の塩であり、弱酸の遊離反応が起こらないため", "どちらも硝酸と反応して不動態をつくるため", "どちらも水酸化物イオンと錯イオンをつくるため", "どちらも塩基性塩であるため"], 0, "<strong>BaSO<sub>4</sub> と AgCl</strong> は強酸の塩であるため、強酸である希硝酸や希塩酸を加えても溶けません（BaCO<sub>3</sub> は溶けます）。"],
+
+        /* ==================== 6. 中級（medium）× 有機（organic）：25問 ==================== */
+        ["m_o01", "medium", "organic", "次のアルケンのうち、幾何異性体（シス・トランス異性体）が<strong>存在する</strong>ものはどれか。", ["2-ブテン（CH<sub>3</sub>CH=CHCH<sub>3</sub>）", "1-ブテン（CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>）", "プロペン（CH<sub>2</sub>=CHCH<sub>3</sub>）", "2-メチルプロペン（CH<sub>2</sub>=C(CH<sub>3</sub>)<sub>2</sub>）"], 0, "二重結合をつくる2つの炭素原子のそれぞれに異なる原子・原子団が結合している<strong>2-ブテン</strong>のみ幾何異性体が存在します。"],
+        ["m_o02", "medium", "organic", "4つの異なる原子または原子団が結合した「不斉炭素原子」をもち、鏡像異性体（光学異性体）が存在する化合物はどれか。", ["乳酸（CH<sub>3</sub>CH(OH)COOH）", "酢酸（CH<sub>3</sub>COOH）", "グリシン（H<sub>2</sub>NCH<sub>2</sub>COOH）", "2-プロパノール（CH<sub>3</sub>CH(OH)CH<sub>3</sub>）"], 0, "<strong>乳酸</strong>の中心炭素には −H, −OH, −CH<sub>3</sub>, −COOH の4種の異なる基が結合しており光学異性体が存在します。"],
+        ["m_o03", "medium", "organic", "第一級・第二級・第三級アルコールのうち、二クロム酸カリウム（K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>）硫酸酸性溶液で<strong>ほとんど酸化されない</strong>ものはどれか。", ["第三級アルコール（2-メチル-2-プロパノールなど）", "第一級アルコール（エタノールなど）", "第二級アルコール（2-プロパノールなど）", "いずれも同じ速さでカルボン酸になる"], 0, "−OH が結合した炭素原子に水素原子（α水素）が結合していない<strong>第三級アルコール</strong>は通常の条件では酸化されません。"],
+        ["m_o04", "medium", "organic", "第二級アルコールである 2-プロパノールを穏やかに酸化すると生成する化合物はどれか。", ["アセトン（CH<sub>3</sub>COCH<sub>3</sub>）", "プロピオンアルデヒド（CH<sub>3</sub>CH<sub>2</sub>CHO）", "プロピオン酸（CH<sub>3</sub>CH<sub>2</sub>COOH）", "プロペン（CH<sub>3</sub>CH=CH<sub>2</sub>）"], 0, "第二級アルコールを酸化すると<strong>ケトン</strong>が生成します（2-プロパノールからは<strong>アセトン</strong>）。"],
+        ["m_o05", "medium", "organic", "アンモニア性硝酸銀水溶液にアルデヒドを加えて温めると、ガラス壁に銀が析出する反応を何というか。", ["銀鏡反応", "ヨードホルム反応", "ビウレット反応", "キサントプロテイン反応"], 0, "アルデヒドの還元性により Ag<sup>+</sup> が還元されて単体の銀が析出する反応を<strong>銀鏡反応</strong>といいます。"],
+        ["m_o06", "medium", "organic", "フェーリング液（深青色）にアルデヒドを加えて加熱したときに生じる赤色沈殿の化学式はどれか。", ["酸化銅(I)（Cu<sub>2</sub>O）", "酸化銅(II)（CuO）", "単体の銅（Cu）", "水酸化銅(II)（Cu(OH)<sub>2</sub>）"], 0, "フェーリング液中の Cu<sup>2+</sup> が還元されて、赤色沈殿である<strong>酸化銅(I)（Cu<sub>2</sub>O）</strong>が生じます。"],
+        ["m_o07", "medium", "organic", "次の化合物のうち、ヨードホルム反応（I<sub>2</sub> と NaOH 水溶液を加えて温めると黄色沈殿が生じる反応）を<strong>示す</strong>ものはどれか。", ["エタノール（CH<sub>3</sub>CH<sub>2</sub>OH）", "メタノール（CH<sub>3</sub>OH）", "1-プロパノール（CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH）", "ギ酸（HCOOH）"], 0, "CH<sub>3</sub>−CO− または CH<sub>3</sub>−CH(OH)− 構造をもつ化合物が陽性です。第一級アルコールの中で唯一<strong>エタノール</strong>だけが陽性を示します。"],
+        ["m_o08", "medium", "organic", "サリチル酸に無水酢酸を反応させてアセチル化した「アセチルサリチル酸（アスピリン）」に関する記述として正しいものはどれか。", ["塩化鉄(III)（FeCl<sub>3</sub>）水溶液を加えても呈色しない", "炭酸水素ナトリウム（NaHCO<sub>3</sub>）水溶液と反応しない", "サリチル酸のカルボキシ基（−COOH）がアセチル化されている", "湿布薬（消炎鎮痛剤）の主成分である"], 0, "フェノール性 −OH がエステル化されているため <strong>FeCl<sub>3</sub> で呈色せず</strong>、残った −COOH により NaHCO<sub>3</sub> と反応します（湿布薬はサリチル酸メチル）。"],
+        ["m_o09", "medium", "organic", "サリチル酸にメタノールと少量の濃硫酸を加えて加熱したときに得られる、消炎鎮痛剤（湿布薬）に使われるエステルはどれか。", ["サリチル酸メチル", "アセチルサリチル酸", "サリチル酸フェニル", "安息香酸メチル"], 0, "サリチル酸の −COOH とメタノールの −OH がエステル化したものが<strong>サリチル酸メチル</strong>です（フェノール性 −OH が残るため FeCl<sub>3</sub> で呈色します）。"],
+        ["m_o10", "medium", "organic", "塩化ベンゼンジアゾニウム水溶液に<strong>ナトリウムフェノキシド</strong>水溶液を氷冷下で加えると生じる赤橙色のアゾ化合物はどれか。", ["<i>p</i>-ヒドロキシアゾベンゼン", "<i>p</i>-アミノアゾベンゼン", "ニトロベンゼン", "アセトアニリド"], 0, "ジアゾニウム塩とナトリウムフェノキシドのカップリングにより、アゾ基（−N=N−）をもつ赤橙色染料<strong><i>p</i>-ヒドロキシアゾベンゼン</strong>が得られます。"],
+        ["m_o11", "medium", "organic", "不飽和脂肪酸を多く含む液体の植物油（脂肪油）にニッケル触媒のもとで水素を付加させて固体脂にしたものを何というか。", ["硬化油", "乾性油", "不乾性油", "ろう"], 0, "C=C 二重結合に H<sub>2</sub> を付加させて融点を上げた固体脂を<strong>硬化油</strong>（マーガリンやショートニングの原料）といいます。"],
+        ["m_o12", "medium", "organic", "セッケン水溶液に多量の塩化ナトリウム（NaCl）を加えると、親水コロイドであるセッケンが析出する現象を何というか。", ["塩析", "凝析", "けん化", "透析"], 0, "親水コロイドに多量の電解質を加えて水和水を奪い沈殿させる操作を<strong>塩析</strong>といいます。"],
+        ["m_o13", "medium", "organic", "二糖類のうち、マルトースやラクトースは還元性を示すが、<strong>スクロース（ショ糖）</strong>が還元性を示さない理由はどれか。", ["グルコースとフルクトースの還元性をもつ官能基どうしが結合してヘミアセタール構造がないため", "水に対して全く溶けない難溶性物質であるため", "分子内に炭素原子が6個しか含まれていないため", "強酸性の物質であり銀イオンを酸化してしまうため"], 0, "<strong>スクロース</strong>は分子内にヘミアセタール構造をもたず鎖状構造（−CHO）になれないため還元性を示しません。"],
+        ["m_o14", "medium", "organic", "タンパク質の検出反応である「ビウレット反応」で、タンパク質水溶液に NaOH 水溶液と少量の CuSO<sub>4</sub> 水溶液を加えたときの呈色はどれか。", ["赤紫色", "黄色", "黒褐色", "濃青色"], 0, "トリペプチド以上のポリペプチドは塩基性下で Cu<sup>2+</sup> と錯体をつくり<strong>赤紫色</strong>に呈色します（ビウレット反応）。"],
+        ["m_o15", "medium", "organic", "ベンゼン環をもつアミノ酸を含むタンパク質に<strong>濃硝酸</strong>を加えて加熱し、さらにアンモニア水を加えると何色に変化するか（キサントプロテイン反応）。", ["黄色になり、アンモニア水で橙黄色に変わる", "赤紫色になり、アンモニア水で無色になる", "黒色になり、アンモニア水で青色に変わる", "濃青色になり、アンモニア水で赤色に変わる"], 0, "ベンゼン環がニトロ化されて<strong>黄色</strong>になり、塩基性（NH<sub>3</sub> 水）にすると<strong>橙黄色</strong>に深まります。"],
+        ["m_o16", "medium", "organic", "カルボン酸の中で最も分子量が小さい<strong>ギ酸（HCOOH）</strong>は、カルボキシ基とともにどの官能基の構造をもつため銀鏡反応やフェーリング反応を示すか。", ["ホルミル基（−CHO）", "ヒドロキシ基（−OH）", "アミノ基（−NH<sub>2</sub>）", "ニトロ基（−NO<sub>2</sub>）"], 0, "ギ酸 H−COOH は左側から見ると <strong>H−CO−</strong> の構造をもつため、カルボン酸でありながらアルデヒドと同様の還元性を示します。"],
+        ["m_o17", "medium", "organic", "マレイン酸（シス形）を加熱すると分子内脱水して無水マレイン酸を生じるが、幾何異性体の<strong>フマル酸（トランス形）</strong>は同じ温度で脱水しない理由はどれか。", ["2つのカルボキシ基（−COOH）が二重結合の反対側に離れていて近づけないため", "フマル酸にはカルボキシ基が1個しか含まれていないため", "フマル酸は分子量がマレイン酸の半分だから", "フマル酸は昇華してすぐ気体になるから"], 0, "トランス形の<strong>フマル酸</strong>では −COOH どうしが離れた位置にあるため分子内脱水が起こりにくくなります。"],
+        ["m_o18", "medium", "organic", "石油の精製において、ナフサなどの重質炭化水素を高温・高圧や触媒のもとで加熱し、炭素鎖を切断して分子量の小さいガソリンやアルケンをつくる操作を何というか。", ["接触分解（熱分解・クラッキング）", "分留", "改質（リフォーミング）", "乾留"], 0, "炭素数の大きいアルカンを分解してガソリンやエチレン・プロペンを得る操作を<strong>接触分解（熱分解）</strong>といいます。"],
+        ["m_o19", "medium", "organic", "ナトリウムフェノキシド（C<sub>6</sub>H<sub>5</sub>ONa）水溶液に二酸化炭素（CO<sub>2</sub>）を吹き込むと、遊離して油状物質として析出する化合物はどれか。", ["フェノール（C<sub>6</sub>H<sub>5</sub>OH）", "サリチル酸", "安息香酸", "ベンゼン"], 0, "酸の強さが <strong>H<sub>2</sub>CO<sub>3</sub> ＞ フェノール</strong> であるため、弱酸の遊離によりフェノールが析出します。"],
+        ["m_o20", "medium", "organic", "アニリンに無水酢酸を反応させると、アセチル化されて得られる解熱鎮痛剤の原料ともなる白色結晶はどれか。", ["アセトアニリド", "<i>p</i>-ヒドロキシアゾベンゼン", "ニトロベンゼン", "スルファニル酸"], 0, "C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + (CH<sub>3</sub>CO)<sub>2</sub>O → <strong>C<sub>6</sub>H<sub>5</sub>NHCOCH<sub>3</sub>（アセトアニリド）</strong> + CH<sub>3</sub>COOH によりアミド結合が生じます。"],
+        ["m_o21", "medium", "organic", "セッケンが硬水（Ca<sup>2+</sup> や Mg<sup>2+</sup> を多く含む水）の中で洗浄力を失う理由はどれか。", ["Ca<sup>2+</sup> や Mg<sup>2+</sup> と反応して水に不溶性の金属セッケン（沈殿）を生じるため", "硬水は強酸性でありセッケンを分解するため", "カルシウムイオンが油を固めてしまうため", "セッケンが硬水中で昇華するため"], 0, "セッケン（RCOO<sup>−</sup>）は Ca<sup>2+</sup> や Mg<sup>2+</sup> と沈殿をつくりますが、<strong>合成洗剤</strong>（アルキルベンゼンスルホン酸塩など）は沈殿をつくらず硬水でも使えます。"],
+        ["m_o22", "medium", "organic", "不飽和脂肪酸を多く含む油脂のうち、空気中の酸素を吸収して酸化重合し、固化する性質をもつ油（アマニ油など・油絵具に利用）を何というか。", ["乾性油", "不乾性油", "硬化油", "鉱物油"], 0, "ヨウ素価が大きく二重結合を多く含む植物油で、空気中で乾燥・固化するものを<strong>乾性油</strong>といいます。"],
+        ["m_o23", "medium", "organic", "20種類のα-アミノ酸のうち、唯一<strong>不斉炭素原子をもたず光学異性体が存在しない</strong>最も簡単なアミノ酸はどれか。", ["グリシン", "アラニン", "セリン", "グルタミン酸"], 0, "<strong>グリシン</strong>（H<sub>2</sub>N−CH<sub>2</sub>−COOH）は α炭素に H が2個結合しているため不斉炭素原子をもちません。"],
+        ["m_o24", "medium", "organic", "スクロース（ショ糖）を希酸または酵素インベルターゼで加水分解して得られる、グルコースとフルクトースの等量混合物を何というか。", ["転化糖", "麦芽糖", "乳糖", "セルビオース"], 0, "旋光性が右旋性から左旋性に転じることから、グルコースとフルクトースの等量混合物を<strong>転化糖</strong>（ハチミツの主成分）といいます。"],
+        ["m_o25", "medium", "organic", "ブタジエン（CH<sub>2</sub>=CH−CH=CH<sub>2</sub>）とスチレン（C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>）を共重合させてつくられる、耐摩耗性に優れ自動車タイヤなどに使われる合成ゴムはどれか。", ["スチレン-ブタジエンゴム（SBR）", "クロロプレンゴム（CR）", "アクリロニトリル-ブタジエンゴム（NBR）", "シリコーンゴム"], 0, "スチレンと1,3-ブタジエンの共重合体が <strong>SBR</strong> です（耐油性に優れた NBR はアクリロニトリル＋ブタジエン）。"],
+
+        /* ==================== 7. 上級（hard）× 理論（theory）：25問 ==================== */
+        ["h_t01", "hard", "theory", "酢酸水溶液に少量の塩酸（HCl）を加えたとき、酢酸の電離度 <i>α</i> と電離定数 <i>K</i><sub>a</sub> はどう変化するか（温度一定）。", ["<i>α</i> は小さくなり、<i>K</i><sub>a</sub> は変化しない", "<i>α</i> は大きくなり、<i>K</i><sub>a</sub> は変化しない", "<i>α</i> は小さくなり、<i>K</i><sub>a</sub> も小さくなる", "<i>α</i> も <i>K</i><sub>a</sub> も変化しない"], 0, "HCl の添加で H<sup>+</sup> が増え、ルシャトリエの原理より平衡が左へ移動して <i>α</i> は減少します（共通イオン効果）。<i>K</i><sub>a</sub> は温度のみに依存するため不変です。"],
+        ["h_t02", "hard", "theory", "CH<sub>3</sub>COOH と CH<sub>3</sub>COONa の混合緩衝液に少量の塩酸（H<sup>+</sup>）を加えたとき、pH の急激な低下を抑える主たる反応はどれか。", ["CH<sub>3</sub>COO<sup>−</sup> + H<sup>+</sup> → CH<sub>3</sub>COOH", "CH<sub>3</sub>COOH + OH<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O", "CH<sub>3</sub>COOH → CH<sub>3</sub>COO<sup>−</sup> + H<sup>+</sup>", "Na<sup>+</sup> + Cl<sup>−</sup> → NaCl"], 0, "加えられた H<sup>+</sup> を緩衝液中に多量に存在する <strong>CH<sub>3</sub>COO<sup>−</sup></strong> が受け取って弱酸 CH<sub>3</sub>COOH になることで pH 変化を抑えます。"],
+        ["h_t03", "hard", "theory", "次の正塩の水溶液のうち、塩の加水分解によって<strong>塩基性</strong>を示すものはどれか。", ["酢酸ナトリウム（CH<sub>3</sub>COONa）", "塩化アンモニウム（NH<sub>4</sub>Cl）", "塩化ナトリウム（NaCl）", "硫酸カリウム（K<sub>2</sub>SO<sub>4</sub>）"], 0, "CH<sub>3</sub>COONa は「弱酸（CH<sub>3</sub>COOH）＋強塩基（NaOH）」の塩であるため、CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O ⇄ CH<sub>3</sub>COOH + OH<sup>−</sup> により<strong>塩基性</strong>を示します。"],
+        ["h_t04", "hard", "theory", "弱酸である酢酸（CH<sub>3</sub>COOH）の水溶液を純水でうすめていくと、酢酸の電離度 <i>α</i> と溶液の pH はどう変化するか（25℃）。", ["<i>α</i> は大きくなり、pH は 7 に近づく（大きくなる）", "<i>α</i> は小さくなり、pH は小さくなる", "<i>α</i> は変化せず、pH も変化しない", "<i>α</i> は大きくなり、pH は 7 を超えて塩基性になる"], 0, "オストワルトの希釈律によりうすめると電離度 <i>α</i> は大きくなりますが、溶液全体の [H<sup>+</sup>] は減少するため pH は大きくなり <strong>7 に近づきます</strong>。"],
+        ["h_t05", "hard", "theory", "同じモル濃度（0.010 mol/L）の次の水溶液のうち、25℃における<strong>浸透圧が最も大きい</strong>ものはどれか。", ["硫酸ナトリウム（Na<sub>2</sub>SO<sub>4</sub>）水溶液", "塩化ナトリウム（NaCl）水溶液", "グルコース（C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>）水溶液", "尿素（CO(NH<sub>2</sub>)<sub>2</sub>）水溶液"], 0, "ファントホッフの法則 Π = <i>cRT</i> における <i>c</i> は全粒子のモル濃度です。3個のイオンに電離する <strong>Na<sub>2</sub>SO<sub>4</sub></strong> が最大となります。"],
+        ["h_t06", "hard", "theory", "水酸化鉄(III) Fe(OH)<sub>3</sub> の正コロイドを最も少ない電解質で凝析させることができる物質はどれか。", ["硫酸ナトリウム（Na<sub>2</sub>SO<sub>4</sub>）", "塩化ナトリウム（NaCl）", "塩化カルシウム（CaCl<sub>2</sub>）", "塩化アルミニウム（AlCl<sub>3</sub>）"], 0, "正コロイドの凝析には<strong>価数の大きい陰イオン</strong>が有効です。2価の陰イオン SO<sub>4</sub><sup>2−</sup> を生じる Na<sub>2</sub>SO<sub>4</sub> が最も少量で凝析させます。"],
+        ["h_t07", "hard", "theory", "水酸化鉄(III)などの疎水コロイドに少量のゼラチン（親水コロイド）を加えると凝析しにくくなる。このときのゼラチンの働きを何というか。", ["保護コロイド", "塩析", "透析", "電気浸透"], 0, "親水コロイドが疎水コロイド粒子の周囲を取り囲んで凝析を防ぐ働きを<strong>保護コロイド</strong>といいます（墨汁のにかわなど）。"],
+        ["h_t08", "hard", "theory", "金属結晶における「体心立方格子」と「面心立方格子」の1原子あたりの配位数（最も近い原子の数）の正しい組み合わせはどれか。", ["体心立方：8、面心立方：12", "体心立方：12、面心立方：8", "体心立方：6、面心立方：8", "体心立方：4、面心立方：6"], 0, "<strong>体心立方格子は配位数 8</strong>（充填率約68％）、<strong>面心立方格子と六方最密構造は配位数 12</strong>（充填率約74％）です。"],
+        ["h_t09", "hard", "theory", "塩化ナトリウム（NaCl）型結晶格子において、1個の Na<sup>+</sup> に最も近い位置にある Cl<sup>−</sup> の数（配位数）と立体配置はどれか。", ["6個（正八面体配置）", "8個（立方体配置）", "4個（正四面体配置）", "12個（立方八面体配置）"], 0, "NaCl 型格子では Na<sup>+</sup> の上下・左右・前後の<strong>6方向</strong>に Cl<sup>−</sup> が接しており（配位数6）、CsCl 型は8です。"],
+        ["h_t10", "hard", "theory", "実在気体が理想気体の状態方程式 <i>PV</i> = <i>nRT</i> に最も近い振る舞いをする条件はどれか。", ["高温・低圧", "低温・高圧", "高温・高圧", "低温・低圧"], 0, "<strong>高温</strong>で分子間力の影響が小さくなり、<strong>低圧</strong>で分子自身の体積が無視できるようになるため理想気体に近づきます。"],
+        ["h_t11", "hard", "theory", "活性炭が気体分子や色素分子を表面に引きつけてとらえる「物理吸着」の特徴として正しいものはどれか。", ["ファンデルワールス力による可逆的な吸着で、低温・高圧ほど吸着量が多い", "共有結合をつくる不可逆的な反応で、高温ほど吸着量が激増する", "化学反応を伴うため脱離させることは絶対にできない", "分子量が小さいヘリウムが最もよく吸着される"], 0, "物理吸着は弱い分子間力（発熱過程）によるため、<strong>低温・高圧</strong>でよく吸着し、加熱や減圧で容易に脱離します。"],
+        ["h_t12", "hard", "theory", "リン酸型燃料電池（電解液：H<sub>3</sub>PO<sub>4</sub>aq）の負極（H<sub>2</sub>側）と正極（O<sub>2</sub>側）の電極反応の組み合わせとして正しいものはどれか。", ["負極：H<sub>2</sub> → 2H<sup>+</sup> + 2e<sup>−</sup>、正極：O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>O", "負極：O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>O、正極：H<sub>2</sub> → 2H<sup>+</sup> + 2e<sup>−</sup>", "負極：H<sub>2</sub> + 2OH<sup>−</sup> → 2H<sub>2</sub>O + 2e<sup>−</sup>、正極：O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>O", "負極：2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup>、正極：2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>"], 0, "酸性電解液中では <strong>H<sup>+</sup></strong> を用いてイオン反応式をつくります。負極で H<sub>2</sub> が酸化され、正極で O<sub>2</sub> が還元されます。"],
+        ["h_t13", "hard", "theory", "中和滴定において「強酸（塩酸）を弱塩基（アンモニア水）で滴定」するとき、中和点が酸性側になるため用いるべき指示薬はどれか。", ["メチルオレンジ（変色域 pH 3.1〜4.4）", "フェノールフタレイン（変色域 pH 8.0〜9.8）", "チモールブルー（塩基性側変色域）", "アリザリンイエロー"], 0, "強酸＋弱塩基の中和点は塩の加水分解で<strong>酸性（pH 5付近）</strong>になるため、変色域が酸性側にある<strong>メチルオレンジ</strong>を使います。"],
+        ["h_t14", "hard", "theory", "難溶性塩 AgCl の飽和水溶液において、イオン積 [Ag<sup>+</sup>][Cl<sup>−</sup>] と溶解度積 <i>K</i><sub>sp</sub> がどのような関係になったとき沈殿が生じるか。", ["[Ag<sup>+</sup>][Cl<sup>−</sup>] ＞ <i>K</i><sub>sp</sub>", "[Ag<sup>+</sup>][Cl<sup>−</sup>] ＜ <i>K</i><sub>sp</sub>", "[Ag<sup>+</sup>] ＋ [Cl<sup>−</sup>] ＞ <i>K</i><sub>sp</sub>", "[Ag<sup>+</sup>] ／ [Cl<sup>−</sup>] ＝ <i>K</i><sub>sp</sub>"], 0, "イオン濃度の積（イオン積）が限界値である<strong>溶解度積 <i>K</i><sub>sp</sub> を超えたとき</strong>（[Ag<sup>+</sup>][Cl<sup>−</sup>] ＞ <i>K</i><sub>sp</sub>）に沈殿が析出します。"],
+        ["h_t15", "hard", "theory", "結合エネルギーから反応エンタルピー Δ<i>H</i> を求める際の正しい関係式はどれか。", ["Δ<i>H</i> ＝（反応物の結合エネルギーの総和）−（生成物の結合エネルギーの総和）", "Δ<i>H</i> ＝（生成物の結合エネルギーの総和）−（反応物の結合エネルギーの総和）", "Δ<i>H</i> ＝（反応物の生成エンタルピーの総和）−（生成物の生成エンタルピーの総和）", "Δ<i>H</i> ＝（正反応の活性化エネルギー）＋（逆反応の活性化エネルギー）"], 0, "結合を切るのにエネルギーを吸収（＋）し、新しい結合ができるときに放出（−）するため、<strong>（反応物の結合エネルギー和）−（生成物の結合エネルギー和）</strong>となります。"],
+        ["h_t16", "hard", "theory", "塩化ナトリウム（NaCl）や硫酸ナトリウム（Na<sub>2</sub>SO<sub>4</sub>）のような正塩とは異なり、塩酸に少量の水酸化ナトリウムを反応させて残る NaHSO<sub>4</sub> のように「元の酸の H<sup>+</sup> が残っている塩」を何というか。", ["酸性塩", "塩基性塩", "複塩", "錯塩"], 0, "酸の H<sup>+</sup> が残っている塩（NaHCO<sub>3</sub>, NaHSO<sub>4</sub> など）を<strong>酸性塩</strong>といいます（酸性塩でも NaHCO<sub>3</sub> 水溶液は塩基性を示します）。"],
+        ["h_t17", "hard", "theory", "炭酸ナトリウム（Na<sub>2</sub>CO<sub>3</sub>）水溶液を塩酸で二段階中和滴定するとき、第1中和点（NaHCO<sub>3</sub> 生成）と第2中和点（CO<sub>2</sub> 発生）をそれぞれ検出する指示薬の正しい組み合わせはどれか。", ["第1中和点：フェノールフタレイン、第2中和点：メチルオレンジ", "第1中和点：メチルオレンジ、第2中和点：フェノールフタレイン", "どちらもフェノールフタレイン", "どちらもメチルオレンジ"], 0, "第1中和点は弱塩基性（pH 8.3付近）なので<strong>フェノールフタレイン</strong>、第2中和点は弱酸性（pH 3.8付近）なので<strong>メチルオレンジ</strong>を使います。"],
+        ["h_t18", "hard", "theory", "単位格子（立方体）の頂点・面心・辺心にある原子（またはイオン）は、それぞれその単位格子内に何個分属しているか。", ["頂点：1/8個、面心：1/2個、辺心：1/4個", "頂点：1/4個、面心：1/2個、辺心：1/8個", "頂点：1/8個、面心：1/4個、辺心：1/2個", "頂点：1個、面心：1/2個、辺心：1/4個"], 0, "頂点は8個の単位格子で共有（<strong>1/8個</strong>）、面心は2個で共有（<strong>1/2個</strong>）、辺心は4個で共有（<strong>1/4個</strong>）、体心は1個丸ごと属します。"],
+        ["h_t19", "hard", "theory", "アルカリ型燃料電池（電解液：KOH 水溶液）の負極（H<sub>2</sub>側）の電極反応式として正しいものはどれか。", ["H<sub>2</sub> + 2OH<sup>−</sup> → 2H<sub>2</sub>O + 2e<sup>−</sup>", "H<sub>2</sub> → 2H<sup>+</sup> + 2e<sup>−</sup>", "O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>−</sup> → 4OH<sup>−</sup>", "2H<sub>2</sub>O + 2e<sup>−</sup> → H<sub>2</sub> + 2OH<sup>−</sup>"], 0, "塩基性電解液中では <strong>OH<sup>−</sup></strong> を用います。負極では H<sub>2</sub> + 2OH<sup>−</sup> → 2H<sub>2</sub>O + 2e<sup>−</sup>、正極では O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>−</sup> → 4OH<sup>−</sup> が起こります。"],
+        ["h_t20", "hard", "theory", "1 mol の電子（e<sup>−</sup>）がもつ電気量の大きさ（約 9.65×10<sup>4</sup> C/mol）を何というか。", ["ファラデー定数（<i>F</i>）", "アボガドロ定数（<i>N</i><sub>A</sub>）", "プランク定数（<i>h</i>）", "ボルツマン定数（<i>k</i>）"], 0, "電子1個の電気量（電気素量 <i>e</i>）にアボガドロ定数 <i>N</i><sub>A</sub> を掛けた値が<strong>ファラデー定数 <i>F</i></strong> です。"],
+        ["h_t21", "hard", "theory", "正極に酸化銀（Ag<sub>2</sub>O）、負極に亜鉛（Zn）、電解液に水酸化カリウム（KOH）水溶液を用いる一次電池（ボタン電池など）はどれか。", ["酸化銀電池", "マンガン乾電池", "アルカリマンガン乾電池", "鉛蓄電池"], 0, "<strong>酸化銀電池</strong>（Zn | KOHaq | Ag<sub>2</sub>O）は放電中の起電力（約 1.55 V）が極めて安定しており、時計や小型機器に用いられます。"],
+        ["h_t22", "hard", "theory", "次のコロイドのうち、少量の電解質を加えただけで容易に沈殿（凝析）する「疎水コロイド」に分類されるものはどれか。", ["水酸化鉄(III)（Fe(OH)<sub>3</sub>）コロイドや粘土の懸濁液", "デンプン水溶液", "ゼラチン水溶液", "タンパク質（卵白）水溶液"], 0, "親水基をほとんどもたない無機物のコロイド（<strong>Fe(OH)<sub>3</sub>, AgI, 金コロイド</strong>など）は疎水コロイドです。"],
+        ["h_t23", "hard", "theory", "イオン交換膜法による水酸化ナトリウムの工業的製法において、陽極室と陰極室を仕切る<strong>陽イオン交換膜</strong>を通過できるイオンはどれか。", ["ナトリウムイオン（Na<sup>+</sup>）などの陽イオンのみ", "塩化物イオン（Cl<sup>−</sup>）と水酸化物イオン（OH<sup>−</sup>）のみ", "すべての陽イオンと陰イオン", "水分子のみが通過しイオンは一切通らない"], 0, "陽イオン交換膜は<strong>陽イオン（Na<sup>+</sup>）のみを通し陰イオン（OH<sup>−</sup>, Cl<sup>−</sup>）を通さない</strong>ため、陰極室で高純度の NaOH 水溶液が得られます。"],
+        ["h_t24", "hard", "theory", "過酸化水素（H<sub>2</sub>O<sub>2</sub>）は通常は酸化剤として働くが、自身よりも強い酸化剤と反応するときは<strong>還元剤</strong>として働き、ある気体を発生する。その気体はどれか。", ["酸素（O<sub>2</sub>）", "水素（H<sub>2</sub>）", "水蒸気（H<sub>2</sub>O）", "オゾン（O<sub>3</sub>）"], 0, "KMnO<sub>4</sub> などと反応する際、H<sub>2</sub>O<sub>2</sub>（酸素の酸化数 −1）は酸化されて<strong>酸素（O<sub>2</sub>：酸化数 0）</strong>を発生します。"],
+        ["h_t25", "hard", "theory", "物質 1 mol がその成分元素の単体から生成するときの反応エンタルピーを何というか（単体の値は 0 とする）。", ["標準生成エンタルピー（生成熱）", "標準燃焼エンタルピー", "格子エネルギー", "イオン化エネルギー"], 0, "化合物 1 mol が成分元素の単体から生じるときのエンタルピー変化を<strong>生成エンタルピー</strong>といいます。"],
+
+        /* ==================== 8. 上級（hard）× 無機（inorganic）：25問 ==================== */
+        ["h_i01", "hard", "inorganic", "Cu<sup>2+</sup>, Zn<sup>2+</sup>, Fe<sup>3+</sup>, Al<sup>3+</sup> を含む混合溶液を<strong>塩酸酸性</strong>にして H<sub>2</sub>S を通じたとき、黒色沈殿として分離されるイオンはどれか。", ["Cu<sup>2+</sup> のみ", "Cu<sup>2+</sup> と Fe<sup>3+</sup>", "Zn<sup>2+</sup> のみ", "Cu<sup>2+</sup> と Zn<sup>2+</sup>"], 0, "酸性下では S<sup>2−</sup> 濃度が極めて低いため、溶解度積が非常に小さい <strong>CuS（黒色）</strong>のみが沈殿します。"],
+        ["h_i02", "hard", "inorganic", "Zn<sup>2+</sup> や Fe<sup>2+</sup> を含む水溶液に H<sub>2</sub>S を通じるとき、塩酸酸性では沈殿しないが、<strong>アンモニア塩基性</strong>にすると沈殿する理由はどれか。", ["H<sub>2</sub>S の電離平衡が右へ移動して硫化物イオン（S<sup>2−</sup>）濃度が大きくなるから", "塩基性になると Zn<sup>2+</sup> のイオン半径が10倍になるから", "アンモニアが硫化水素を酸化して単体硫黄に変えるから", "塩酸酸性では ZnS が錯イオンをつくって溶けるから"], 0, "H<sub>2</sub>S ⇄ 2H<sup>+</sup> + S<sup>2−</sup> の平衡は、塩基性にして H<sup>+</sup> を減らすと右へ移動し <strong>[S<sup>2−</sup>] が増大して溶解度積を超える</strong>ため沈殿します。"],
+        ["h_i03", "hard", "inorganic", "少量の NaOH 水溶液でも NH<sub>3</sub> 水でも白色沈殿を生じるが、<strong>過剰の NaOH には再溶解し、過剰の NH<sub>3</sub> 水には溶けない</strong>金属イオンはどれか。", ["Al<sup>3+</sup>", "Zn<sup>2+</sup>", "Cu<sup>2+</sup>", "Ag<sup>+</sup>"], 0, "<strong>Al(OH)<sub>3</sub></strong> は両性水酸化物なので過剰の NaOH には [Al(OH)<sub>4</sub>]<sup>−</sup> となって溶けますが、アンミン錯イオンをつくらないため過剰の NH<sub>3</sub> 水には溶けません。"],
+        ["h_i04", "hard", "inorganic", "代表的な錯イオンの立体構造の組み合わせとして<strong>正しい</strong>ものはどれか。", ["[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>：直線形、[Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>：正方形、[Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>：正四面体形", "[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>：折れ線形、[Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>：正四面体形、[Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>：正方形", "[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>：直線形、[Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>：正四面体形、[Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>：正八面体形", "いずれも正四面体形である"], 0, "2配位の [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup> は<strong>直線形</strong>、4配位の [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> は<strong>正方形</strong>、[Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> は<strong>正四面体形</strong>です。"],
+        ["h_i05", "hard", "inorganic", "鉄(II)イオン（Fe<sup>2+</sup>）を含む水溶液にヘキサシアニド鉄(III)酸カリウム K<sub>3</sub>[Fe(CN)<sub>6</sub>] 水溶液を加えたときに生じる沈殿の色はどれか。", ["濃青色沈殿", "血赤色溶液", "赤褐色沈殿", "白色沈殿"], 0, "Fe<sup>2+</sup> に K<sub>3</sub>[Fe(CN)<sub>6</sub>]、または Fe<sup>3+</sup> に K<sub>4</sub>[Fe(CN)<sub>6</sub>]（酸化数の組み合わせが逆）を加えると、いずれも<strong>濃青色沈殿</strong>を生じます。"],
+        ["h_i06", "hard", "inorganic", "鉄(III)イオン（Fe<sup>3+</sup>）を含む水溶液にチオシアン酸カリウム（KSCN）水溶液を加えたときの変化はどれか。", ["血赤色の溶液になる", "濃青色の沈殿が生じる", "赤褐色の沈殿が生じる", "緑白色の沈殿が生じる"], 0, "Fe<sup>3+</sup> に KSCN を加えると錯イオン [Fe(SCN)]<sup>2+</sup> が生成し、<strong>血赤色溶液</strong>になります（Fe<sup>2+</sup> では反応しません）。"],
+        ["h_i07", "hard", "inorganic", "二酸化ケイ素（SiO<sub>2</sub>）に NaOH を加えて融解したケイ酸ナトリウムの濃水溶液「水ガラス」に塩酸を加えてできるゲルを乾燥させた乾燥剤はどれか。", ["シリカゲル", "ソーダ石灰", "生石灰", "十酸化四リン"], 0, "ケイ酸のゲルを加熱・脱水して多孔質にした中性の乾燥剤が<strong>シリカゲル</strong>です。"],
+        ["h_i08", "hard", "inorganic", "二酸化ケイ素（SiO<sub>2</sub>）に酸化ホウ素（B<sub>2</sub>O<sub>3</sub>）などを加えてつくられ、熱膨張率が小さく急熱・急冷に強いためビーカーやフラスコに使われるガラスはどれか。", ["ホウケイ酸ガラス（パイレックスなど）", "ソーダ石灰ガラス", "鉛ガラス（クリスタルガラス）", "石英ガラス"], 0, "実験器具用の耐熱ガラスは<strong>ホウケイ酸ガラス</strong>です（窓ガラスはソーダ石灰ガラス、光学レンズは鉛ガラス）。"],
+        ["h_i09", "hard", "inorganic", "硫酸アルミニウムと硫酸カリウムの混合水溶液から析出する「ミョウバン（AlK(SO<sub>4</sub>)<sub>2</sub>・12H<sub>2</sub>O）」のように、2種類以上の塩が一定の割合で結合した結晶を何というか。", ["複塩", "錯塩", "酸性塩", "塩基性塩"], 0, "水に溶かすとそれぞれの構成イオン（Al<sup>3+</sup>, K<sup>+</sup>, SO<sub>4</sub><sup>2−</sup>）に完全に分かれる塩を<strong>複塩</strong>といいます。"],
+        ["h_i10", "hard", "inorganic", "高純度の原料を精密に制御して焼結し、耐熱性・絶縁性・圧電性・生体親和性などを高めた非金属無機材料の総称はどれか。", ["ファインセラミックス", "アモルファス合金", "導電性高分子", "形状記憶合金"], 0, "従来の陶磁器・ガラス・セメントなどのオールドセラミックスに対し、高度な機能をもたせた無機材料を<strong>ファインセラミックス</strong>といいます。"],
+        ["h_i11", "hard", "inorganic", "製鉄の溶鉱炉（高炉）において、鉄鉱石（主成分 Fe<sub>2</sub>O<sub>3</sub>）を段階的に還元する主たる還元剤として働く気体はどれか。", ["一酸化炭素（CO）", "水素（H<sub>2</sub>）", "二酸化炭素（CO<sub>2</sub>）", "メタン（CH<sub>4</sub>）"], 0, "コークス（C）と熱風から生じた<strong>一酸化炭素（CO）</strong>が、Fe<sub>2</sub>O<sub>3</sub> → Fe<sub>3</sub>O<sub>4</sub> → FeO → Fe と段階的に還元します。"],
+        ["h_i12", "hard", "inorganic", "製鉄の溶鉱炉で、鉄鉱石中の不純物である二酸化ケイ素（SiO<sub>2</sub>）を取り除くために加える物質と、生じる「スラグ」の主成分の組み合わせはどれか。", ["石灰石（CaCO<sub>3</sub>）を加え、ケイ酸カルシウム（CaSiO<sub>3</sub>）のスラグとして分離する", "塩酸を加え、四塩化ケイ素として気化させる", "水酸化ナトリウムを加え、水ガラスとして溶かす", "活性炭を加え、炭化ケイ素として沈殿させる"], 0, "CaCO<sub>3</sub> が熱分解して生じた CaO が SiO<sub>2</sub> と反応し、密度の小さい溶融<strong>スラグ（CaSiO<sub>3</sub>）</strong>となって銑鉄の上に浮かび分離されます。"],
+        ["h_i13", "hard", "inorganic", "アルミニウムの工業的製法（溶融塩電解）において、酸化アルミニウム（Al<sub>2</sub>O<sub>3</sub>：融点約2050℃）に<strong>氷晶石（Na<sub>3</sub>AlF<sub>6</sub>）</strong>を加える最大の理由はどれか。", ["混合物の融点を約1000℃まで下げて電気分解しやすくするため", "アルミニウムの酸化数を +3 から +1 に変えるため", "炭素電極の消耗を完全にゼロにするため", "水溶液中での電気分解を可能にするため"], 0, "Al<sub>2</sub>O<sub>3</sub> は単体では融点が非常に高いため、<strong>氷晶石</strong>を融剤として加えて融点を約1000℃に下げ、溶融塩電解を行います。"],
+        ["h_i14", "hard", "inorganic", "粗銅を陽極、純銅を陰極として硫酸銅(II)酸性溶液で電解精錬を行うとき、陽極の下に沈殿する「陽極泥」に含まれる金属はどれか。", ["金（Au）・銀（Ag）などのイオン化傾向が銅より小さい金属", "亜鉛（Zn）・鉄（Fe）などのイオン化傾向が銅より大きい金属", "純度の高い単体の銅（Cu）のみ", "アルミニウム（Al）・マグネシウム（Mg）"], 0, "Cu よりイオン化傾向が大きい Zn, Fe は溶け出しますが、<strong>Cu より小さい Au, Ag, Pt は溶けずに陽極泥として沈殿</strong>し回収されます。"],
+        ["h_i15", "hard", "inorganic", "リチウムイオン二次電池の負極活物質として広く用いられ、層間にリチウムイオンを出し入れできる材料はどれか。", ["黒鉛（グラファイト）などの炭素材料", "コバルト酸リチウム（LiCoO<sub>2</sub>）", "酸化マンガン(IV)（MnO<sub>2</sub>）", "酸化銀（Ag<sub>2</sub>O）"], 0, "リチウムイオン電池は正極に <strong>LiCoO<sub>2</sub></strong>、負極に<strong>黒鉛（C<sub>6</sub>）</strong>を用い、電解液には水と反応しない<strong>有機溶媒</strong>を使用します。"],
+        ["h_i16", "hard", "inorganic", "銀イオン（Ag<sup>+</sup>）を含む水溶液に少量の NaOH 水溶液または NH<sub>3</sub> 水を加えると、水酸化銀（AgOH）は不安定ですぐ分解して沈殿を生じる。この沈殿の化学式と色はどれか。", ["酸化銀(I)（Ag<sub>2</sub>O）・褐色（暗褐色）", "水酸化銀（AgOH）・白色", "塩化銀（AgCl）・白色", "単体の銀（Ag）・黒色"], 0, "AgOH は常温で不安定なため直ちに 2AgOH → <strong>Ag<sub>2</sub>O↓（褐色）</strong> + H<sub>2</sub>O となり、過剰の NH<sub>3</sub> 水には [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup> となって溶けます。"],
+        ["h_i17", "hard", "inorganic", "鉄(III)イオン（Fe<sup>3+</sup>）を含む水溶液に、過剰のアンモニア水を加えたときに生じる沈殿の化学式と色はどれか。", ["Fe(OH)<sub>3</sub>・赤褐色沈殿", "Fe(OH)<sub>2</sub>・緑白色沈殿", "[Fe(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup>・濃青色溶液", "Fe<sub>2</sub>O<sub>3</sub>・黒色沈殿"], 0, "Fe<sup>3+</sup> はアンミン錯イオンをつくらないため、過剰の NH<sub>3</sub> 水でも<strong>赤褐色沈殿 Fe(OH)<sub>3</sub></strong> のまま溶けません。"],
+        ["h_i18", "hard", "inorganic", "単体硫黄（S）の同素体のうち、常温（95.5℃以下）で最も安定な結晶構造をもつものはどれか。", ["斜方硫黄", "単斜硫黄", "ゴム状硫黄", "コロイド硫黄"], 0, "常温で最も安定なのは王冠型の S<sub>8</sub> 環状分子からなる<strong>斜方硫黄</strong>で、95.5℃以上で単斜硫黄、融解後急冷すると鎖状のゴム状硫黄になります。"],
+        ["h_i19", "hard", "inorganic", "ボーキサイト（主成分 Al<sub>2</sub>O<sub>3</sub>・<i>n</i>H<sub>2</sub>O）から不純物の Fe<sub>2</sub>O<sub>3</sub> などを除いて純粋なアルミナ（Al<sub>2</sub>O<sub>3</sub>）を取り出す「バイヤー法」で、ボーキサイトを熱して溶かすのに使う試薬はどれか。", ["濃厚な水酸化ナトリウム（NaOH）水溶液", "希塩酸（HCl）", "アンモニア水（NH<sub>3</sub>aq）", "濃硫酸（H<sub>2</sub>SO<sub>4</sub>）"], 0, "Al<sub>2</sub>O<sub>3</sub> は両性酸化物なので<strong>熱濃 NaOH 水溶液</strong>に [Al(OH)<sub>4</sub>]<sup>−</sup> として溶けますが、塩基性酸化物の Fe<sub>2</sub>O<sub>3</sub> は溶けずにろ別できます。"],
+        ["h_i20", "hard", "inorganic", "製鉄の高炉で得られる炭素を約4％含むもろい「銑鉄」を、転炉で酸素を吹き込んで炭素量を減らし、強じん性と加工性を高めた鉄を何というか。", ["鋼（はがね・スチール）", "純鉄", "スラグ", "トタン"], 0, "炭素含有量を 0.02〜2％ 程度に調整した実用上最も重要な鉄鋼材料が<strong>鋼（スチール）</strong>です。"],
+        ["h_i21", "hard", "inorganic", "カルシウムカーバイド（CaC<sub>2</sub>）と窒素（N<sub>2</sub>）を高温で反応させて得られる、石灰窒素（CaCN<sub>2</sub>）と炭素の混合物を何というか。", ["石灰窒素（肥料・シアンアミド）", "過リン酸石灰", "消石灰", "さらし粉"], 0, "CaC<sub>2</sub> + N<sub>2</sub> → <strong>CaCN<sub>2</sub> + C（石灰窒素）</strong>は空気中の窒素を固定する反応の一つで、肥料や農薬に使われます。"],
+        ["h_i22", "hard", "inorganic", "硫酸銅(II)五水和物（CuSO<sub>4</sub>・5H<sub>2</sub>O：青色）を加熱して結晶水をすべて失わせた無水硫酸銅(II)（CuSO<sub>4</sub>）の色は何色か。", ["白色", "黒色", "赤褐色", "黄色"], 0, "無水 <strong>CuSO<sub>4</sub> は白色粉末</strong>であり、水に触れると水和して青色に戻るため<strong>少量の水分の検出</strong>に用いられます。"],
+        ["h_i23", "hard", "inorganic", "塩化コバルト(II)（CoCl<sub>2</sub>）を染み込ませた「塩化コバルト紙」は、乾燥状態では青色であるが、水分に触れると何色に変化するか。", ["淡赤色（ピンク色）", "黄色", "黒色", "緑色"], 0, "<strong>塩化コバルト紙</strong>は水分を検出する試験紙で、<strong>青色 → 淡赤色（ピンク色）</strong>に変化します。"],
+        ["h_i24", "hard", "inorganic", "陽イオンの系統分離において、第1属（Ag<sup>+</sup>, Pb<sup>2+</sup>）を塩化物沈殿として分離したあと、上澄み液（酸性のまま）に H<sub>2</sub>S を通じて沈殿する第2属の代表的なイオンはどれか。", ["Cu<sup>2+</sup>", "Zn<sup>2+</sup>", "Fe<sup>3+</sup>", "Ca<sup>2+</sup>"], 0, "希塩酸酸性のまま H<sub>2</sub>S を通じると、<strong>Cu<sup>2+</sup>（や Hg<sup>2+</sup>, Cd<sup>2+</sup>）</strong>が硫化物（CuS：黒色）として沈殿します。"],
+        ["h_i25", "hard", "inorganic", "鉛蓄電池の正極活物質である酸化鉛(IV)（PbO<sub>2</sub>）における鉛（Pb）の酸化数と色として正しい組み合わせはどれか。", ["酸化数 +4、褐色（黒褐色）の固体", "酸化数 +2、白色の固体", "酸化数 +4、黄色の固体", "酸化数 +2、赤色の固体"], 0, "PbO<sub>2</sub> の鉛の酸化数は <strong>+4</strong>（黒褐色固体）であり、放電すると酸化数 +2 の白色固体 PbSO<sub>4</sub> へと還元されます。"],
+
+        /* ==================== 9. 上級（hard）× 有機（organic）：25問 ==================== */
+        ["h_o01", "hard", "organic", "安息香酸・フェノール・アニリン・ニトロベンゼンのエーテル溶液から、最初に<strong>アニリン</strong>を水層に分離するために加える試薬はどれか。", ["希塩酸（HCl）", "炭酸水素ナトリウム（NaHCO<sub>3</sub>）水溶液", "水酸化ナトリウム（NaOH）水溶液", "純水のみ"], 0, "弱塩基であるアニリンは、<strong>希塩酸</strong>を加えると塩（C<sub>6</sub>H<sub>5</sub>NH<sub>3</sub><sup>+</sup>Cl<sup>−</sup>）となって水層へ移動します。"],
+        ["h_o02", "hard", "organic", "安息香酸とフェノールを含むエーテル溶液から、<strong>安息香酸だけ</strong>を水層に分離するために加える試薬はどれか。", ["炭酸水素ナトリウム（NaHCO<sub>3</sub>）水溶液", "水酸化ナトリウム（NaOH）水溶液", "希塩酸（HCl）", "塩化鉄(III)水溶液"], 0, "酸の強さは「安息香酸 ＞ 炭酸 ＞ フェノール」なので、<strong>NaHCO<sub>3</sub> 水溶液</strong>を加えると安息香酸だけが弱酸の遊離反応を起こして水層へ移ります。"],
+        ["h_o03", "hard", "organic", "ベンゼンとプロペンから「クメン」を経てフェノールを工業的に合成するクメン法において、フェノールと同時に 1：1 で生成する副生成物はどれか。", ["アセトン（CH<sub>3</sub>COCH<sub>3</sub>）", "メタノール（CH<sub>3</sub>OH）", "ギ酸（HCOOH）", "アニリン（C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>）"], 0, "クメンヒドロペルオキシドを希硫酸で酸分解すると、<strong>フェノールとアセトンが 1：1</strong> の物質量比で同時に得られます。"],
+        ["h_o04", "hard", "organic", "フェノール類（フェノール・クレゾール・サリチル酸など）の検出に用いる塩化鉄(III)（FeCl<sub>3</sub>）水溶液の呈色は何色か。", ["青紫色〜赤紫色", "黄色", "黒色沈殿", "無色透明"], 0, "ベンゼン環に直接 −OH が結合したフェノール類は、<strong>FeCl<sub>3</sub> 水溶液で青紫色〜赤紫色に呈色</strong>します。"],
+        ["h_o05", "hard", "organic", "プロペン（CH<sub>3</sub>−CH=CH<sub>2</sub>）に塩化水素（HCl）を付加させるとき、マルコフニコフ則に従って主に生成する化合物はどれか。", ["2-クロロプロパン（CH<sub>3</sub>−CHCl−CH<sub>3</sub>）", "1-クロロプロパン（CH<sub>3</sub>−CH<sub>2</sub>−CH<sub>2</sub>Cl）", "1,2-ジクロロプロパン", "クロロエタン"], 0, "非対称アルケンへの付加では、<strong>水素原子が多く結合している炭素に H が結合する（マルコフニコフ則）</strong>ため 2-クロロプロパンが主生成物になります。"],
+        ["h_o06", "hard", "organic", "アルケンにオゾン（O<sub>3</sub>）を反応させたのち亜鉛（Zn）と水で還元分解（オゾン分解）したところ、<strong>アセトアルデヒド（CH<sub>3</sub>CHO）</strong>のみが得られた。元のアルケンはどれか。", ["2-ブテン（CH<sub>3</sub>CH=CHCH<sub>3</sub>）", "1-ブテン（CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>）", "2-メチルプロペン（CH<sub>2</sub>=C(CH<sub>3</sub>)<sub>2</sub>）", "エチレン（CH<sub>2</sub>=CH<sub>2</sub>）"], 0, "C=C 二重結合が切断されてそれぞれ C=O になります。CH<sub>3</sub>CH= と =CHCH<sub>3</sub> が分かれる <strong>2-ブテン</strong>からは2分子の CH<sub>3</sub>CHO のみが生じます。"],
+        ["h_o07", "hard", "organic", "アラニン（等電点 pI = 6.0）を pH = 2.0 の強酸性水溶液に溶かして直流電圧をかけると、アラニンはどう移動するか。", ["陽イオンの形で陰極へ移動する", "陰イオンの形で陽極へ移動する", "双性イオンの形でどちらにも移動しない", "陽イオンの形で陽極へ移動する"], 0, "等電点（6.0）より酸性側（pH = 2.0）では H<sup>+</sup> を受け取って正電荷をもつ<strong>陽イオン</strong>となるため、<strong>陰極</strong>へ移動します。"],
+        ["h_o08", "hard", "organic", "タンパク質の「二次構造」である α-ヘリックスや β-シートを安定に保っている結合はどれか。", ["ペプチド結合の −NH− と −CO− の間に働く水素結合", "システイン側鎖どうしのジスルフィド結合", "疎水性側鎖どうしのファンデルワールス力", "グリコシド結合"], 0, "ポリペプチド主鎖の −NH− の H と −CO− の O の間に規則正しく形成される<strong>水素結合</strong>が α-ヘリックスや β-シートを保ちます。"],
+        ["h_o09", "hard", "organic", "タンパク質水溶液に強い酸・塩基を加えたり、加熱・重金属イオン・有機溶媒を加えたりすると、高次構造が壊れて沈殿したり酵素活性を失ったりする現象を何というか。", ["変性", "塩析", "けん化", "加硫"], 0, "水素結合やジスルフィド結合などが切れて立体構造が変化し性質が変わる不可逆的な変化を<strong>変性</strong>といいます。"],
+        ["h_o10", "hard", "organic", "デンプンを構成する2成分のうち、直鎖状らせん構造をとりヨウ素デンプン反応で<strong>濃青色</strong>を示すものはどれか。", ["アミロース", "アミロペクチン", "グリコーゲン", "セルロース"], 0, "<strong>アミロース</strong>はα-1,4結合のみの直鎖状で<strong>濃青色</strong>、α-1,6結合の枝分かれをもつアミロペクチンは赤紫色を示します。"],
+        ["h_o11", "hard", "organic", "セルロースに濃硝酸と濃硫酸の混酸を反応させて得られるニトロセルロース（ピロキシリン）に、樟脳（しょうのう）を混ぜてつくられる世界初のプラスチックはどれか。", ["セルロイド", "ベークライト", "ポリエチレン", "ビニロン"], 0, "ニトロセルロースに可塑剤として樟脳を加えてつくる半合成樹脂が<strong>セルロイド</strong>です。"],
+        ["h_o12", "hard", "organic", "セルロースのすべてのヒドロキシ基（−OH）を無水酢酸でアセチル化したトリアセチルセルロースを、一部加水分解してつくられる<strong>半合成繊維</strong>はどれか。", ["アセテート", "ビスコースレーヨン", "キュプラ（銅アンモニアレーヨン）", "ナイロン6"], 0, "天然のセルロースに化学反応（アセチル化）を加えてつくる<strong>アセテート</strong>は半合成繊維です（レーヨンやキュプラは再生繊維）。"],
+        ["h_o13", "hard", "organic", "ヘキサメチレンジアミンとアジピン酸から「ナイロン6,6」が合成される際の重合様式はどれか。", ["縮合重合", "付加重合", "開環重合", "付加縮合"], 0, "ジアミンとジカルボン酸から水分子（H<sub>2</sub>O）が脱離しながらアミド結合をつくり高分子になる<strong>縮合重合</strong>です。"],
+        ["h_o14", "hard", "organic", "テレフタル酸（またはテレフタル酸ジメチル）とエチレングリコールから得られるポリエステル系合成高分子はどれか。", ["ポリエチレンテレフタラート（PET）", "ナイロン6,6", "ポリアクリロニトリル", "ポリスチレン"], 0, "ジカルボン酸とジオールがエステル結合で縮合重合したものが<strong>ポリエチレンテレフタラート（PET）</strong>です。"],
+        ["h_o15", "hard", "organic", "ポリビニルアルコール（PVA）をホルムアルデヒド（HCHO）で処理してヒドロキシ基の一部をアセタール化し、耐水性を高めてつくられる日本初の合成繊維はどれか。", ["ビニロン", "アクリル繊維", "ポリエステル", "ポリウレタン"], 0, "親水性の −OH を一部架橋（アセタール化）して水に溶けない繊維にしたものが<strong>ビニロン</strong>です。"],
+        ["h_o16", "hard", "organic", "アセチレン（C<sub>2</sub>H<sub>2</sub>）に硫酸水銀(II)（HgSO<sub>4</sub>）触媒のもとで水を付加させると、不安定なビニルアルコールを経て直ちに異性化し生じる化合物はどれか。", ["アセトアルデヒド（CH<sub>3</sub>CHO）", "エタノール（C<sub>2</sub>H<sub>5</sub>OH）", "酢酸（CH<sub>3</sub>COOH）", "アセトン（CH<sub>3</sub>COCH<sub>3</sub>）"], 0, "C=C に −OH が直接ついたエノール型（ビニルアルコール）は不安定で、直ちに<strong>ケト-エノール互変異性</strong>により<strong>アセトアルデヒド</strong>になります。"],
+        ["h_o17", "hard", "organic", "トルエン（C<sub>6</sub>H<sub>5</sub>CH<sub>3</sub>）を過マンガン酸カリウム（KMnO<sub>4</sub>）アルカリ性水溶液で加熱酸化したのち、希塩酸で酸性にすると得られる白色結晶はどれか。", ["安息香酸（C<sub>6</sub>H<sub>5</sub>COOH）", "ベンズアルデヒド（C<sub>6</sub>H<sub>5</sub>CHO）", "サリチル酸", "フタル酸"], 0, "ベンゼン環に直結した側鎖の炭素（ベンジル位）に水素があれば、鎖の長さに関係なく酸化されて<strong>安息香酸（−COOH）</strong>になります。"],
+        ["h_o18", "hard", "organic", "ナトリウムフェノキシド（C<sub>6</sub>H<sub>5</sub>ONa）を乾燥させて高温・高圧下で二酸化炭素（CO<sub>2</sub>）と反応させ、さらに希塩酸で処理すると得られる医薬品原料はどれか。", ["サリチル酸", "アセチルサリチル酸", "安息香酸", "ピクリン酸"], 0, "<strong>コルベ・シュミット反応</strong>により、ナトリウムフェノキシドと CO<sub>2</sub> からサリチル酸ナトリウムを経て<strong>サリチル酸</strong>が合成されます。"],
+        ["h_o19", "hard", "organic", "クロロベンゼン（C<sub>6</sub>H<sub>5</sub>Cl）に濃厚な水酸化ナトリウム（NaOH）水溶液を加えて高温・高圧（約300℃・20MPa）で反応させ、塩酸で中和すると得られる物質はどれか。", ["フェノール（C<sub>6</sub>H<sub>5</sub>OH）", "アニリン（C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>）", "ベンゼン（C<sub>6</sub>H<sub>6</sub>）", "安息香酸（C<sub>6</sub>H<sub>5</sub>COOH）"], 0, "ベンゼン環に直接結合した Cl は反応しにくいため、<strong>高温・高圧の NaOH 水溶液</strong>で加水分解してフェノールを合成します。"],
+        ["h_o20", "hard", "organic", "α-グルコースと β-グルコースの水溶液が平衡状態にあり、互変異性体どうしが鎖状構造を経て相互変換する結果、旋光度が変化する現象を何というか。", ["変旋光", "転化", "光学分割", "ラセミ化"], 0, "α型（+112°）と β型（+19°）が水溶液中で平衡（約 +52.7°）に達して旋光度が変化する現象を<strong>変旋光</strong>といいます。"],
+        ["h_o21", "hard", "organic", "アミロースやセルロースの基本構成単位である<strong>グルコース</strong>（六員環のピラノース構造）において、アルデヒド基とヒドロキシ基が分子内反応してできた環状構造を何というか。", ["ヘミアセタール構造", "エステル結合", "ペプチド結合", "アゾ基"], 0, "環状糖の 1位炭素がもつ <strong>−O−CH(OH)−</strong> 構造を<strong>ヘミアセタール構造</strong>といい、水中で開環して −CHO になるため還元性を示します。"],
+        ["h_o22", "hard", "organic", "銅アンモニア溶液（シュバイツァー試薬：[Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>）にセルロースを溶かし、希硫酸中に押し出して再生してつくられる光沢の美しい再生繊維はどれか。", ["キュプラ（銅アンモニアレーヨン）", "ビスコースレーヨン", "アセテート", "ビニロン"], 0, "シュバイツァー試薬に溶かして再生したセルロース繊維が<strong>キュプラ</strong>、NaOH と CS<sub>2</sub> でビスコースにして再生したものがビスコースレーヨンです。"],
+        ["h_o23", "hard", "organic", "1分子のフェノールに最大何分子の臭素（Br<sub>2</sub>）が置換反応し、白色沈殿を生じるか。", ["3分子（2,4,6-トリブロモフェノールを生成）", "1分子（<i>p</i>-ブロモフェノールを生成）", "2分子（2,4-ジブロモフェノールを生成）", "6分子（ヘキサブロモフェノールを生成）"], 0, "−OH 基の強いオルト・パラ配向性により、フェノール水溶液に臭素水を加えると直ちに3か所が置換され<strong>2,4,6-トリブロモフェノールの白色沈殿</strong>を生じます。"],
+        ["h_o24", "hard", "organic", "側鎖に「−CH<sub>2</sub>−SH（チオール基）」をもち、2分子間で酸化されてジスルフィド結合（−S−S−）をつくることでタンパク質の立体構造を安定化するアミノ酸はどれか。", ["システイン", "メチオニン", "グリシン", "セリン"], 0, "<strong>システイン</strong>のチオール基（−SH）どうしが酸化されてできる<strong>ジスルフィド結合（−S−S−）</strong>は、髪のパーマやタンパク質の三次構造維持に重要です。"],
+        ["h_o25", "hard", "organic", "熱可塑性樹脂のうち、ガラスの代用品（水族館の大型水槽や航空機の風防など）に使われるほど透明性・耐候性に極めて優れた樹脂はどれか。", ["ポリメタクリル酸メチル（PMMA・アクリル樹脂）", "ポリエチレン（PE）", "ポリプロピレン（PP）", "ポリテトラフルオロエチレン（PTFE）"], 0, "メタクリル酸メチルの付加重合で得られる<strong>ポリメタクリル酸メチル（PMMA）</strong>は有機ガラスとも呼ばれる最高度の透明樹脂です。"],
+
+        /* ==================== 10. 鬼（oni）× 理論（theory）：25問 ==================== */
+        ["o_t01", "oni", "theory", "黒鉛（グラファイト）の結晶において、同一平面内の炭素原子どうしを結ぶ結合と、層と層の間を結ぶ力の正しい組み合わせはどれか。", ["同一平面内：共有結合、層間：ファンデルワールス力", "同一平面内：共有結合、層間：水素結合", "同一平面内：金属結合、層間：ファンデルワールス力", "同一平面内：イオン結合、層間：共有結合"], 0, "黒鉛は平面内では強い<strong>共有結合</strong>で正六角形網目をつくり、層間は弱い<strong>ファンデルワールス力</strong>で重なっているため、層方向に電気を通しやすくはがれやすい異方性を示します。"],
+        ["o_t02", "oni", "theory", "温度一定のとき「一定量の溶媒に溶ける気体の物質量は圧力に比例する（ヘンリーの法則）」が<strong>成り立たない</strong>気体はどれか。", ["塩化水素（HCl）やアンモニア（NH<sub>3</sub>）の水への溶解", "酸素（O<sub>2</sub>）の水への溶解", "窒素（N<sub>2</sub>）の水への溶解", "メタン（CH<sub>4</sub>）の水への溶解"], 0, "ヘンリーの法則は<strong>水への溶解度が小さい気体</strong>に成り立ちます。HCl や NH<sub>3</sub> のように水によく溶けて電離・反応する気体には成り立ちません。"],
+        ["o_t03", "oni", "theory", "可逆反応 A + B ⇄ C の平衡状態において、正触媒を加えたときの活性化エネルギーと平衡移動の変化として正しいものはどれか。", ["正反応・逆反応ともに活性化エネルギーが等しく小さくなり、平衡は移動しない", "正反応の活性化エネルギーだけが小さくなり、平衡は右へ移動する", "逆反応の活性化エネルギーは変化せず、反応エンタルピー Δ<i>H</i> が小さくなる", "正反応・逆反応の反応速度定数は変化せず、平衡定数 <i>K</i> だけが大きくなる"], 0, "触媒は<strong>正反応と逆反応の活性化エネルギーを同じ大きさだけ低下</strong>させるため、平衡に達する時間は短くなりますが、<strong>平衡の位置・平衡定数・Δ<i>H</i> は一切変化しません</strong>。"],
+        ["o_t04", "oni", "theory", "純物質の圧力−温度状態図において、気体と液体の区別がつかなくなる高温・高圧の限界点を何というか。", ["臨界点", "三重点", "等電点", "共沸点"], 0, "蒸気圧曲線が途切れる終点が<strong>臨界点</strong>であり、臨界温度・臨界圧力を超えた状態を<strong>超臨界流体</strong>といいます（固体・液体・気体が共存する点は三重点）。"],
+        ["o_t05", "oni", "theory", "エタノール約96％と水約4％の混合液のように、一定の圧力下で沸騰させたとき<strong>液相と気相の組成が完全に一致</strong>してしまい、通常の蒸留ではそれ以上分離できない混合物を何というか。", ["共沸混合物", "共晶混合物", "ラセミ混合物", "超臨界流体"], 0, "液相と気相のモル分率が等しくなり沸点が極値をとる混合物を<strong>共沸混合物</strong>といい、通常の分留での分離限界となります。"],
+        ["o_t06", "oni", "theory", "水が 0℃ で凍って「氷」になると体積が増加して密度が液体の水より小さくなる（氷が水に浮く）最大の理由はどれか。", ["1個の水分子が4個の隣り合う水分子と正四面体方向に水素結合をつくり、隙間の多い結晶構造をとるから", "氷になると水分子が共有結合で直線状につながるから", "凍結時に空気中の窒素分子が必ず結晶内に取り込まれるから", "氷の結晶内ではファンデルワールス力が完全に消滅するから"], 0, "氷の結晶では水素結合の方向性により<strong>隙間の多い正四面体網目構造</strong>をとるため、融解して水素結合の一部が切れると隙間が埋まり密度が大きくなります（4℃で最大）。"],
+        ["o_t07", "oni", "theory", "固体と液体の中間状態であり、細長い棒状分子などが一定の方向性を保ったまま流動性を示す状態を何というか（ディスプレイなどに利用）。", ["液晶", "アモルファス（非晶質）", "超臨界流体", "ゾル"], 0, "分子配列の異方性（結晶の性質）と流動性（液体の性質）を併せもつ状態を<strong>液晶</strong>といいます。"],
+        ["o_t08", "oni", "theory", "ガラスやゴム、プラスチックの多くの部分のように、原子や分子の配列に長距離の規則性がなく、一定の融点を示さない固体を何というか。", ["アモルファス（非晶質）", "単結晶", "液晶", "多結晶"], 0, "結晶のような規則正しい格子配列をもたず、加熱すると徐々に軟化する固体を<strong>アモルファス（非晶質）</strong>といいます。"],
+        ["o_t09", "oni", "theory", "標準電極電位（標準水素電極を 0.00 V とした還元電位）の値が<strong>負の大きな値</strong>をとる金属ほど、どのような性質が強いか。", ["電子を放出して陽イオンになりやすい（イオン化傾向が大きい・強い還元剤になる）", "電子を受け取って単体に析出しやすい（イオン化傾向が小さい）", "濃硝酸に溶けて水素を発生しやすい", "空気中で全く酸化されない貴金属である"], 0, "Li<sup>+</sup> + e<sup>−</sup> ⇄ Li（−3.04 V）のように標準電極電位が負に大きいほど<strong>陽イオンになりやすく（イオン化傾向が大きい）</strong>なります。"],
+        ["o_t10", "oni", "theory", "陽イオン交換樹脂（R−SO<sub>3</sub>H）を硬水に通して Ca<sup>2+</sup> や Mg<sup>2+</sup> を吸着させたあと、再び元の H<sup>+</sup> 型に戻す「再生」に用いる試薬はどれか。", ["希塩酸や希硫酸などの強酸", "水酸化ナトリウム水溶液などの強塩基", "純水のみ", "エタノール"], 0, "大量の H<sup>+</sup> を含む<strong>希塩酸や希硫酸</strong>を通すことで、ルシャトリエの原理により Ca<sup>2+</sup> や Mg<sup>2+</sup> を追い出して H<sup>+</sup> 型に再生できます。"],
+        ["o_t11", "oni", "theory", "半透膜を隔てて海水と淡水を接し、海水側に<strong>浸透圧以上の高い圧力</strong>を加えることで海水から純粋な水分子を淡水側へ押し出す技術を何というか。", ["逆浸透（RO膜法）", "透析", "電気泳動", "電気浸透"], 0, "通常の浸透とは逆向きに溶媒（水）を移動させて海水を淡水化する技術を<strong>逆浸透法</strong>といいます。"],
+        ["o_t12", "oni", "theory", "一定温度・<strong>一定体積</strong>の密閉容器内で N<sub>2</sub> + 3H<sub>2</sub> ⇄ 2NH<sub>3</sub> が平衡にあるとき、反応に関与しない<strong>ヘリウム（He）</strong>を圧入して全圧を高くすると平衡はどうなるか。", ["各反応成分の分圧（モル濃度）が変わらないため、平衡は移動しない", "全圧が高くなったため、分子数が減る右方向へ移動する", "ヘリウムが触媒として働き、左方向へ移動する", "平衡定数 <i>K</i><sub>p</sub> が小さくなる"], 0, "<strong>体積一定</strong>のまま He を加えても N<sub>2</sub>, H<sub>2</sub>, NH<sub>3</sub> の分圧（濃度）は一切変わらないため<strong>平衡は移動しません</strong>。"],
+        ["o_t13", "oni", "theory", "純水の温度を 25℃ から 60℃ に上げると水のイオン積 <i>K</i><sub>w</sub> が大きくなる。このとき 60℃ の純水の pH と液性はどうなるか。", ["pH は 7 より小さくなるが、液性は中性である", "pH は 7 より大きくなり、液性は塩基性になる", "pH は 7 のまま変化せず、液性は中性である", "pH は 7 より小さくなり、液性は酸性になる"], 0, "高温ほど電離が進み [H<sup>+</sup>] と [OH<sup>−</sup>] がともに増えるため <strong>pH は 7 未満</strong>になりますが、[H<sup>+</sup>]＝[OH<sup>−</sup>] なので液性は<strong>中性</strong>です。"],
+        ["o_t14", "oni", "theory", "酢酸ナトリウム（CH<sub>3</sub>COONa）水溶液における酢酸イオンの加水分解定数 <i>K</i><sub>h</sub> は、水のイオン積 <i>K</i><sub>w</sub> と酢酸の電離定数 <i>K</i><sub>a</sub> を用いてどう表されるか。", ["<i>K</i><sub>h</sub> ＝ <i>K</i><sub>w</sub> ／ <i>K</i><sub>a</sub>", "<i>K</i><sub>h</sub> ＝ <i>K</i><sub>a</sub> ／ <i>K</i><sub>w</sub>", "<i>K</i><sub>h</sub> ＝ <i>K</i><sub>w</sub> × <i>K</i><sub>a</sub>", "<i>K</i><sub>h</sub> ＝ √(<i>K</i><sub>w</sub> × <i>K</i><sub>a</sub>)"], 0, "<i>K</i><sub>h</sub> = [CH<sub>3</sub>COOH][OH<sup>−</sup>]/[CH<sub>3</sub>COO<sup>−</sup>] の分母分子に [H<sup>+</sup>] を掛けると、<strong><i>K</i><sub>h</sub> ＝ <i>K</i><sub>w</sub> / <i>K</i><sub>a</sub></strong> が導かれます。"],
+        ["o_t15", "oni", "theory", "同じ金属電極（Cu）を濃度の異なる硫酸銅(II)水溶液（低濃度側と高濃度側）にそれぞれ浸して塩橋でつないだ「濃淡電池」において、負極（酸化が起こる極）になるのはどちらか。", ["低濃度溶液側の電極（Cu → Cu<sup>2+</sup> + 2e<sup>−</sup> により濃度を高めようとする）", "高濃度溶液側の電極（Cu → Cu<sup>2+</sup> + 2e<sup>−</sup>）", "同じ金属なので電位差は生じず電流は流れない", "塩橋自体が溶けて負極になる"], 0, "両極の濃度差をなくす方向に反応が進むため、<strong>低濃度側で Cu が溶け出して（負極）</strong>、高濃度側で Cu<sup>2+</sup> が析出（正極）します。"],
+        ["o_t16", "oni", "theory", "二酸化炭素（CO<sub>2</sub>）の状態図において、三重点の圧力が 1 気圧（約 0.10 MPa）より高い（約 0.52 MPa）ため、常圧（1 気圧）下では液体にならず固体（ドライアイス）から直接気体に昇華する。CO<sub>2</sub> を液体にするにはどうすればよいか。", ["三重点以上の高い圧力を加える（約 0.52 MPa 以上に加圧する）", "1 気圧のまま −100℃ 以下に冷却する", "1 気圧のまま 100℃ に加熱する", "純水に溶かして塩酸を加える"], 0, "<strong>CO<sub>2</sub> は三重点が約 0.52 MPa（約 5.1 気圧）</strong>にあるため、液体 CO<sub>2</sub> を得るには 0.52 MPa 以上の高圧が必要です。"],
+        ["o_t17", "oni", "theory", "一定温度・<strong>一定圧力（全圧一定）</strong>のシリンダー内で N<sub>2</sub> + 3H<sub>2</sub> ⇄ 2NH<sub>3</sub> が平衡にあるとき、反応に関与しないアルゴン（Ar）を注入すると体積が膨張し平衡はどう移動するか。", ["各成分の分圧が減少するため、気体分子数が増える左方向（逆反応）へ移動する", "全圧が一定なので平衡は全く移動しない", "気体分子数が減る右方向へ移動する", "平衡定数 <i>K</i><sub>p</sub> が大きくなる"], 0, "<strong>全圧一定</strong>で不活性気体を加えると容器体積が増えて<strong>各成分の分圧が低下する（減圧と同じ効果）</strong>ため、分子数が増える左方向へ移動します。"],
+        ["o_t18", "oni", "theory", "一次反応（反応速度 <i>v</i> = <i>k</i>[A]）において、反応物の濃度が最初の半分になるまでの時間「半減期 <i>t</i><sub>1/2</sub>」に関する記述として正しいものはどれか。", ["初濃度 [A]<sub>0</sub> に関係なく常に一定の値（<i>t</i><sub>1/2</sub> = ln2 / <i>k</i>）をとる", "初濃度 [A]<sub>0</sub> に正比例して長くなる", "初濃度 [A]<sub>0</sub> に反比例して短くなる", "温度を上げると半減期は無限大になる"], 0, "一次反応（放射性同位体の崩壊など）では、半減期は<strong>初濃度に依存せず常に一定</strong>になります。"],
+        ["o_t19", "oni", "theory", "塩化ナトリウム型（NaCl型）イオン結晶が安定に存在するための、陽イオン半径 <i>r</i><sub>+</sub> と陰イオン半径 <i>r</i><sub>−</sub> の比（限界半径比 <i>r</i><sub>+</sub> / <i>r</i><sub>−</sub>）の下限値として正しいものはどれか。", ["√2 − 1（約 0.414）以上", "√3 − 1（約 0.732）以上", "√3 / 2 − 1 以上", "1.000 以上"], 0, "6配位の NaCl 型構造が陽イオン・陰イオンの接触を保てる限界半径比は <strong><i>r</i><sub>+</sub> / <i>r</i><sub>−</sub> ≧ √2 − 1 ≒ 0.414</strong> です（8配位の CsCl 型は √3 − 1 ≒ 0.732 以上）。"],
+        ["o_t20", "oni", "theory", "ダニエル電池などの電池において、負極側の半電池と正極側の半電池を電気的につなぎ、かつ両溶液の混合を防いで電気的中性を保つ「塩橋」に入れる電解質として最も適したものはどれか。", ["塩化カリウム（KCl）や硝酸カリウム（KNO<sub>3</sub>）", "水酸化ナトリウム（NaOH）", "硫酸（H<sub>2</sub>SO<sub>4</sub>）", "硫化ナトリウム（Na<sub>2</sub>S）"], 0, "K<sup>+</sup> と Cl<sup>−</sup>（または NO<sub>3</sub><sup>−</sup>）は水溶液中での<strong>イオン移動度がほぼ等しく</strong>液間電位差が生じにくいため、塩橋の電解質に最適です。"],
+        ["o_t21", "oni", "theory", "25℃ で 1.0×10<sup>−8</sup> mol/L の極めて薄い塩酸（HCl）水溶液の pH の値として正しいものはどれか。", ["約 6.98（7 よりわずかに小さい酸性）", "8.00（塩基性）", "7.00（完全な中性）", "1.00（強酸性）"], 0, "極めて薄い酸では<strong>水の自己電離による [H<sup>+</sup>]（約 1.0×10<sup>−7</sup> mol/L）を無視できない</strong>ため、pH が 7 を超えることはなく<strong>約 6.98</strong>になります。"],
+        ["o_t22", "oni", "theory", "シュウ酸（H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>）と過マンガン酸カリウム（KMnO<sub>4</sub>）の硫酸酸性での酸化還元滴定において、反応の進行とともに生成した <strong>Mn<sup>2+</sup></strong> が触媒として働き反応速度が急上昇する現象を何というか。", ["自触媒作用（自己触媒反応）", "負触媒作用", "光化学反応", "連鎖反応"], 0, "生成物である Mn<sup>2+</sup> 自身が反応を加速する<strong>自触媒作用</strong>のため、最初はゆっくり進み途中から急激に脱色します。"],
+        ["o_t23", "oni", "theory", "閃亜鉛鉱（ZnS）型結晶構造において、単位格子中に含まれる Zn<sup>2+</sup> と S<sup>2−</sup> の個数および配位数の正しい組み合わせはどれか。", ["Zn<sup>2+</sup>：4個、S<sup>2−</sup>：4個（配位数：4）", "Zn<sup>2+</sup>：4個、S<sup>2−</sup>：4個（配位数：6）", "Zn<sup>2+</sup>：1個、S<sup>2−</sup>：1個（配位数：8）", "Zn<sup>2+</sup>：2個、S<sup>2−</sup>：4個（配位数：4）"], 0, "閃亜鉛鉱（ZnS）型は S<sup>2−</sup> の面心立方格子の隙間の半分に Zn<sup>2+</sup> が入り、単位格子あたり<strong>各4個、配位数4（正四面体配置）</strong>です。"],
+        ["o_t24", "oni", "theory", "水酸化物や難溶性塩の沈殿が、特定の試薬を加えると錯イオンを形成して再び溶けるとき、溶解度積 <i>K</i><sub>sp</sub> の値自体はどのように変化するか（温度一定）。", ["<i>K</i><sub>sp</sub> は温度のみに依存する定数なので変化しない（金属イオン濃度が下がりイオン積が <i>K</i><sub>sp</sub> 未満になって溶ける）", "錯イオンができると <i>K</i><sub>sp</sub> が 100倍に大きくなる", "錯イオンができると <i>K</i><sub>sp</sub> が 0 になる", "<i>K</i><sub>sp</sub> は加えた試薬の濃度に比例して増える"], 0, "平衡定数である <strong><i>K</i><sub>sp</sub> は一定温度で不変</strong>です。錯イオン形成により遊離の金属イオン濃度が減り [M<sup>+</sup>][X<sup>−</sup>] ＜ <i>K</i><sub>sp</sub> となるため沈殿が溶けます。"],
+        ["o_t25", "oni", "theory", "同じ温度において、ヘリウム（He：分子量4）と酸素（O<sub>2</sub>：分子量32）の気体分子の平均運動エネルギーと平均の速さの正しい関係はどれか。", ["平均運動エネルギーは等しく、平均の速さは He が O<sub>2</sub> の 2√2 倍である", "平均運動エネルギーは O<sub>2</sub> が 8倍大きく、平均の速さは等しい", "平均運動エネルギーも平均の速さも He が 8倍大きい", "どちらも全く同じ値である"], 0, "気体分子の平均運動エネルギー (1/2)<i>mv</i><sup>2</sup> = (3/2)<i>kT</i> は<strong>温度のみで決まり等しく</strong>、速さは分子量の平方根に反比例するため √(32/4) = <strong>2√2 倍</strong>になります。"],
+
+        /* ==================== 11. 鬼（oni）× 無機（inorganic）：25問 ==================== */
+        ["o_i01", "oni", "inorganic", "イオン化傾向が極めて小さい金（Au）や白金（Pt）をも溶かす「王水」の体積混合比はどれか。", ["濃塩酸：濃硝酸 ＝ 3：1（濃硝酸1：濃塩酸3）", "濃塩酸：濃硝酸 ＝ 1：3（濃硝酸3：濃塩酸1）", "濃硫酸：濃硝酸 ＝ 3：1", "濃硫酸：濃塩酸 ＝ 1：1"], 0, "王水は<strong>濃硝酸 1 ： 濃塩酸 3</strong> の体積比で混合した液体です。硝酸の酸化力と塩化物イオンの錯イオン形成（[AuCl<sub>4</sub>]<sup>−</sup>）で溶解します。"],
+        ["o_i02", "oni", "inorganic", "次の金属硫化物とその沈殿の色の組み合わせのうち、<strong>誤っている</strong>ものはどれか。", ["MnS（硫化マンガン(II)）：黒色", "ZnS（硫化亜鉛）：白色", "CdS（硫化カドミウム）：黄色", "CuS（硫化銅(II)）：黒色"], 0, "多くの金属硫化物は黒色ですが、例外として <strong>ZnS は白色、CdS は黄色、MnS は淡桃色（薄ピンク色）</strong>です！"],
+        ["o_i03", "oni", "inorganic", "消石灰（Ca(OH)<sub>2</sub>）に塩素（Cl<sub>2</sub>）を吸収させてつくられる「さらし粉」と、有効塩素量を高めた「高度さらし粉」の主成分の化学式の正しい組み合わせはどれか。", ["さらし粉：CaCl(ClO)・H<sub>2</sub>O、高度さらし粉：Ca(ClO)<sub>2</sub>・2H<sub>2</sub>O", "さらし粉：Ca(ClO)<sub>2</sub>・2H<sub>2</sub>O、高度さらし粉：CaCl(ClO)・H<sub>2</sub>O", "さらし粉：NaClO、高度さらし粉：CaCl<sub>2</sub>", "さらし粉：CaCO<sub>3</sub>、高度さらし粉：CaO"], 0, "さらし粉の主成分は <strong>CaCl(ClO)・H<sub>2</sub>O</strong>、高度さらし粉の主成分は <strong>Ca(ClO)<sub>2</sub>・2H<sub>2</sub>O</strong> です。"],
+        ["o_i04", "oni", "inorganic", "黄色のクロム酸カリウム（K<sub>2</sub>CrO<sub>4</sub>）水溶液に希硫酸を加えて<strong>酸性</strong>にすると、どのイオンに変化して何色になるか。", ["Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>（赤橙色）になる", "Cr<sup>3+</sup>（緑色）になる", "CrO<sub>4</sub><sup>2−</sup>（黄色）のまま変化しない", "MnO<sub>4</sub><sup>−</sup>（赤紫色）になる"], 0, "2CrO<sub>4</sub><sup>2−</sup>（黄） + 2H<sup>+</sup> ⇄ <strong>Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>（赤橙）</strong> + H<sub>2</sub>O の平衡により、酸性で赤橙色、塩基性で黄色になります。"],
+        ["o_i05", "oni", "inorganic", "過マンガン酸カリウム（KMnO<sub>4</sub>：赤紫色）が<strong>中性〜弱塩基性</strong>条件で還元剤と反応したときに生じる黒褐色沈殿の化学式はどれか。", ["MnO<sub>2</sub>（酸化マンガン(IV)）", "Mn<sup>2+</sup>（マンガン(II)イオン）", "MnO<sub>4</sub><sup>2−</sup>（マンガン酸イオン）", "Mn<sub>2</sub>O<sub>7</sub>"], 0, "酸性条件では無色の <strong>Mn<sup>2+</sup></strong> まで還元されますが、中性〜弱塩基性条件では黒褐色沈殿の <strong>MnO<sub>2</sub></strong> になります。"],
+        ["o_i06", "oni", "inorganic", "銀（Ag）や銅（Cu）に<strong>濃硝酸</strong>を加えたときに発生する赤褐色気体と、<strong>希硝酸</strong>を加えたときに発生する無色気体の正しい組み合わせはどれか。", ["濃硝酸：NO<sub>2</sub>（赤褐色）、希硝酸：NO（無色）", "濃硝酸：NO（無色）、希硝酸：NO<sub>2</sub>（赤褐色）", "どちらも N<sub>2</sub>O（無色）が発生する", "どちらも H<sub>2</sub>（無色）が発生する"], 0, "酸化力の強い<strong>濃硝酸では NO<sub>2</sub></strong>（酸化数 +5→+4）、<strong>希硝酸では NO</strong>（酸化数 +5→+2）が発生します。"],
+        ["o_i07", "oni", "inorganic", "フッ化水素酸（HF）がガラスの主成分である二酸化ケイ素（SiO<sub>2</sub>）を溶かす反応で生成する水溶性の酸はどれか。", ["ヘキサフルオロケイ酸（H<sub>2</sub>SiF<sub>6</sub>）", "ケイ酸（H<sub>2</sub>SiO<sub>3</sub>）", "四フッ化ケイ素（SiF<sub>4</sub>）のみ", "ホウフッ化水素酸（HBF<sub>4</sub>）"], 0, "SiO<sub>2</sub> + 6HF → <strong>H<sub>2</sub>SiF<sub>6</sub>（ヘキサフルオロケイ酸）</strong> + 2H<sub>2</sub>O となり、ガラスを腐食します。"],
+        ["o_i08", "oni", "inorganic", "リン鉱石（主成分 Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>）に濃硫酸を反応させて得られる、リン酸二水素カルシウムと硫酸カルシウムの混合物からなる化学肥料はどれか。", ["過リン酸石灰", "消石灰", "ソーダ石灰", "さらし粉"], 0, "Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 2H<sub>2</sub>SO<sub>4</sub> → <strong>Ca(H<sub>2</sub>PO<sub>4</sub>)<sub>2</sub> + 2CaSO<sub>4</sub>（過リン酸石灰）</strong>。水に溶けやすく植物が吸収しやすい肥料です。"],
+        ["o_i09", "oni", "inorganic", "リンの同素体である「黄リン」と「赤リン」の保存法・性質の正しい組み合わせはどれか。", ["黄リン：発火点が低く猛毒のため水中に保存、赤リン：空気中で安定なため試薬びんに保存", "黄リン：石油中に保存、赤リン：水中に保存", "黄リン：無毒で安定、赤リン：猛毒で自然発火する", "どちらも空気中で自然発火するため水中に保存する"], 0, "<strong>黄リン（P<sub>4</sub>）</strong>は発火点約34℃・猛毒で水中保存、<strong>赤リン</strong>は網目状高分子で安定です。"],
+        ["o_i10", "oni", "inorganic", "白色顔料として使われる無機化合物と化学式の組み合わせのうち、<strong>誤っている</strong>ものはどれか。", ["亜鉛華（ジンクホワイト）：ZnS", "チタン白（チタニウムホワイト）：TiO<sub>2</sub>", "鉛白（シルバーホワイト）：2PbCO<sub>3</sub>・Pb(OH)<sub>2</sub>", "リトポン：BaSO<sub>4</sub> と ZnS の混合物"], 0, "<strong>亜鉛華の主成分は酸化亜鉛（ZnO）</strong>です（ZnS は硫化亜鉛）。TiO<sub>2</sub> は隠ぺい力が非常に高い白色顔料です。"],
+        ["o_i11", "oni", "inorganic", "塩素のオキソ酸（HClO, HClO<sub>2</sub>, HClO<sub>3</sub>, HClO<sub>4</sub>）に関する記述として<strong>正しい</strong>ものはどれか。", ["酸としての強さは HClO<sub>4</sub> が最大だが、希薄水溶液での酸化力は HClO が最大である", "酸としての強さも酸化力もともに HClO<sub>4</sub> が最大である", "酸としての強さは HClO が最大で、HClO<sub>4</sub> は弱酸である", "いずれも塩素の酸化数は +1 で等しい"], 0, "酸素数が多いほど O−H 結合が切れやすく<strong>酸性は HClO<sub>4</sub> が最強</strong>ですが、分子が不安定で分解しやすい<strong>HClO が最大の酸化力</strong>を示します。"],
+        ["o_i12", "oni", "inorganic", "ホウ酸（H<sub>3</sub>BO<sub>3</sub>）は 3個の H をもつが<strong>1価の弱酸</strong>として働く。水中での正しい電離式はどれか。", ["H<sub>3</sub>BO<sub>3</sub> + H<sub>2</sub>O ⇄ [B(OH)<sub>4</sub>]<sup>−</sup> + H<sup>+</sup>", "H<sub>3</sub>BO<sub>3</sub> ⇄ 3H<sup>+</sup> + BO<sub>3</sub><sup>3−</sup>", "H<sub>3</sub>BO<sub>3</sub> ⇄ H<sup>+</sup> + H<sub>2</sub>BO<sub>3</sub><sup>−</sup>", "H<sub>3</sub>BO<sub>3</sub> + 3OH<sup>−</sup> → BO<sub>3</sub><sup>3−</sup> + 3H<sub>2</sub>O"], 0, "ホウ酸は自身の H<sup>+</sup> を手放すのではなく、水分子から <strong>OH<sup>−</sup> を1個受け取る（ルイス酸）</strong>ことで結果的に H<sup>+</sup> を1個生じる1価の弱酸です。"],
+        ["o_i13", "oni", "inorganic", "写真の定着液に使われるチオ硫酸ナトリウム（Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>）水溶液にハロゲン化銀（AgBr や AgCl）を加えると、どの錯イオンを形成して溶けるか。", ["[Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub>]<sup>3−</sup>", "[Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>", "[Ag(CN)<sub>2</sub>]<sup>−</sup>", "[AgCl<sub>2</sub>]<sup>−</sup>"], 0, "感光しなかった AgBr や AgCl に Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> を加えると、水溶性の<strong>ビス(チオスルファト)銀(I)酸イオン [Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub>]<sup>3−</sup></strong> を生じて溶解します。"],
+        ["o_i14", "oni", "inorganic", "鉱石中の金（Au）や銀（Ag）をシアン化ナトリウム（NaCN）水溶液と空気（O<sub>2</sub>）で溶かし出す「青化法」において形成される直線形錯イオンはどれか。", ["[Au(CN)<sub>2</sub>]<sup>−</sup> や [Ag(CN)<sub>2</sub>]<sup>−</sup>", "[AuCl<sub>4</sub>]<sup>−</sup> や [AgCl<sub>2</sub>]<sup>−</sup>", "[Au(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup> や [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>", "[Au(OH)<sub>4</sub>]<sup>−</sup>"], 0, "シアン化物イオン CN<sup>−</sup> は極めて強い配位子であり、空気酸化と組み合わせて <strong>[Au(CN)<sub>2</sub>]<sup>−</sup></strong> として金を溶かし出します。"],
+        ["o_i15", "oni", "inorganic", "正八面体構造をもつ錯イオン [CoCl<sub>2</sub>(NH<sub>3</sub>)<sub>4</sub>]<sup>+</sup> に存在する立体異性体はどれか。", ["2つの Cl<sup>−</sup> が隣り合うシス型と、反対側に位置するトランス型の幾何異性体", "不斉中心をもつため1対の鏡像異性体（光学異性体）のみが存在する", "立体異性体は一切存在せず1種類のみである", "正四面体構造であるためシス・トランス異性体は存在しない"], 0, "正八面体型の [MA<sub>4</sub>B<sub>2</sub>] 錯イオンでは、2個の B が 90° の位置にある<strong>シス体</strong>と 180° の位置にある<strong>トランス体</strong>の幾何異性体が存在します。"],
+        ["o_i16", "oni", "inorganic", "次の金属水酸化物のうち、他の多くの金属水酸化物とは異なり<strong>水に非常によく溶けて強塩基性を示す</strong>ものはどれか。", ["水酸化バリウム（Ba(OH)<sub>2</sub>）", "水酸化マグネシウム（Mg(OH)<sub>2</sub>）", "水酸化アルミニウム（Al(OH)<sub>3</sub>）", "水酸化鉄(III)（Fe(OH)<sub>3</sub>）"], 0, "第2族元素のうち Ca, Sr, Ba（アルカリ土類金属）の水酸化物は塩基性が強く、特に <strong>Ba(OH)<sub>2</sub> は水によく溶けます</strong>（Mg(OH)<sub>2</sub> は難溶）。"],
+        ["o_i17", "oni", "inorganic", "リチウム（Li）の単体が他のアルカリ金属（Na, K など）と異なる特異な性質として<strong>正しい</strong>ものはどれか。", ["空気中で加熱すると酸化物だけでなく窒化リチウム（Li<sub>3</sub>N）も生成する", "密度が水より大きいため水中に沈む", "炎色反応を示さない", "炭酸塩 Li<sub>2</sub>CO<sub>3</sub> は水に極めてよく溶ける"], 0, "<strong>リチウム（Li）</strong>は原子半径が小さく電荷密度が高いため、第2族の Mg と似た性質（斜め関係）をもち、窒素と直接反応して <strong>Li<sub>3</sub>N</strong> をつくります。"],
+        ["o_i18", "oni", "inorganic", "半導体の材料として用いられる高純度ケイ素（Si）の工業的製法において、粗製ケイ素を塩化水素と反応させて蒸留精製したトリクロロシラン（SiHCl<sub>3</sub>）を還元するのに用いる気体はどれか。", ["水素（H<sub>2</sub>）", "酸素（O<sub>2</sub>）", "一酸化炭素（CO）", "窒素（N<sub>2</sub>）"], 0, "SiHCl<sub>3</sub> + H<sub>2</sub> → <strong>Si + 3HCl</strong> により高純度多結晶ケイ素を得たあと、帯融解精製（ゾーンメルト法）で超高純度化します。"],
+        ["o_i19", "oni", "inorganic", "クロム酸カリウム（K<sub>2</sub>CrO<sub>4</sub>）水溶液に硝酸銀（AgNO<sub>3</sub>）水溶液を加えると生じる沈殿の化学式と色はどれか。", ["Ag<sub>2</sub>CrO<sub>4</sub>・赤褐色沈殿", "Ag<sub>2</sub>CrO<sub>4</sub>・黄色沈殿", "AgCl・白色沈殿", "Cr(OH)<sub>3</sub>・灰緑色沈殿"], 0, "クロム酸イオン CrO<sub>4</sub><sup>2−</sup> に Ag<sup>+</sup> を加えると<strong>赤褐色沈殿（Ag<sub>2</sub>CrO<sub>4</sub>）</strong>、Pb<sup>2+</sup> や Ba<sup>2+</sup> を加えると黄色沈殿（PbCrO<sub>4</sub>, BaCrO<sub>4</sub>）を生じます。"],
+        ["o_i20", "oni", "inorganic", "熱濃硫酸（H<sub>2</sub>SO<sub>4</sub>）は酸化剤として働き、イオン化傾向が水素より小さい銅（Cu）や銀（Ag）をも溶かす。このとき熱濃硫酸が還元されて発生する気体はどれか。", ["二酸化硫黄（SO<sub>2</sub>）", "水素（H<sub>2</sub>）", "硫化水素（H<sub>2</sub>S）", "三酸化硫黄（SO<sub>3</sub>）"], 0, "Cu + 2H<sub>2</sub>SO<sub>4</sub>(熱濃) → CuSO<sub>4</sub> + 2H<sub>2</sub>O + <strong>SO<sub>2</sub>↑</strong>。希硫酸とは異なり H<sub>2</sub> ではなく SO<sub>2</sub> が発生します。"],
+        ["o_i21", "oni", "inorganic", "硝酸アンモニウム（NH<sub>4</sub>NO<sub>3</sub>）を約 200℃ で穏やかに熱分解したときに発生する、麻酔作用（笑気ガス）をもつ無色の気体はどれか。", ["一酸化二窒素（N<sub>2</sub>O）", "一酸化窒素（NO）", "二酸化窒素（NO<sub>2</sub>）", "アンモニア（NH<sub>3</sub>）"], 0, "NH<sub>4</sub>NO<sub>3</sub> → <strong>N<sub>2</sub>O↑</strong> + 2H<sub>2</sub>O。N<sub>2</sub>O は助燃性をもつ無色の気体で、助燃性がある点で O<sub>2</sub> と似ています。"],
+        ["o_i22", "oni", "inorganic", "塩化銀（AgCl）・臭化銀（AgBr）・ヨウ化銀（AgI）のうち、<strong>濃アンモニア水にもチオ硫酸ナトリウム水溶液にも溶けない（極めて難溶な）</strong>ものはどれか。", ["ヨウ化銀（AgI）", "塩化銀（AgCl）", "臭化銀（AgBr）", "いずれも希アンモニア水に簡単に溶ける"], 0, "AgCl は希 NH<sub>3</sub> 水に溶け、AgBr は濃 NH<sub>3</sub> 水に少し溶けますが、<strong>AgI は溶解度積が極めて小さく NH<sub>3</sub> 水には溶けません</strong>。"],
+        ["o_i23", "oni", "inorganic", "陽イオンの系統分離において、第1属〜第4属（Ag<sup>+</sup>, Pb<sup>2+</sup>, Cu<sup>2+</sup>, Fe<sup>3+</sup>, Al<sup>3+</sup>, Zn<sup>2+</sup> など）をすべて除いたあと、第5属の <strong>Ca<sup>2+</sup> や Ba<sup>2+</sup></strong> を沈殿させて分離するために加える試薬はどれか。", ["炭酸アンモニウム（(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>）水溶液", "希塩酸（HCl）", "硫化水素（H<sub>2</sub>S）", "水酸化ナトリウム（NaOH）水溶液"], 0, "塩基性条件下で <strong>(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub></strong> を加えることで、CaCO<sub>3</sub> や BaCO<sub>3</sub> の白色沈殿として分離します（Na<sup>+</sup>, K<sup>+</sup> は最後まで残ります）。"],
+        ["o_i24", "oni", "inorganic", "アルミニウムや鉄の酸化物を高温で反応させる「テルミット反応（Fe<sub>2</sub>O<sub>3</sub> + 2Al → 2Fe + Al<sub>2</sub>O<sub>3</sub>）」が激しく発熱して進む最大の理由はどれか。", ["Al が Fe よりもはるかに酸素と結びつきやすく（酸化物の生成エンタルピーの絶対値が大きく）、Fe<sub>2</sub>O<sub>3</sub> を還元するため", "Al が Fe より貴金属であるため", "Fe<sub>2</sub>O<sub>3</sub> が昇華しやすい気体であるため", "水の触媒作用で室温で爆発的に進むため"], 0, "Al の酸素に対する親和力が極めて大きいため、着火すると約 3000℃ の高熱を発して溶融鉄が得られます（レールの溶接などに利用）。"],
+        ["o_i25", "oni", "inorganic", "硫黄のオキソ酸イオンであるチオ硫酸イオン（S<sub>2</sub>O<sub>3</sub><sup>2−</sup>）をヨウ素（I<sub>2</sub>）で酸化したときに生成するイオンはどれか（ヨウ素滴定の反応）。", ["テトラチオン酸イオン（S<sub>4</sub>O<sub>6</sub><sup>2−</sup>）", "硫酸イオン（SO<sub>4</sub><sup>2−</sup>）", "亜硫酸イオン（SO<sub>3</sub><sup>2−</sup>）", "ペルオキソ二硫酸イオン（S<sub>2</sub>O<sub>8</sub><sup>2−</sup>）"], 0, "2S<sub>2</sub>O<sub>3</sub><sup>2−</sup> + I<sub>2</sub> → <strong>S<sub>4</sub>O<sub>6</sub><sup>2−</sup></strong> + 2I<sup>−</sup> はヨウ素滴定（ヨードメトリー）の基本反応です。"],
+
+        /* ==================== 12. 鬼（oni）× 有機（organic）：25問 ==================== */
+        ["o_o01", "oni", "organic", "塩化鉄(III)（FeCl<sub>3</sub>）水溶液を加えたとき、<strong>呈色しない</strong>化合物はどれか。", ["ベンジルアルコール（C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH）", "フェノール（C<sub>6</sub>H<sub>5</sub>OH）", "サリチル酸メチル", "アセト酢酸エチル（エノール型を含む）"], 0, "FeCl<sub>3</sub> 呈色は<strong>ベンゼン環に直接 −OH が結合したフェノール類</strong>（および C=C−OH のエノール型）の反応です。ベンジルアルコールは −CH<sub>2</sub>− を挟む芳香族アルコールなので呈色しません。"],
+        ["o_o02", "oni", "organic", "フェノールとホルムアルデヒドから「フェノール樹脂」をつくる際の「レゾール」と「ノボラック」の触媒と硬化の正しい組み合わせはどれか。", ["レゾール：塩基性触媒で得られ加熱のみで硬化、ノボラック：酸性触媒で得られ硬化剤（ヘキサメチレンテトラミン）が必要", "レゾール：酸性触媒で得られ加熱のみで硬化、ノボラック：塩基性触媒で得られ硬化剤が必要", "どちらも熱可塑性樹脂であり加熱すると何度でも軟化する", "どちらも付加重合によって得られる直鎖状高分子である"], 0, "塩基性触媒で得られる<strong>レゾール</strong>は −CH<sub>2</sub>OH 基を多く含むため加熱のみで三次元架橋し、酸性触媒の<strong>ノボラック</strong>は硬化剤を加えて加熱することで硬化します。"],
+        ["o_o03", "oni", "organic", "尿素（CO(NH<sub>2</sub>)<sub>2</sub>）とホルムアルデヒド（HCHO）の付加縮合で得られる「尿素樹脂（ユリア樹脂）」や、メラミンとの「メラミン樹脂」に共通する性質はどれか。", ["無色透明に着色しやすい熱硬化性樹脂で、食器や電気部品・化粧板に使われる", "加熱すると容易に溶ける熱可塑性樹脂である", "強いゴム弾性をもちタイヤに使われる", "天然ゴムを硫黄で加硫した高分子である"], 0, "尿素樹脂・メラミン樹脂はフェノール樹脂と同じく<strong>付加縮合</strong>でつくられる<strong>熱硬化性樹脂</strong>であり、明色に着色しやすい特徴があります。"],
+        ["o_o04", "oni", "organic", "アニリン塩酸塩を亜硝酸ナトリウム（NaNO<sub>2</sub>）でジアゾ化する際、反応温度を <strong>0〜5℃ に氷冷し続ける</strong>最大の理由はどれか。", ["温度が上がると塩化ベンゼンジアゾニウムが水と反応してフェノールと窒素に分解するから", "5℃以上では亜硝酸ナトリウムが凍結して固体になるから", "高温にするとニトロベンゼンに逆戻りするから", "氷冷しないとアニリンが昇華して逃げてしまうから"], 0, "ジアゾニウム塩は熱に極めて不安定で、室温以上では速やかに加水分解して <strong>N<sub>2</sub> ガスを発生しフェノールになってしまう</strong>ため氷冷が必要です。"],
+        ["o_o05", "oni", "organic", "アニリンを濃硫酸とともに加熱（スルホン化）して得られる「スルファニル酸（<i>p</i>-アミノベンゼンスルホン酸）」の特徴として正しいものはどれか。", ["分子内の −SO<sub>3</sub>H から −NH<sub>2</sub> へ H<sup>+</sup> が移動した双性イオン構造をとり、融点が非常に高い", "水に極めてよく溶け、強い悪臭をもつ液体である", "ベンゼン環のメタ位にスルホ基が導入される", "強い塩基性を示し、塩酸に溶けて塩をつくるが NaOH には溶けない"], 0, "スルファニル酸は <sup>+</sup>H<sub>3</sub>N−C<sub>6</sub>H<sub>4</sub>−SO<sub>3</sub><sup>−</sup> の<strong>双性イオン</strong>を形成するため、融点が高く水やエーテルに溶けにくい白色結晶です。"],
+        ["o_o06", "oni", "organic", "α-アミノ酸やタンパク質にニンヒドリン水溶液を加えて温めると一般に赤紫色〜青紫色に呈色するが、第二級アミン構造（環状構造）をもつため例外的に<strong>黄色</strong>に呈色するアミノ酸はどれか。", ["プロリン", "グリシン", "グルタミン酸", "リシン"], 0, "アミノ基が環の一部（イミノ基 −NH−）になっている<strong>プロリン</strong>は、ニンヒドリン反応で例外的に<strong>黄色</strong>を示します。"],
+        ["o_o07", "oni", "organic", "DNA と RNA の構成成分（糖と塩基）の違いの正しい組み合わせはどれか。", ["DNA：2-デオキシリボース と A, T, G, C、RNA：リボース と A, U, G, C", "DNA：リボース と A, T, G, C、RNA：2-デオキシリボース と A, U, G, C", "DNA：グルコース と A, U, G, C、RNA：フルクトース と A, T, G, C", "糖はどちらもリボースであり、塩基のみが異なる"], 0, "DNA は 2位の酸素がとれた<strong>2-デオキシリボース</strong>と塩基 <strong>A, T, G, C</strong>、RNA は<strong>リボース</strong>と塩基 <strong>A, U, G, C</strong> からなります。"],
+        ["o_o08", "oni", "organic", "トウモロコシなどのデンプンを発酵させて得られる乳酸（CH<sub>3</sub>CH(OH)COOH）がエステル結合で縮合重合した、微生物により水と二酸化炭素に分解される生分解性プラスチックはどれか。", ["ポリ乳酸（PLA）", "ポリエチレン（PE）", "ポリ塩化ビニル（PVC）", "ポリスチレン（PS）"], 0, "1分子内に −OH と −COOH をもつ乳酸が縮合重合したポリエステルが<strong>ポリ乳酸</strong>であり、代表的な生分解性プラスチックです。"],
+        ["o_o09", "oni", "organic", "白川英樹博士が発見した導電性高分子「ポリアセチレン」が金属並みの電気伝導性を示すために必要な構造と処理はどれか。", ["単結合と二重結合が交互に連なる「共役二重結合」をもち、ヨウ素などの電子受容体（または電子供与体）を添加するドーピング処理を行う", "すべて単結合のポリエチレンを 1000℃ に加熱する", "ベンゼン環をすべて水素化してシクロヘキサン環に変える", "水酸化ナトリウム水溶液に溶かして電解質にする"], 0, "<strong>共役二重結合</strong>の π電子系に、微量の酸化剤・還元剤を添加する<strong>ドーピング</strong>を行うことでキャリアが生じ電気を通すようになります。"],
+        ["o_o10", "oni", "organic", "天然ゴムの主成分であるポリイソプレンがゴム弾性を示す理由と、生ゴムに数％の硫黄を加えて加熱し弾性と強度を高める操作の組み合わせはどれか。", ["すべてシス型の折れ曲がった分子鎖が熱運動で縮もうとし、硫黄で架橋構造をつくる「加硫」によって分子鎖のずれを防ぐ", "すべてトランス型の直線状分子鎖が結晶化し、けん化によって硬くなる", "水分子と水素結合をつくることで伸縮し、乾留によって弾性が増す", "イオン結合で網目をつくっており、塩析によって弾性が現れる"], 0, "天然ゴムは<strong>シス-1,4-ポリイソプレン</strong>であり、数％の硫黄による<strong>加硫</strong>（ジスルフィド架橋）で分子鎖どうしを結びつけ優れた弾性を発揮します。"],
+        ["o_o11", "oni", "organic", "フェノールを濃硝酸と濃硫酸の混酸でニトロ化して得られる「2,4,6-トリニトロフェノール（ピクリン酸）」の液性と性質として正しいものはどれか。", ["3個のニトロ基の強い電子求引性により塩酸に匹敵する強酸性を示し、黄色結晶で爆発性をもつ", "弱塩基性を示し、無色透明の液体である", "中性であり、水には全く溶けない", "塩化鉄(III)水溶液と反応しない"], 0, "3個の −NO<sub>2</sub> 基がフェノキシドイオンの負電荷を強く安定化させるため、フェノール類でありながら<strong>強い酸性</strong>を示します。"],
+        ["o_o12", "oni", "organic", "タンパク質の検出反応である「ビウレット反応」で赤紫色に呈色するために必要な構造条件はどれか。", ["ペプチド結合（−CONH−）が2個以上ある（トリペプチド以上）", "ベンゼン環をもつアミノ酸残基を含む", "分子内に硫黄（S）原子を含む", "単体のα-アミノ酸（グリシンなど）である"], 0, "ビウレット反応は<strong>トリペプチド以上（ペプチド結合が2個以上）</strong>で Cu<sup>2+</sup> と錯体をつくって赤紫色を示すため、単体アミノ酸やジペプチドでは呈色しません。"],
+        ["o_o13", "oni", "organic", "フルクトース（果糖）は単体ではホルミル基（−CHO）をもたない「ケトース」であるにもかかわらず、フェーリング反応や銀鏡反応で<strong>陽性（還元性あり）</strong>を示す理由はどれか。", ["塩基性水溶液中での異性化平衡により、一部がグルコースやマンノース（アルドース）に変わるから", "フルクトースのケトン基が直接銀イオンを酸化するから", "加熱するとスクロースに縮合するから", "フルクトースが強酸として働くから"], 0, "フェーリング液やアンモニア性硝酸銀水溶液は<strong>塩基性</strong>であるため、フルクトースが異性化して −CHO をもつアルドースを生じ還元性を示します。"],
+        ["o_o14", "oni", "organic", "ε-カプロラクタムを少量の水とともに加熱し、環状構造を開いてつなげることで得られる合成繊維はどれか。", ["ナイロン6", "ナイロン6,6", "アラミド繊維（ケブラー）", "ビニロン"], 0, "炭素数6の環状アミドである<strong>ε-カプロラクタムの開環重合</strong>によって得られるポリアミド繊維が<strong>ナイロン6</strong>です（ナイロン6,6 は縮合重合）。"],
+        ["o_o15", "oni", "organic", "<i>p</i>-フェニレンジアミンとテレフタル酸ジクロリドの縮合重合で得られる全芳香族ポリアミド「ケブラー」が、防弾チョッキに使われるほど極めて高い強度をもつ理由はどれか。", ["ベンゼン環のパラ位で直線状に結合した剛直な分子鎖どうしが、多数の水素結合で密に配列するから", "分子内に硫黄原子による加硫架橋が網目状に張り巡らされているから", "ポリエチレンと同じくすべて単結合で自由に回転できるから", "水を含むと膨潤してゴム弾性を示すから"], 0, "パラ位結合による<strong>剛直な直線状分子鎖</strong>と、アミド結合間の<strong>強固な水素結合</strong>により結晶性が極めて高く超高強度を実現しています。"],
+        ["o_o16", "oni", "organic", "2つの不斉炭素原子をもちながら、分子内に対称面が存在するため分子全体としては旋光性を示さない（鏡像体と重ね合わせることができる）立体異性体を何というか。", ["メソ体（メソ化合物）", "ラセミ体", "エナンチオマー", "幾何異性体"], 0, "酒石酸などにみられる、不斉炭素を複数もちつつ分子内対称面により光学不活性な単一化合物を<strong>メソ体</strong>といいます。"],
+        ["o_o17", "oni", "organic", "ベンゼン環の置換反応における「オルト・パラ配向性」と「メタ配向性」の置換基の組み合わせとして<strong>正しい</strong>ものはどれか。", ["オルト・パラ配向性：−OH, −NH<sub>2</sub>, −CH<sub>3</sub>、メタ配向性：−NO<sub>2</sub>, −COOH, −SO<sub>3</sub>H", "オルト・パラ配向性：−NO<sub>2</sub>, −COOH、メタ配向性：−OH, −NH<sub>2</sub>", "すべてメタ配向性である", "すべてオルト・パラ配向性である"], 0, "電子を供与する基（<strong>−OH, −NH<sub>2</sub>, −CH<sub>3</sub>, ハロゲン</strong>）はオルト・パラ配向性、電子を吸引する基（<strong>−NO<sub>2</sub>, −COOH, −CHO, −SO<sub>3</sub>H</strong>）はメタ配向性です。"],
+        ["o_o18", "oni", "organic", "<i>o</i>-キシレン（1,2-ジメチルベンゼン）を酸化して得られるフタル酸は加熱すると容易に分子内脱水して無水フタル酸になるが、<i>p</i>-キシレンから得られる<strong>テレフタル酸</strong>が加熱しても分子内脱水しない理由はどれか。", ["2つのカルボキシ基がパラ位（1,4-位）にあり空間的に離れているため", "テレフタル酸には −COOH が1個しかないため", "テレフタル酸は強塩基性物質だから", "ベンゼン環が飽和結合になっているため"], 0, "隣り合うオルト位の<strong>フタル酸</strong>のみが五員環の酸無水物をつくり、離れた<strong>テレフタル酸</strong>は分子内脱水しません。"],
+        ["o_o19", "oni", "organic", "天然ゴムの幾何異性体である「ガタパーチャ（トランス-1,4-ポリイソプレン）」が、常温でゴム弾性を示さず硬いプラスチック状である理由はどれか。", ["トランス型の直線に近い分子鎖どうしが密に配列しやすく結晶化度が高いため", "硫黄を 50％ 以上含んでいるため", "分子量が 100 程度と非常に小さいため", "イオン結合で結晶をつくっているため"], 0, "シス型の天然ゴムは折れ曲がり結晶化しにくいためゴム弾性を示し、<strong>トランス型のガタパーチャ</strong>は直線状で密に並び結晶化するため硬くなります。"],
+        ["o_o20", "oni", "organic", "高吸水性高分子（紙おむつなどに利用）として用いられる、ポリアクリル酸ナトリウムの網目状高分子が自重の数百倍もの純水を吸収できる最大の理由はどれか。", ["高分子鎖に固定された −COO<sup>−</sup> イオンどうしの静電気的反発と、網目内部の Na<sup>+</sup> 濃度が高くなることによる浸透圧で水分子を引き込むため", "水分子と共有結合をつくって永久に固定するため", "シリカゲルと同じ毛細管現象のみで水を吸うため", "塩化ナトリウム水溶液を純水よりも多く吸収できるため"], 0, "電解質高分子ゲル内部の高いイオン濃度による<strong>浸透圧</strong>と、−COO<sup>−</sup> 同士の反発により網目が大きく広がり大量の水を保持します（食塩水では吸水力が大きく低下します）。"],
+        ["o_o21", "oni", "organic", "DNA の二重らせん構造において、相補的な塩基対（A と T、G と C）を結びつけている相互作用と、二重らせんの安定性が高い塩基対の組み合わせはどれか。", ["水素結合であり、G−C 対は 3本の水素結合をもつため A−T 対（2本）より結合が強い", "共有結合であり、A−T 対の方が G−C 対より強い", "イオン結合であり、どちらも結合の強さは完全に等しい", "ペプチド結合であり、U−A 対が最も強い"], 0, "塩基対は<strong>水素結合</strong>で結ばれ、<strong>A＝T は2本、G≡C は3本</strong>の水素結合をもつため、GC含量が高い DNA ほど融解温度が高くなります。"],
+        ["o_o22", "oni", "organic", "セルロースはグルコースが多数縮合した多糖類でありながら、デンプンと異なり<strong>水に溶けず強い繊維構造をつくる</strong>最大の理由はどれか。", ["β-グルコースが交互に裏返って直線状につながり、隣接する分子鎖どうしが多数の分子間水素結合で束になるから", "セルロースは α-グルコースがらせん状につながっているから", "セルロースにはヒドロキシ基（−OH）が全く含まれていないから", "セルロースは炭素原子だけでできているから"], 0, "β-1,4-グリコシド結合により<strong>直線状の剛直な分子鎖</strong>となり、鎖間の <strong>−OH どうしが強固な水素結合</strong>で結晶領域をつくるため水に不溶です。"],
+        ["o_o23", "oni", "organic", "エチレンの重合において、チグラー・ナッタ触媒（TiCl<sub>4</sub> と Al(C<sub>2</sub>H<sub>5</sub>)<sub>3</sub> など）を用いて常圧・低温で合成される「高密度ポリエチレン（HDPE）」が、高圧法ポリエチレン（LDPE）より硬く融点が高い理由はどれか。", ["枝分かれがほとんどない直鎖状分子鎖のため、分子鎖どうしが密に詰まり結晶化度が高くなるから", "ベンゼン環が多数導入されているから", "硫黄による加硫架橋が施されているから", "フッ素原子がすべて置換されているから"], 0, "チグラー・ナッタ触媒を用いると<strong>枝分かれの少ない直鎖構造</strong>になるため、結晶性が高く密度・強度・融点が向上します。"],
+        ["o_o24", "oni", "organic", "マルトース（麦芽糖）を加水分解する酵素「マルターゼ」はマルトースには作用するが、同じ二糖類であるスクロースやラクトースには全く作用しない。この酵素の性質を何というか。", ["基質特異性", "最適温度", "アロステリック効果", "競争阻害"], 0, "酵素の活性部位の立体構造が特定の基質とだけ鍵と鍵穴のように適合する性質を<strong>基質特異性</strong>といいます。"],
+        ["o_o25", "oni", "organic", "石油の常圧蒸留で得られる「ナフサ（粗製ガソリン）」を熱分解した際に得られる C<sub>4</sub> 留分（ブテンやブタジエン）や、接触改質で得られる BTX と呼ばれる芳香族炭化水素3種の組み合わせはどれか。", ["ベンゼン（Benzene）・トルエン（Toluene）・キシレン（Xylene）", "ブタン・トルエン・キセノン", "ベンジルアルコール・トリニトロトルエン・キノン", "ブタジエン・テレフタル酸・キシロース"], 0, "化学工業の最重要芳香族原料である <strong>BTX</strong> は、<strong>ベンゼン・トルエン・キシレン</strong>の頭文字です。"]
+      ];
+
+      /* オブジェクト配列へ変換 */
+      const QUESTIONS = RAW_DATA.map(function (item) {
+        return {
+          id: item[0],
+          diff: item[1],
+          cat: item[2],
+          q: item[3],
+          choices: item[4],
+          ans: item[5],
+          exp: item[6]
+        };
+      });
+
+      /* ========================================================================
+         2. メタデータ & 音声ユーティリティ
+         ======================================================================== */
+      const CAT_INFO = {
+        all: { label: "全分野" },
+        theory: { label: "理論" },
+        inorganic: { label: "無機" },
+        organic: { label: "有機" }
+      };
+
+      const DIFF_INFO = {
+        easy: { label: "初級", color: "#16a34a", activeClass: "active-easy" },
+        medium: { label: "中級", color: "#2563eb", activeClass: "active-medium" },
+        hard: { label: "上級", color: "#ea580c", activeClass: "active-hard" },
+        oni: { label: "鬼", color: "#dc2626", activeClass: "active-oni" },
+        mix: { label: "ミックス", color: "#d97706", activeClass: "active-mix" }
+      };
+
+      const sound = {
+        enabled: true,
+        ctx: null,
+        beep: function (freq, type, delay, duration, vol) {
+          if (!this.enabled) return;
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (!this.ctx) return;
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume().catch(function () {});
+            }
+            const t = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(vol, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + duration);
+          } catch (e) {}
+        },
+        click: function () { this.beep(560, "sine", 0, 0.045, 0.08); },
+        correct: function () {
+          this.beep(659.25, "sine", 0, 0.14, 0.18);
+          this.beep(880.0, "sine", 0.09, 0.25, 0.2);
+        },
+        wrong: function () {
+          this.beep(175, "sawtooth", 0, 0.15, 0.13);
+          this.beep(130, "sawtooth", 0.13, 0.24, 0.13);
+        },
+        fanfare: function () {
+          const self = this;
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+            self.beep(f, "triangle", i * 0.09, i === 3 ? 0.42 : 0.15, 0.17);
+          });
+        }
+      };
+
+      /* ========================================================================
+         3. アプリケーション状態 & ヘルパー関数
+         ======================================================================== */
+      const TIME_LIMIT = 15.0;
+
+      const state = {
+        cat: "all",
+        diff: "easy",
+        questionCount: 10,
+        timed: true,
+        quizList: [],
+        currentIndex: 0,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        answered: false,
+        timerId: null,
+        timeLeft: TIME_LIMIT,
+        history: [],
+        wrongList: [],
+        wrongIndex: 0
+      };
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = $("toast-box");
+        const txt = $("toast-message");
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.add("visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.classList.remove("visible");
+        }, 2400);
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function switchScreen(screenId) {
+        stopTimer();
+        const screens = document.querySelectorAll(".screen");
+        screens.forEach(function (el) {
+          if (el.id === screenId) {
+            el.classList.add("active");
+          } else {
+            el.classList.remove("active");
+          }
+        });
+      }
+
+      function getFilteredQuestions(cat, diff) {
+        return QUESTIONS.filter(function (item) {
+          const okCat = (cat === "all") || (item.cat === cat);
+          const okDiff = (diff === "mix") || (item.diff === diff);
+          return okCat && okDiff;
+        });
+      }
+
+      /* ========================================================================
+         4. SCREEN 1: ホーム画面 UI更新
+         ======================================================================== */
+      function updateHomeUI() {
+        const diffMeta = DIFF_INFO[state.diff] || DIFF_INFO.easy;
+
+        document.querySelectorAll("#home-cat-grid .cat-circle").forEach(function (btn) {
+          const c = btn.getAttribute("data-cat");
+          if (c === state.cat) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+
+        document.querySelectorAll("#home-diff-grid .diff-circle").forEach(function (btn) {
+          const d = btn.getAttribute("data-diff");
+          btn.classList.remove("active-easy", "active-medium", "active-hard", "active-oni", "active-mix");
+          if (d === state.diff) {
+            btn.classList.add(diffMeta.activeClass);
+          }
+        });
+      }
+
+      /* ========================================================================
+         5. SCREEN 2: 設定画面（二つ目の画面）構築 & UI更新
+         ======================================================================== */
+      function goToSetupScreen() {
+        sound.click();
+        const pool = getFilteredQuestions(state.cat, state.diff);
+        const total = pool.length;
+
+        if (total === 0) {
+          showToast("該当する問題がありません");
+          return;
+        }
+
+        const catMeta = CAT_INFO[state.cat] || CAT_INFO.all;
+        const diffMeta = DIFF_INFO[state.diff] || DIFF_INFO.easy;
+
+        const summaryPill = $("setup-summary-pill");
+        if (summaryPill) {
+          summaryPill.textContent = catMeta.label + " ・ " + diffMeta.label;
+        }
+
+        let options = [];
+        if (total <= 15) {
+          options = [
+            { count: 10, text: "10問" },
+            { count: total, text: "全問" }
+          ];
+        } else {
+          options = [
+            { count: 10, text: "10問" },
+            { count: 15, text: "15問" },
+            { count: 30, text: "30問" },
+            { count: total, text: "全問" }
+          ];
+        }
+
+        const validCounts = options.map(function (o) { return o.count; });
+        if (!validCounts.includes(state.questionCount)) {
+          state.questionCount = 10;
+        }
+
+        const grid = $("count-options-grid");
+        if (grid) {
+          grid.innerHTML = "";
+          options.forEach(function (opt) {
+            const isActive = opt.count === state.questionCount;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "circle-btn count-circle" + (isActive ? " active" : "");
+            btn.setAttribute("data-count", String(opt.count));
+
+            const numSpan = document.createElement("span");
+            numSpan.className = "count-num";
+            numSpan.textContent = opt.text;
+            btn.appendChild(numSpan);
+
+            btn.addEventListener("click", function () {
+              sound.click();
+              state.questionCount = opt.count;
+              updateSetupUI();
+            });
+            grid.appendChild(btn);
+          });
+        }
+
+        updateSetupUI();
+        switchScreen("screen-setup");
+      }
+
+      function updateSetupUI() {
+        document.querySelectorAll("#count-options-grid .count-circle").forEach(function (btn) {
+          const c = parseInt(btn.getAttribute("data-count"), 10);
+          if (c === state.questionCount) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+
+        const timedBtn = $("setup-timed-btn");
+        const untimedBtn = $("setup-untimed-btn");
+        if (timedBtn && untimedBtn) {
+          if (state.timed) {
+            timedBtn.classList.add("active");
+            untimedBtn.classList.remove("active");
+          } else {
+            untimedBtn.classList.add("active");
+            timedBtn.classList.remove("active");
+          }
+        }
+      }
+
+      /* ========================================================================
+         6. SCREEN 3: クイズ実行ロジック
+         ======================================================================== */
+      function startQuiz() {
+        sound.click();
+        stopTimer();
+
+        const pool = getFilteredQuestions(state.cat, state.diff);
+        if (pool.length === 0) {
+          showToast("出題できる問題がありません");
+          return;
+        }
+
+        const count = Math.min(state.questionCount, pool.length);
+        const picked = shuffle(pool).slice(0, count);
+
+        state.quizList = picked.map(function (item) {
+          const indexed = item.choices.map(function (text, idx) {
+            return { text: text, isCorrect: idx === item.ans };
+          });
+          const mixed = shuffle(indexed);
+          const ansIdx = mixed.findIndex(function (x) { return x.isCorrect; });
+          return {
+            id: item.id,
+            diff: item.diff,
+            cat: item.cat,
+            q: item.q,
+            exp: item.exp,
+            shuffledChoices: mixed.map(function (x) { return x.text; }),
+            shuffledAns: ansIdx
+          };
+        });
+
+        state.currentIndex = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.maxStreak = 0;
+        state.answered = false;
+        state.history = [];
+        state.wrongList = [];
+        state.wrongIndex = 0;
+
+        const catMeta = CAT_INFO[state.cat] || CAT_INFO.all;
+        const diffMeta = DIFF_INFO[state.diff] || DIFF_INFO.easy;
+
+        const diffBadge = $("quiz-diff-badge");
+        if (diffBadge) {
+          diffBadge.textContent = diffMeta.label;
+          diffBadge.style.background = diffMeta.color;
+        }
+
+        const catBadge = $("quiz-category-badge");
+        if (catBadge) catBadge.textContent = catMeta.label;
+
+        const totalNum = $("quiz-total-num");
+        if (totalNum) totalNum.textContent = String(state.quizList.length);
+
+        updateScoreUI();
+
+        const timerRow = $("timer-row");
+        const untimedBanner = $("untimed-banner");
+        if (state.timed) {
+          if (timerRow) timerRow.style.display = "flex";
+          if (untimedBanner) untimedBanner.style.display = "none";
+        } else {
+          if (timerRow) timerRow.style.display = "none";
+          if (untimedBanner) untimedBanner.style.display = "flex";
+        }
+
+        switchScreen("screen-quiz");
+        renderCurrentQuestion();
+      }
+
+      function updateScoreUI() {
+        const scoreEl = $("quiz-score");
+        const comboEl = $("quiz-combo");
+        const tag = $("combo-tag");
+        if (scoreEl) scoreEl.textContent = String(state.score);
+        if (comboEl) comboEl.textContent = String(state.streak);
+        if (tag) {
+          if (state.streak >= 2) tag.classList.add("hot");
+          else tag.classList.remove("hot");
+        }
+      }
+
+      function renderCurrentQuestion() {
+        state.answered = false;
+        const item = state.quizList[state.currentIndex];
+        if (!item) return;
+
+        const qDiff = DIFF_INFO[item.diff] || DIFF_INFO.easy;
+        const qCat = CAT_INFO[item.cat] || CAT_INFO.theory;
+
+        const curNum = $("quiz-current-num");
+        if (curNum) curNum.textContent = String(state.currentIndex + 1);
+
+        const topicTag = $("question-topic-tag");
+        if (topicTag) {
+          topicTag.textContent = "#" + qDiff.label + " / " + qCat.label;
+          topicTag.style.color = qDiff.color;
+        }
+
+        const qText = $("question-text");
+        if (qText) qText.innerHTML = item.q;
+
+        const qBox = $("question-box");
+        if (qBox) qBox.classList.remove("animate-shake");
+
+        const expPanel = $("explanation-panel");
+        if (expPanel) expPanel.classList.remove("visible");
+
+        const container = $("choices-container");
+        if (container) {
+          container.innerHTML = "";
+          item.shuffledChoices.forEach(function (choiceHtml, idx) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn";
+
+            const numSpan = document.createElement("span");
+            numSpan.className = "choice-num";
+            numSpan.textContent = String(idx + 1);
+
+            const textSpan = document.createElement("span");
+            textSpan.className = "choice-text";
+            textSpan.innerHTML = choiceHtml;
+
+            btn.appendChild(numSpan);
+            btn.appendChild(textSpan);
+            btn.addEventListener("click", function () {
+              handleAnswer(idx);
+            });
+            container.appendChild(btn);
+          });
+        }
+
+        if (state.timed) {
+          startTimer();
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.timeLeft = TIME_LIMIT;
+        updateTimerBar();
+
+        state.timerId = setInterval(function () {
+          state.timeLeft = Math.max(0, state.timeLeft - 0.05);
+          updateTimerBar();
+          if (state.timeLeft <= 0) {
+            stopTimer();
+            if (!state.answered) {
+              handleAnswer(-1);
+            }
+          }
+        }, 50);
+      }
+
+      function updateTimerBar() {
+        const pct = (state.timeLeft / TIME_LIMIT) * 100;
+        const fill = $("timer-bar-fill");
+        const txt = $("timer-seconds-text");
+        if (fill) {
+          fill.style.width = pct + "%";
+          fill.classList.remove("warn", "danger");
+          if (pct <= 25) fill.classList.add("danger");
+          else if (pct <= 50) fill.classList.add("warn");
+        }
+        if (txt) {
+          txt.textContent = state.timeLeft.toFixed(1) + "s";
+          txt.style.color = pct <= 25 ? "#dc2626" : (pct <= 50 ? "#d97706" : "#2563eb");
+        }
+      }
+
+      function handleAnswer(selectedIndex) {
+        if (state.answered) return;
+        state.answered = true;
+        stopTimer();
+
+        const item = state.quizList[state.currentIndex];
+        const isCorrect = selectedIndex === item.shuffledAns;
+        const isTimeout = selectedIndex === -1;
+        let earned = 0;
+
+        const mult = { easy: 1.0, medium: 1.2, hard: 1.5, oni: 2.0 }[item.diff] || 1.0;
+
+        if (isCorrect) {
+          sound.correct();
+          state.streak += 1;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+          const streakBonus = Math.min(50, (state.streak - 1) * 10);
+          const speedBonus = state.timed ? Math.round((state.timeLeft / TIME_LIMIT) * 50) : 0;
+          earned = Math.round((100 + streakBonus + speedBonus) * mult);
+          state.score += earned;
+        } else {
+          sound.wrong();
+          state.streak = 0;
+          const qBox = $("question-box");
+          if (qBox) qBox.classList.add("animate-shake");
+        }
+
+        updateScoreUI();
+
+        state.history.push({
+          qNum: state.currentIndex + 1,
+          question: item,
+          selectedIndex: selectedIndex,
+          isCorrect: isCorrect,
+          earned: earned
+        });
+
+        const container = $("choices-container");
+        if (container) {
+          const buttons = container.querySelectorAll(".choice-btn");
+          buttons.forEach(function (btn, idx) {
+            btn.disabled = true;
+            const numBadge = btn.querySelector(".choice-num");
+            if (idx === item.shuffledAns) {
+              btn.classList.add("is-correct");
+              if (numBadge) numBadge.textContent = "✓";
+              const pill = document.createElement("span");
+              pill.className = "choice-judge-pill";
+              pill.textContent = "⭕ 正解";
+              btn.appendChild(pill);
+            } else if (idx === selectedIndex) {
+              btn.classList.add("is-wrong");
+              if (numBadge) numBadge.textContent = "✕";
+              const pill = document.createElement("span");
+              pill.className = "choice-judge-pill";
+              pill.textContent = "❌ 不正解";
+              btn.appendChild(pill);
+            } else {
+              btn.classList.add("is-dimmed");
+            }
+          });
+        }
+
+        const expPanel = $("explanation-panel");
+        if (expPanel) {
+          expPanel.classList.remove("ok", "ng");
+          expPanel.classList.add("visible", "animate-pop", isCorrect ? "ok" : "ng");
+        }
+
+        const resIcon = $("result-icon-box");
+        if (resIcon) resIcon.textContent = isCorrect ? "〇" : "✕";
+
+        const resStatus = $("result-status-text");
+        if (resStatus) {
+          resStatus.textContent = isCorrect
+            ? "正解！"
+            : (isTimeout ? "時間切れ…！" : "不正解…！");
+        }
+
+        const resBonus = $("result-bonus-text");
+        if (resBonus) {
+          resBonus.textContent = isCorrect
+            ? "+" + earned + " pt" + (state.streak >= 2 ? "（" + state.streak + "連続正解）" : "")
+            : "解説を確認しよう";
+        }
+
+        const expText = $("explanation-text");
+        if (expText) expText.innerHTML = item.exp;
+
+        const nextLabel = $("next-btn-label");
+        if (nextLabel) {
+          nextLabel.textContent =
+            state.currentIndex + 1 >= state.quizList.length ? "結果を見る ➔" : "次の問題へ ➔";
+        }
+      }
+
+      function nextQuestion() {
+        sound.click();
+        if (state.currentIndex + 1 < state.quizList.length) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      /* ========================================================================
+         7. SCREEN 4 & 5: 結果画面 & 間違えた問題の解説閲覧機能
+         ======================================================================== */
+      function showResults() {
+        sound.fanfare();
+        switchScreen("screen-result");
+
+        const catMeta = CAT_INFO[state.cat] || CAT_INFO.all;
+        const diffMeta = DIFF_INFO[state.diff] || DIFF_INFO.easy;
+
+        const titleLabel = $("result-title-label");
+        if (titleLabel) {
+          titleLabel.textContent = "【" + catMeta.label + " × " + diffMeta.label + "】 RESULT";
+        }
+
+        const total = state.quizList.length;
+        const correctCount = state.history.filter(function (h) { return h.isCorrect; }).length;
+        const pct = Math.round((correctCount / total) * 100);
+
+        // 間違えた問題リストを抽出
+        state.wrongList = state.history.filter(function (h) { return !h.isCorrect; });
+        state.wrongIndex = 0;
+
+        const finalScore = $("result-final-score");
+        if (finalScore) finalScore.textContent = String(state.score);
+
+        const accEl = $("result-accuracy");
+        if (accEl) accEl.textContent = correctCount + "/" + total + " (" + pct + "%)";
+
+        const maxComboEl = $("result-max-combo");
+        if (maxComboEl) maxComboEl.textContent = String(state.maxStreak);
+
+        let rank = "C";
+        let comment = "解説の反応・色・例外ポイントを確認して、知識を定着させましょう！";
+        if (pct === 100) {
+          rank = "S";
+          comment = "全問正解！圧倒的な化学知識です。次の難易度や問題数にも挑戦しよう！";
+        } else if (pct >= 80) {
+          rank = "A";
+          comment = "高得点合格ライン！間違えた問題を見直せばこの範囲は完璧です。";
+        } else if (pct >= 60) {
+          rank = "B";
+          comment = "基礎力は順調です。迷った知識問題を解き直して得点源にしましょう！";
+        }
+
+        const rankBadge = $("result-rank-badge");
+        if (rankBadge) {
+          rankBadge.textContent = rank;
+          rankBadge.className = "rank-badge rank-" + rank;
+        }
+
+        const commentEl = $("result-comment");
+        if (commentEl) commentEl.textContent = comment;
+
+        // 「間違えた問題の解説を見る」ボタン設置
+        const ctaWrap = $("wrong-review-cta-wrap");
+        if (ctaWrap) {
+          ctaWrap.innerHTML = "";
+          if (state.wrongList.length > 0) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-wrong-review-cta";
+            btn.textContent = "📖 間違えた問題の解説を見る（" + state.wrongList.length + "問）";
+            btn.addEventListener("click", function () {
+              openWrongReview(0);
+            });
+            ctaWrap.appendChild(btn);
+          } else {
+            const badge = document.createElement("div");
+            badge.className = "perfect-badge-bar";
+            badge.textContent = "🎉 全問正解！間違えた問題はありません";
+            ctaWrap.appendChild(badge);
+          }
+        }
+
+        // 解答一覧（どの行をタップしても解説を表示可能）
+        const listEl = $("result-history-list");
+        if (listEl) {
+          listEl.innerHTML = "";
+          state.history.forEach(function (entry, idx) {
+            const item = entry.question;
+            const qMeta = DIFF_INFO[item.diff] || DIFF_INFO.easy;
+            const userAns = entry.selectedIndex >= 0 ? item.shuffledChoices[entry.selectedIndex] : "（時間切れ）";
+            const rightAns = item.shuffledChoices[item.shuffledAns];
+
+            const div = document.createElement("div");
+            div.className = "log-row " + (entry.isCorrect ? "ok" : "ng");
+            div.innerHTML =
+              "<div style=\"display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;\">" +
+                "<span style=\"font-weight:900; color:" + (entry.isCorrect ? "#15803d" : "#b91c1c") + ";\">" +
+                  "第" + (idx + 1) + "問 [" + qMeta.label + "] " + (entry.isCorrect ? "⭕ 正解" : "❌ 不正解") +
+                "</span>" +
+                "<span style=\"color:#2563eb; font-size:11px; font-weight:900;\">解説を見る ➔</span>" +
+              "</div>" +
+              "<div style=\"color:#0f172a; font-weight:800; margin-bottom:2px;\">" + item.q + "</div>" +
+              "<div style=\"color:#334155; font-size:11.5px; font-weight:700;\">正解：" + rightAns +
+                (!entry.isCorrect ? " ／ あなたの解答：<span style=\"color:#b91c1c;\">" + userAns + "</span>" : "") +
+              "</div>";
+
+            div.addEventListener("click", function () {
+              // 全履歴から該当問題を直接表示
+              openSingleEntryReview(idx);
+            });
+            listEl.appendChild(div);
+          });
+        }
+      }
+
+      /* 間違えた問題リストの解説ビューを開く */
+      function openWrongReview(index) {
+        sound.click();
+        if (state.wrongList.length === 0) return;
+        state.wrongIndex = Math.max(0, Math.min(index, state.wrongList.length - 1));
+        renderWrongReviewCard(state.wrongList, state.wrongIndex, "間違えた問題");
+        switchScreen("screen-wrong-review");
+      }
+
+      /* 解答一覧の任意の問題（正解・不正解問わず）の解説を開く */
+      function openSingleEntryReview(historyIdx) {
+        sound.click();
+        state.wrongIndex = historyIdx;
+        renderWrongReviewCard(state.history, state.wrongIndex, "解答解説");
+        switchScreen("screen-wrong-review");
+      }
+
+      let currentReviewPool = [];
+      let currentReviewLabel = "間違えた問題";
+
+      function renderWrongReviewCard(pool, idx, labelPrefix) {
+        currentReviewPool = pool;
+        currentReviewLabel = labelPrefix;
+
+        const entry = pool[idx];
+        if (!entry) return;
+        const item = entry.question;
+        const qDiff = DIFF_INFO[item.diff] || DIFF_INFO.easy;
+        const qCat = CAT_INFO[item.cat] || CAT_INFO.theory;
+
+        const counterEl = $("wrong-review-counter");
+        if (counterEl) {
+          counterEl.textContent = labelPrefix + " " + (idx + 1) + " / " + pool.length + "（第" + entry.qNum + "問）";
+        }
+
+        const metaEl = $("wrong-q-meta");
+        if (metaEl) {
+          metaEl.textContent = "#" + qDiff.label + " / " + qCat.label;
+          metaEl.style.color = qDiff.color;
+        }
+
+        const qTextEl = $("wrong-q-text");
+        if (qTextEl) qTextEl.innerHTML = item.q;
+
+        const userAnsEl = $("wrong-user-ans");
+        if (userAnsEl) {
+          const userStr = entry.selectedIndex >= 0
+            ? item.shuffledChoices[entry.selectedIndex]
+            : "（時間切れ）";
+          userAnsEl.innerHTML = userStr;
+          const parentBox = userAnsEl.parentElement;
+          if (parentBox) {
+            if (entry.isCorrect) {
+              parentBox.className = "compare-box right-ok";
+              parentBox.querySelector(".compare-label").textContent = "⭕ あなたの解答（正解）";
+            } else {
+              parentBox.className = "compare-box user-ng";
+              parentBox.querySelector(".compare-label").textContent = "❌ あなたの解答";
+            }
+          }
+        }
+
+        const rightAnsEl = $("wrong-right-ans");
+        if (rightAnsEl) {
+          rightAnsEl.innerHTML = item.shuffledChoices[item.shuffledAns];
+        }
+
+        const expEl = $("wrong-exp-text");
+        if (expEl) {
+          expEl.innerHTML = item.exp;
+        }
+
+        const prevBtn = $("prev-wrong-btn");
+        const nextBtn = $("next-wrong-btn");
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx >= pool.length - 1;
+      }
+
+      function returnToHome() {
+        sound.click();
+        stopTimer();
+        state.answered = false;
+        state.quizList = [];
+        state.currentIndex = 0;
+        state.score = 0;
+        state.streak = 0;
+        updateHomeUI();
+        switchScreen("screen-home");
+      }
+
+      /* ========================================================================
+         8. 初期化 & イベントバインド
+         ======================================================================== */
+      function init() {
+        // STEP 1: 分野ボタン
+        const catGrid = $("home-cat-grid");
+        if (catGrid) {
+          catGrid.addEventListener("click", function (e) {
+            const btn = e.target.closest(".cat-circle");
+            if (!btn) return;
+            sound.click();
+            state.cat = btn.getAttribute("data-cat") || "all";
+            updateHomeUI();
+          });
+        }
+
+        // STEP 1: 難易度ボタン
+        const diffGrid = $("home-diff-grid");
+        if (diffGrid) {
+          diffGrid.addEventListener("click", function (e) {
+            const btn = e.target.closest(".diff-circle");
+            if (!btn) return;
+            sound.click();
+            state.diff = btn.getAttribute("data-diff") || "easy";
+            updateHomeUI();
+          });
+        }
+
+        // STEP 1 → STEP 2
+        const goSetupBtn = $("go-to-setup-btn");
+        if (goSetupBtn) {
+          goSetupBtn.addEventListener("click", goToSetupScreen);
+        }
+
+        // STEP 2 → STEP 1
+        const backHomeBtn = $("back-to-home-btn");
+        if (backHomeBtn) {
+          backHomeBtn.addEventListener("click", returnToHome);
+        }
+
+        // STEP 2: 制限時間ボタン
+        const timedBtn = $("setup-timed-btn");
+        if (timedBtn) {
+          timedBtn.addEventListener("click", function () {
+            sound.click();
+            state.timed = true;
+            updateSetupUI();
+          });
+        }
+
+        const untimedBtn = $("setup-untimed-btn");
+        if (untimedBtn) {
+          untimedBtn.addEventListener("click", function () {
+            sound.click();
+            state.timed = false;
+            updateSetupUI();
+          });
+        }
+
+        // STEP 2 → クイズ開始
+        const startFinalBtn = $("start-quiz-final-btn");
+        if (startFinalBtn) {
+          startFinalBtn.addEventListener("click", startQuiz);
+        }
+
+        // クイズ進行・結果操作
+        const nextBtn = $("next-question-btn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", nextQuestion);
+        }
+
+        const retryBtn = $("retry-same-btn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", startQuiz);
+        }
+
+        const resToSetupBtn = $("result-to-setup-btn");
+        if (resToSetupBtn) {
+          resToSetupBtn.addEventListener("click", goToSetupScreen);
+        }
+
+        // 間違えた問題の解説ビュー操作
+        const backToResBtn = $("back-to-result-btn");
+        if (backToResBtn) {
+          backToResBtn.addEventListener("click", function () {
+            sound.click();
+            switchScreen("screen-result");
+          });
+        }
+
+        const prevWrongBtn = $("prev-wrong-btn");
+        if (prevWrongBtn) {
+          prevWrongBtn.addEventListener("click", function () {
+            if (state.wrongIndex > 0) {
+              sound.click();
+              state.wrongIndex -= 1;
+              renderWrongReviewCard(currentReviewPool, state.wrongIndex, currentReviewLabel);
+            }
+          });
+        }
+
+        const nextWrongBtn = $("next-wrong-btn");
+        if (nextWrongBtn) {
+          nextWrongBtn.addEventListener("click", function () {
+            if (state.wrongIndex + 1 < currentReviewPool.length) {
+              sound.click();
+              state.wrongIndex += 1;
+              renderWrongReviewCard(currentReviewPool, state.wrongIndex, currentReviewLabel);
+            }
+          });
+        }
+
+        // ホーム復帰ボタン群
+        ["header-brand-btn", "global-home-btn", "quiz-inline-home-btn", "result-home-btn"].forEach(function (id) {
+          const btn = $(id);
+          if (btn) btn.addEventListener("click", returnToHome);
+        });
+
+        // 効果音ボタン
+        const soundBtn = $("sound-toggle-btn");
+        if (soundBtn) {
+          soundBtn.addEventListener("click", function () {
+            sound.enabled = !sound.enabled;
+            const icon = $("sound-icon");
+            if (icon) icon.textContent = sound.enabled ? "🔊" : "🔇";
+            if (sound.enabled) sound.click();
+          });
+        }
+
+        // キーボード操作（1〜4で選択、Enter/Spaceで次へ）
+        document.addEventListener("keydown", function (e) {
+          const quizScreen = $("screen-quiz");
+          if (!quizScreen || !quizScreen.classList.contains("active")) return;
+
+          if (!state.answered) {
+            if (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4") {
+              handleAnswer(parseInt(e.key, 10) - 1);
+            }
+          } else {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              nextQuestion();
+            }
+          }
+        });
+
+        updateHomeUI();
+        switchScreen("screen-home");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
